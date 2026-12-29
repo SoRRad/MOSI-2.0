@@ -1,0 +1,19 @@
+{
+  "name": "mosi-2-research-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/mosi2/build.mjs",
+    "start": "npm run build && node scripts/mosi2/serve.mjs",
+    "test": "npm run build && node --test tests/mosi2/unit/*.test.js tests/mosi2/scientific/*.test.js tests/mosi2/release/*.test.js",
+    "test:browser": "npm run build && node --test tests/mosi2/browser/*.test.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright": "1.63.0"
+  }
+}

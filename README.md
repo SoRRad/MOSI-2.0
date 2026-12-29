@@ -1,0 +1,48 @@
+# MOSI 2.0 Research Tool
+
+A browser-based tool for obesity severity staging under MOSI 2.0. It is built to show treatment-specific research probabilities once approved model files are supplied.
+
+**For research and methodological evaluation only. Not for clinical decision-making, treatment selection, or patient-care use.**
+
+| | Status in 0.1.0 |
+|---|---|
+| Staging | Available. The reviewer assigns the Si tier for evidence whose detailed criteria have not been supplied. |
+| Probability equations | 0 of 17 available. No approved model files have been supplied. |
+| Methods, limitations, printed summary | Available |
+
+- MOSI 2.0 address, once GitHub Pages is switched on: https://sorrad.github.io/MOSI-2.0/
+- Original MOSI, a separate calculator that this project does not change: https://sorrad.github.io/MOSI-System/
+
+## Run locally
+
+Requires Node.js 22 or later.
+
+```bash
+npm ci
+npm start
+```
+
+Then open http://127.0.0.1:8080/MOSI-2.0/.
+
+## Test
+
+```bash
+npm test
+npx playwright install chromium
+npm run test:browser
+```
+
+## Documentation
+
+- [Specification](docs/mosi2/SPECIFICATION.md): rules, inputs, unknown evidence, open questions
+- [Release status](docs/mosi2/RELEASE.md): approvals, readiness, test results, deployment, rollback
+- [Adding or updating a model](docs/mosi2/MODEL_UPDATE.md)
+- [Change log](CHANGELOG.md)
+
+## Privacy
+
+Calculations run in the browser. The page does not send, save or log what is entered, and it uses no cookies, analytics or third-party scripts. GitHub may keep ordinary access logs.
+
+## License
+
+No license has been granted for the code or the staging rules. The Plus Jakarta Sans font is covered by the SIL Open Font License in `mosi2/assets/fonts/`.

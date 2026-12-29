@@ -1,0 +1,4567 @@
+{
+ "note": "Synthetic software fixtures. Not MOSI 2.0 model output.",
+ "staging": [
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 0,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 1,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0,
+   "m": 1,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 0,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 1,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 30.0001,
+   "m": 1,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 0,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 1,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.96,
+   "m": 1,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 0,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 1,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 34.9999999,
+   "m": 1,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 0,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 1,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0,
+   "m": 2,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 0,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 1,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 35.0001,
+   "m": 2,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 0,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 1,
+   "si": 0,
+   "stage": "I"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 39.9999999,
+   "m": 2,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0,
+   "m": 3,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 40.0001,
+   "m": 3,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 0,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 1,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 2,
+   "si": 1,
+   "stage": "II"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 44.9999999,
+   "m": 3,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 0,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 1,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 2,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0,
+   "m": 4,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 0,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 1,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 2,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 45.0001,
+   "m": 4,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 0,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 1,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 2,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.96,
+   "m": 4,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 0,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 1,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 2,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 49.9999999,
+   "m": 4,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 0,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 1,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 2,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0,
+   "m": 5,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 0,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 1,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 2,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 50.0001,
+   "m": 5,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 0,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 0,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 0,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 0,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 1,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 1,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 1,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 1,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 2,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 2,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 2,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 2,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 3,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 3,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 3,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 3,
+   "si": 3,
+   "stage": "IV"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 4,
+   "si": 0,
+   "stage": "II"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 4,
+   "si": 1,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 4,
+   "si": 2,
+   "stage": "III"
+  },
+  {
+   "bmi": 72.4,
+   "m": 5,
+   "o": 4,
+   "si": 3,
+   "stage": "IV"
+  }
+ ],
+ "model": {
+  "equationId": "EQ02",
+  "architecture": "AMENDED_ALT_A",
+  "scientificVersion": "SYNTHETIC",
+  "sourceSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "release": {
+   "publicApproval": true,
+   "parityVerified": true
+  },
+  "coefficientScale": "logit",
+  "shrinkage": "none",
+  "intercept": 0.8125,
+  "predictors": [
+   {
+    "name": "x1",
+    "label": "Synthetic value one",
+    "type": "continuous",
+    "unit": "units",
+    "min": 0,
+    "max": 200,
+    "pipeline": [
+     {
+      "op": "winsorize",
+      "lower": 20,
+      "upper": 90
+     }
+    ]
+   },
+   {
+    "name": "sbp",
+    "label": "Systolic blood pressure",
+    "type": "continuous",
+    "unit": "mmHg",
+    "min": 50,
+    "max": 300,
+    "pipeline": [
+     {
+      "op": "winsorize",
+      "lower": 90,
+      "upper": 180
+     },
+     {
+      "op": "standardize",
+      "center": 130.5,
+      "scale": 15.25
+     }
+    ]
+   },
+   {
+    "name": "group",
+    "label": "Synthetic group",
+    "type": "categorical",
+    "reference": "a",
+    "levels": [
+     {
+      "value": "a",
+      "label": "Group A"
+     },
+     {
+      "value": "b",
+      "label": "Group B"
+     }
+    ]
+   }
+  ],
+  "terms": [
+   {
+    "name": "x1",
+    "coefficient": -0.031,
+    "factors": [
+     {
+      "kind": "linear",
+      "predictor": "x1"
+     }
+    ]
+   },
+   {
+    "name": "x1 rcs1",
+    "coefficient": 0.047,
+    "factors": [
+     {
+      "kind": "rcs",
+      "predictor": "x1",
+      "knots": [
+       28,
+       42,
+       55,
+       71
+      ],
+      "index": 0,
+      "normalized": true
+     }
+    ]
+   },
+   {
+    "name": "x1 rcs2",
+    "coefficient": -0.112,
+    "factors": [
+     {
+      "kind": "rcs",
+      "predictor": "x1",
+      "knots": [
+       28,
+       42,
+       55,
+       71
+      ],
+      "index": 1,
+      "normalized": true
+     }
+    ]
+   },
+   {
+    "name": "sbp",
+    "coefficient": -0.21,
+    "factors": [
+     {
+      "kind": "linear",
+      "predictor": "sbp"
+     }
+    ]
+   },
+   {
+    "name": "group b",
+    "coefficient": 0.55,
+    "factors": [
+     {
+      "kind": "level",
+      "predictor": "group",
+      "level": "b"
+     }
+    ]
+   },
+   {
+    "name": "stage II",
+    "coefficient": -0.3,
+    "factors": [
+     {
+      "kind": "stage",
+      "level": "II"
+     }
+    ]
+   },
+   {
+    "name": "stage III",
+    "coefficient": -0.6,
+    "factors": [
+     {
+      "kind": "stage",
+      "level": "III"
+     }
+    ]
+   },
+   {
+    "name": "stage IV",
+    "coefficient": -1.1,
+    "factors": [
+     {
+      "kind": "stage",
+      "level": "IV"
+     }
+    ]
+   },
+   {
+    "name": "group b x sbp",
+    "coefficient": 0.17,
+    "factors": [
+     {
+      "kind": "level",
+      "predictor": "group",
+      "level": "b"
+     },
+     {
+      "kind": "linear",
+      "predictor": "sbp"
+     }
+    ]
+   }
+  ]
+ },
+ "scoring": [
+  {
+   "values": {
+    "x1": 5,
+    "sbp": null,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": 0.2544672131147541,
+   "probability": 0.5632757271438424
+  },
+  {
+   "values": {
+    "x1": 5,
+    "sbp": null,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.4543032786885246,
+   "probability": 0.6116618885387025
+  },
+  {
+   "values": {
+    "x1": 5,
+    "sbp": 80,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": 0.15020491803278688,
+   "probability": 0.5374807873722445
+  },
+  {
+   "values": {
+    "x1": 5,
+    "sbp": 80,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.2512704918032787,
+   "probability": 0.4375108125222309
+  },
+  {
+   "values": {
+    "x1": 5,
+    "sbp": 126,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": 0.2544672131147541,
+   "probability": 0.5632757271438424
+  },
+  {
+   "values": {
+    "x1": 5,
+    "sbp": 126,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.4543032786885246,
+   "probability": 0.6116618885387025
+  },
+  {
+   "values": {
+    "x1": 5,
+    "sbp": 200,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.089139344262295,
+   "probability": 0.2517803801228085
+  },
+  {
+   "values": {
+    "x1": 5,
+    "sbp": 200,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.4873360655737705,
+   "probability": 0.3805213230132831
+  },
+  {
+   "values": {
+    "x1": 20,
+    "sbp": null,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": 0.2544672131147541,
+   "probability": 0.5632757271438424
+  },
+  {
+   "values": {
+    "x1": 20,
+    "sbp": null,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.4543032786885246,
+   "probability": 0.6116618885387025
+  },
+  {
+   "values": {
+    "x1": 20,
+    "sbp": 80,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": 0.15020491803278688,
+   "probability": 0.5374807873722445
+  },
+  {
+   "values": {
+    "x1": 20,
+    "sbp": 80,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.2512704918032787,
+   "probability": 0.4375108125222309
+  },
+  {
+   "values": {
+    "x1": 20,
+    "sbp": 126,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": 0.2544672131147541,
+   "probability": 0.5632757271438424
+  },
+  {
+   "values": {
+    "x1": 20,
+    "sbp": 126,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.4543032786885246,
+   "probability": 0.6116618885387025
+  },
+  {
+   "values": {
+    "x1": 20,
+    "sbp": 200,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.089139344262295,
+   "probability": 0.2517803801228085
+  },
+  {
+   "values": {
+    "x1": 20,
+    "sbp": 200,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.4873360655737705,
+   "probability": 0.3805213230132831
+  },
+  {
+   "values": {
+    "x1": 28,
+    "sbp": null,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": 0.006467213114754098,
+   "probability": 0.5016167976434999
+  },
+  {
+   "values": {
+    "x1": 28,
+    "sbp": null,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.20630327868852458,
+   "probability": 0.5513936681663069
+  },
+  {
+   "values": {
+    "x1": 28,
+    "sbp": 80,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.09779508196721312,
+   "probability": 0.4755706963122302
+  },
+  {
+   "values": {
+    "x1": 28,
+    "sbp": 80,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.4992704918032787,
+   "probability": 0.37771212124157155
+  },
+  {
+   "values": {
+    "x1": 28,
+    "sbp": 126,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": 0.006467213114754098,
+   "probability": 0.5016167976434999
+  },
+  {
+   "values": {
+    "x1": 28,
+    "sbp": 126,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.20630327868852458,
+   "probability": 0.5513936681663069
+  },
+  {
+   "values": {
+    "x1": 28,
+    "sbp": 200,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.337139344262295,
+   "probability": 0.20798088597550263
+  },
+  {
+   "values": {
+    "x1": 28,
+    "sbp": 200,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.7353360655737705,
+   "probability": 0.32402485855463004
+  },
+  {
+   "values": {
+    "x1": 42,
+    "sbp": null,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.3577826516770252,
+   "probability": 0.4114964292184662
+  },
+  {
+   "values": {
+    "x1": 42,
+    "sbp": null,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.15794658610325474,
+   "probability": 0.46059523905508193
+  },
+  {
+   "values": {
+    "x1": 42,
+    "sbp": 80,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.46204494675899244,
+   "probability": 0.38650081790586865
+  },
+  {
+   "values": {
+    "x1": 42,
+    "sbp": 80,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.863520356595058,
+   "probability": 0.29660436739232243
+  },
+  {
+   "values": {
+    "x1": 42,
+    "sbp": 126,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.3577826516770252,
+   "probability": 0.4114964292184662
+  },
+  {
+   "values": {
+    "x1": 42,
+    "sbp": 126,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.15794658610325474,
+   "probability": 0.46059523905508193
+  },
+  {
+   "values": {
+    "x1": 42,
+    "sbp": 200,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.7013892090540743,
+   "probability": 0.15428391347889503
+  },
+  {
+   "values": {
+    "x1": 42,
+    "sbp": 200,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.0995859303655497,
+   "probability": 0.24981748662180703
+  },
+  {
+   "values": {
+    "x1": 55,
+    "sbp": null,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.46328724875652766,
+   "probability": 0.3862062873875012
+  },
+  {
+   "values": {
+    "x1": 55,
+    "sbp": null,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.2634511831827572,
+   "probability": 0.4345155209761179
+  },
+  {
+   "values": {
+    "x1": 55,
+    "sbp": 80,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.5675495438384949,
+   "probability": 0.3618024468692015
+  },
+  {
+   "values": {
+    "x1": 55,
+    "sbp": 80,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.9690249536745604,
+   "probability": 0.27507489227883786
+  },
+  {
+   "values": {
+    "x1": 55,
+    "sbp": 126,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.46328724875652766,
+   "probability": 0.3862062873875012
+  },
+  {
+   "values": {
+    "x1": 55,
+    "sbp": 126,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.2634511831827572,
+   "probability": 0.4345155209761179
+  },
+  {
+   "values": {
+    "x1": 55,
+    "sbp": 200,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.8068938061335769,
+   "probability": 0.1410139565713163
+  },
+  {
+   "values": {
+    "x1": 55,
+    "sbp": 200,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.2050905274450523,
+   "probability": 0.2305708780912421
+  },
+  {
+   "values": {
+    "x1": 71,
+    "sbp": null,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.6129724840188316,
+   "probability": 0.35138143267684496
+  },
+  {
+   "values": {
+    "x1": 71,
+    "sbp": null,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.4131364184450611,
+   "probability": 0.39816030582764195
+  },
+  {
+   "values": {
+    "x1": 71,
+    "sbp": 80,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.7172347791007988,
+   "probability": 0.328002193812625
+  },
+  {
+   "values": {
+    "x1": 71,
+    "sbp": 80,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.1187101889368645,
+   "probability": 0.24625060862848397
+  },
+  {
+   "values": {
+    "x1": 71,
+    "sbp": 126,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.6129724840188316,
+   "probability": 0.35138143267684496
+  },
+  {
+   "values": {
+    "x1": 71,
+    "sbp": 126,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.4131364184450611,
+   "probability": 0.39816030582764195
+  },
+  {
+   "values": {
+    "x1": 71,
+    "sbp": 200,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.9565790413958808,
+   "probability": 0.12383775089115283
+  },
+  {
+   "values": {
+    "x1": 71,
+    "sbp": 200,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.3547757627073562,
+   "probability": 0.2050906897410421
+  },
+  {
+   "values": {
+    "x1": 90,
+    "sbp": null,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.8214689686050944,
+   "probability": 0.3054519276312479
+  },
+  {
+   "values": {
+    "x1": 90,
+    "sbp": null,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.621632903031324,
+   "probability": 0.34941016428151395
+  },
+  {
+   "values": {
+    "x1": 90,
+    "sbp": 80,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.9257312636870617,
+   "probability": 0.2837915504866741
+  },
+  {
+   "values": {
+    "x1": 90,
+    "sbp": 80,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.3272066735231272,
+   "probability": 0.2096217895433161
+  },
+  {
+   "values": {
+    "x1": 90,
+    "sbp": 126,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.8214689686050944,
+   "probability": 0.3054519276312479
+  },
+  {
+   "values": {
+    "x1": 90,
+    "sbp": 126,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.621632903031324,
+   "probability": 0.34941016428151395
+  },
+  {
+   "values": {
+    "x1": 90,
+    "sbp": 200,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -2.1650755259821435,
+   "probability": 0.10293085183402896
+  },
+  {
+   "values": {
+    "x1": 90,
+    "sbp": 200,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.5632722472936191,
+   "probability": 0.17317760215368286
+  },
+  {
+   "values": {
+    "x1": 140,
+    "sbp": null,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.8214689686050944,
+   "probability": 0.3054519276312479
+  },
+  {
+   "values": {
+    "x1": 140,
+    "sbp": null,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.621632903031324,
+   "probability": 0.34941016428151395
+  },
+  {
+   "values": {
+    "x1": 140,
+    "sbp": 80,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.9257312636870617,
+   "probability": 0.2837915504866741
+  },
+  {
+   "values": {
+    "x1": 140,
+    "sbp": 80,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.3272066735231272,
+   "probability": 0.2096217895433161
+  },
+  {
+   "values": {
+    "x1": 140,
+    "sbp": 126,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.8214689686050944,
+   "probability": 0.3054519276312479
+  },
+  {
+   "values": {
+    "x1": 140,
+    "sbp": 126,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.621632903031324,
+   "probability": 0.34941016428151395
+  },
+  {
+   "values": {
+    "x1": 140,
+    "sbp": 200,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -2.1650755259821435,
+   "probability": 0.10293085183402896
+  },
+  {
+   "values": {
+    "x1": 140,
+    "sbp": 200,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.5632722472936191,
+   "probability": 0.17317760215368286
+  },
+  {
+   "values": {
+    "x1": 102.504,
+    "sbp": 114.7,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.2919935587690289,
+   "probability": 0.42751588107630795
+  },
+  {
+   "values": {
+    "x1": 24.771,
+    "sbp": 185.6,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.1647629344262295,
+   "probability": 0.5410978027413009
+  },
+  {
+   "values": {
+    "x1": 77.034,
+    "sbp": 125.2,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.777252151894245,
+   "probability": 0.3149124121876031
+  },
+  {
+   "values": {
+    "x1": 81.403,
+    "sbp": 190.7,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.4689330747679294,
+   "probability": 0.1871048355146743
+  },
+  {
+   "values": {
+    "x1": 35.399,
+    "sbp": 188.4,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.9562120717456087,
+   "probability": 0.27763724183498284
+  },
+  {
+   "values": {
+    "x1": 81.039,
+    "sbp": 193.5,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.7667419997517488,
+   "probability": 0.1459479611387115
+  },
+  {
+   "values": {
+    "x1": 71.291,
+    "sbp": 118.1,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.1073788870368564,
+   "probability": 0.24835986790480719
+  },
+  {
+   "values": {
+    "x1": 29.974,
+    "sbp": 156.7,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.577285360202133,
+   "probability": 0.17118028486627207
+  },
+  {
+   "values": {
+    "x1": 19.986,
+    "sbp": 112.8,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": 0.7889262295081967,
+   "probability": 0.687600724748284
+  },
+  {
+   "values": {
+    "x1": 44.511,
+    "sbp": 164.8,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.2262133715404067,
+   "probability": 0.2268448613640839
+  },
+  {
+   "values": {
+    "x1": 103.362,
+    "sbp": 172.9,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -2.067305034178865,
+   "probability": 0.11231544790804741
+  },
+  {
+   "values": {
+    "x1": 70.183,
+    "sbp": 150.7,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -2.0441417297987936,
+   "probability": 0.11464566659859077
+  },
+  {
+   "values": {
+    "x1": 20.05,
+    "sbp": 88.9,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": 0.7486549180327868,
+   "probability": 0.6788855419389009
+  },
+  {
+   "values": {
+    "x1": 23.374,
+    "sbp": 167.3,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.24138140983606557,
+   "probability": 0.5600540478723748
+  },
+  {
+   "values": {
+    "x1": 106.32,
+    "sbp": 130.6,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.9336984768018158,
+   "probability": 0.28217497652552415
+  },
+  {
+   "values": {
+    "x1": 78.134,
+    "sbp": 160.0,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.380601689526461,
+   "probability": 0.20091238316033033
+  },
+  {
+   "values": {
+    "x1": 49.966,
+    "sbp": 169.2,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -1.030573702262948,
+   "probability": 0.2629728951349438
+  },
+  {
+   "values": {
+    "x1": 92.354,
+    "sbp": 134.0,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.642616509588701,
+   "probability": 0.3446553135587437
+  },
+  {
+   "values": {
+    "x1": 76.068,
+    "sbp": 80.1,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.6743238828254529,
+   "probability": 0.33752932823720355
+  },
+  {
+   "values": {
+    "x1": 106.464,
+    "sbp": 190.4,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.5632722472936191,
+   "probability": 0.17317760215368286
+  },
+  {
+   "values": {
+    "x1": 32.288,
+    "sbp": 200.0,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": 0.23374006160090988,
+   "probability": 0.5581704140267912
+  },
+  {
+   "values": {
+    "x1": 35.564,
+    "sbp": 179.7,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.15803260226363522,
+   "probability": 0.46057386864775257
+  },
+  {
+   "values": {
+    "x1": 96.423,
+    "sbp": 114.4,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.8912066735231272,
+   "probability": 0.2908608751596844
+  },
+  {
+   "values": {
+    "x1": 61.976,
+    "sbp": 157.2,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.2005925872776568,
+   "probability": 0.2313698152936743
+  },
+  {
+   "values": {
+    "x1": 49.155,
+    "sbp": 185.7,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -1.1744740769972193,
+   "probability": 0.2360472261707482
+  },
+  {
+   "values": {
+    "x1": 30.686,
+    "sbp": 187.8,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.1199127617700118,
+   "probability": 0.24602746570549158
+  },
+  {
+   "values": {
+    "x1": 38.458,
+    "sbp": 190.4,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.6322632054738342,
+   "probability": 0.16352056059946732
+  },
+  {
+   "values": {
+    "x1": 12.107,
+    "sbp": 131.0,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.35881147540983604,
+   "probability": 0.4112473046461099
+  },
+  {
+   "values": {
+    "x1": 27.414,
+    "sbp": 180.7,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.7189733442622951,
+   "probability": 0.3276190995748844
+  },
+  {
+   "values": {
+    "x1": 19.106,
+    "sbp": 156.2,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.37509016393442624,
+   "probability": 0.5926883665091897
+  },
+  {
+   "values": {
+    "x1": 36.341,
+    "sbp": 112.9,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.3031562745496564,
+   "probability": 0.4247860875290027
+  },
+  {
+   "values": {
+    "x1": 70.498,
+    "sbp": 94.1,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.1239563903472598,
+   "probability": 0.2452781514312016
+  },
+  {
+   "values": {
+    "x1": 106.395,
+    "sbp": 136.2,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.961927984998537,
+   "probability": 0.2764923462606614
+  },
+  {
+   "values": {
+    "x1": 101.89,
+    "sbp": 178.6,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.8457968374575535,
+   "probability": 0.13636715215247233
+  },
+  {
+   "values": {
+    "x1": 60.312,
+    "sbp": 98.1,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.5303887852214786,
+   "probability": 0.37042621461790354
+  },
+  {
+   "values": {
+    "x1": 62.844,
+    "sbp": 195.8,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.2687052892723167,
+   "probability": 0.21947896577167927
+  },
+  {
+   "values": {
+    "x1": 37.268,
+    "sbp": 97.4,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": 0.3142474089354223,
+   "probability": 0.5779216654636515
+  },
+  {
+   "values": {
+    "x1": 86.053,
+    "sbp": 179.1,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.809369682061194,
+   "probability": 0.14071432261421124
+  },
+  {
+   "values": {
+    "x1": 97.867,
+    "sbp": 172.8,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -2.0659279849985372,
+   "probability": 0.11245281397146649
+  },
+  {
+   "values": {
+    "x1": 87.613,
+    "sbp": 151.4,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -2.245045717844825,
+   "probability": 0.09577766866089572
+  },
+  {
+   "values": {
+    "x1": 95.818,
+    "sbp": 198.0,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.46327224729361904,
+   "probability": 0.38620984350522014
+  },
+  {
+   "values": {
+    "x1": 53.305,
+    "sbp": 92.6,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -0.2936816497285473,
+   "probability": 0.4271027781229872
+  },
+  {
+   "values": {
+    "x1": 73.9,
+    "sbp": 199.5,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.9884021890432577,
+   "probability": 0.1204260057097746
+  },
+  {
+   "values": {
+    "x1": 14.971,
+    "sbp": 193.6,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.589139344262295,
+   "probability": 0.16950501962275527
+  },
+  {
+   "values": {
+    "x1": 104.305,
+    "sbp": 82.6,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.3257312636870617,
+   "probability": 0.4192796335064356
+  },
+  {
+   "values": {
+    "x1": 33.54,
+    "sbp": 183.0,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.10275401105348926,
+   "probability": 0.4743340758265928
+  },
+  {
+   "values": {
+    "x1": 64.752,
+    "sbp": 103.8,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.8402468711095407,
+   "probability": 0.3014827926360444
+  },
+  {
+   "values": {
+    "x1": 54.783,
+    "sbp": 166.8,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.1691536851914455,
+   "probability": 0.23700799371967135
+  },
+  {
+   "values": {
+    "x1": 17.534,
+    "sbp": 162.6,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.2495327868852459,
+   "probability": 0.43793849952427766
+  },
+  {
+   "values": {
+    "x1": 63.122,
+    "sbp": 176.4,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.5236465720069854,
+   "probability": 0.17892517066024852
+  },
+  {
+   "values": {
+    "x1": 80.702,
+    "sbp": 112.5,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.7841914715087465,
+   "probability": 0.3134172318195239
+  },
+  {
+   "values": {
+    "x1": 102.488,
+    "sbp": 106.4,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.6515673292608322,
+   "probability": 0.16089723304817258
+  },
+  {
+   "values": {
+    "x1": 102.475,
+    "sbp": 175.4,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.45120667352312727,
+   "probability": 0.389073906941024
+  },
+  {
+   "values": {
+    "x1": 63.956,
+    "sbp": 96.7,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -0.4344089851684816,
+   "probability": 0.39307399954959177
+  },
+  {
+   "values": {
+    "x1": 107.154,
+    "sbp": 89.3,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.9257312636870617,
+   "probability": 0.2837915504866741
+  },
+  {
+   "values": {
+    "x1": 82.768,
+    "sbp": 84.0,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.2478463273900824,
+   "probability": 0.22307317250011643
+  },
+  {
+   "values": {
+    "x1": 72.99,
+    "sbp": 106.3,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.3635310588798553,
+   "probability": 0.41010506570720945
+  },
+  {
+   "values": {
+    "x1": 22.857,
+    "sbp": 140.3,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -0.3310178196721312,
+   "probability": 0.41799299258141503
+  },
+  {
+   "values": {
+    "x1": 95.122,
+    "sbp": 155.8,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.8318296243427994,
+   "probability": 0.13802045708558974
+  },
+  {
+   "values": {
+    "x1": 98.144,
+    "sbp": 176.7,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -2.619632903031324,
+   "probability": 0.06788551871502105
+  },
+  {
+   "values": {
+    "x1": 96.499,
+    "sbp": 90.2,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.32848536204771744,
+   "probability": 0.4186092034768839
+  },
+  {
+   "values": {
+    "x1": 81.196,
+    "sbp": 100.8,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.45892385551782533,
+   "probability": 0.38724114627190376
+  },
+  {
+   "values": {
+    "x1": 96.762,
+    "sbp": 104.9,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.130911591555914,
+   "probability": 0.24399290915010663
+  },
+  {
+   "values": {
+    "x1": 59.613,
+    "sbp": 114.1,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.0663008838062873,
+   "probability": 0.2561071900542226
+  },
+  {
+   "values": {
+    "x1": 76.035,
+    "sbp": 95.6,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.088650281942388,
+   "probability": 0.47785193251807256
+  },
+  {
+   "values": {
+    "x1": 70.693,
+    "sbp": 112.8,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.3751447862686029,
+   "probability": 0.4072984472417828
+  },
+  {
+   "values": {
+    "x1": 92.59,
+    "sbp": 95.2,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.8408460177854223,
+   "probability": 0.3013566327966679
+  },
+  {
+   "values": {
+    "x1": 42.053,
+    "sbp": 88.6,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.9628927908428243,
+   "probability": 0.2762993839488447
+  },
+  {
+   "values": {
+    "x1": 92.568,
+    "sbp": 132.4,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.33841978827722563,
+   "probability": 0.41619338037899534
+  },
+  {
+   "values": {
+    "x1": 54.042,
+    "sbp": 137.1,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -0.9105252699361012,
+   "probability": 0.2868923627988322
+  },
+  {
+   "values": {
+    "x1": 48.58,
+    "sbp": 148.1,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.5853377671358022,
+   "probability": 0.3577053005645497
+  },
+  {
+   "values": {
+    "x1": 11.644,
+    "sbp": 181.0,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.4873360655737705,
+   "probability": 0.3805213230132831
+  },
+  {
+   "values": {
+    "x1": 29.263,
+    "sbp": 84.2,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": 0.5616277201096521,
+   "probability": 0.63682907959188
+  },
+  {
+   "values": {
+    "x1": 98.996,
+    "sbp": 85.9,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -0.6257312636870617,
+   "probability": 0.3484790898018602
+  },
+  {
+   "values": {
+    "x1": 70.756,
+    "sbp": 99.4,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.6406884846633011,
+   "probability": 0.345090923081122
+  },
+  {
+   "values": {
+    "x1": 23.743,
+    "sbp": 94.2,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.37831988524590165,
+   "probability": 0.4065321841408292
+  },
+  {
+   "values": {
+    "x1": 62.769,
+    "sbp": 91.0,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": 0.06546486682799844,
+   "probability": 0.516360374222803
+  },
+  {
+   "values": {
+    "x1": 102.874,
+    "sbp": 89.0,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.5272066735231272,
+   "probability": 0.37116862238680604
+  },
+  {
+   "values": {
+    "x1": 38.79,
+    "sbp": 146.8,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.1825170781387104,
+   "probability": 0.23459992074699001
+  },
+  {
+   "values": {
+    "x1": 47.538,
+    "sbp": 132.1,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.6039151834783665,
+   "probability": 0.16743512506424588
+  },
+  {
+   "values": {
+    "x1": 93.873,
+    "sbp": 165.9,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.426288640736242,
+   "probability": 0.39501291724404
+  },
+  {
+   "values": {
+    "x1": 34.336,
+    "sbp": 94.3,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.09950038423115332,
+   "probability": 0.5248545937245492
+  },
+  {
+   "values": {
+    "x1": 97.91,
+    "sbp": 155.8,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.8318296243427994,
+   "probability": 0.13802045708558974
+  },
+  {
+   "values": {
+    "x1": 75.554,
+    "sbp": 83.0,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.2672080944063695,
+   "probability": 0.21973555487206956
+  },
+  {
+   "values": {
+    "x1": 106.133,
+    "sbp": 153.9,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.39481323090017645,
+   "probability": 0.40255915231026373
+  },
+  {
+   "values": {
+    "x1": 43.713,
+    "sbp": 197.4,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.4259328877508322,
+   "probability": 0.19373317853097563
+  },
+  {
+   "values": {
+    "x1": 29.259,
+    "sbp": 120.7,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -0.5595274534495492,
+   "probability": 0.36365680492063146
+  },
+  {
+   "values": {
+    "x1": 101.082,
+    "sbp": 155.4,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.4987476571296847,
+   "probability": 0.18261238059302867
+  },
+  {
+   "values": {
+    "x1": 49.373,
+    "sbp": 116.3,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.29862542505845346,
+   "probability": 0.425893543792942
+  },
+  {
+   "values": {
+    "x1": 72.481,
+    "sbp": 107.6,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.3811258756616337,
+   "probability": 0.4058553782716563
+  },
+  {
+   "values": {
+    "x1": 17.507,
+    "sbp": 195.0,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.089139344262295,
+   "probability": 0.2517803801228085
+  },
+  {
+   "values": {
+    "x1": 106.677,
+    "sbp": 131.0,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.4347476571296847,
+   "probability": 0.19236002192764715
+  },
+  {
+   "values": {
+    "x1": 101.313,
+    "sbp": 125.5,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.8145837227034551,
+   "probability": 0.3069145932406424
+  },
+  {
+   "values": {
+    "x1": 10.671,
+    "sbp": 165.9,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": 0.34964754098360656,
+   "probability": 0.5865321059154694
+  },
+  {
+   "values": {
+    "x1": 60.866,
+    "sbp": 154.3,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.4980504693549395,
+   "probability": 0.1827164694237125
+  },
+  {
+   "values": {
+    "x1": 49.385,
+    "sbp": 136.9,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.0610257767037843,
+   "probability": 0.25711347624180797
+  },
+  {
+   "values": {
+    "x1": 59.393,
+    "sbp": 192.3,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.1372906291235454,
+   "probability": 0.46573115280032895
+  },
+  {
+   "values": {
+    "x1": 97.232,
+    "sbp": 119.2,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.0278296243427993,
+   "probability": 0.2635050930638357
+  },
+  {
+   "values": {
+    "x1": 99.928,
+    "sbp": 161.4,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -1.90894437844116,
+   "probability": 0.12909949218565983
+  },
+  {
+   "values": {
+    "x1": 31.597,
+    "sbp": 87.5,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.6095944985706497,
+   "probability": 0.3521517038255716
+  },
+  {
+   "values": {
+    "x1": 39.242,
+    "sbp": 90.4,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": 0.1843100598030579,
+   "probability": 0.5459475180090254
+  },
+  {
+   "values": {
+    "x1": 64.421,
+    "sbp": 185.3,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.484381077835628,
+   "probability": 0.38121813254919323
+  },
+  {
+   "values": {
+    "x1": 99.861,
+    "sbp": 80.2,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.8272066735231273,
+   "probability": 0.304236028117469
+  },
+  {
+   "values": {
+    "x1": 89.404,
+    "sbp": 173.2,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.5388959762033532,
+   "probability": 0.17669582466753195
+  },
+  {
+   "values": {
+    "x1": 80.703,
+    "sbp": 184.0,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.361251625335804,
+   "probability": 0.41065661654381563
+  },
+  {
+   "values": {
+    "x1": 13.085,
+    "sbp": 172.3,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -0.6831065573770492,
+   "probability": 0.33556830423662387
+  },
+  {
+   "values": {
+    "x1": 89.593,
+    "sbp": 173.7,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -1.042281442959863,
+   "probability": 0.26071002789588926
+  },
+  {
+   "values": {
+    "x1": 77.661,
+    "sbp": 182.1,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -2.529673519492149,
+   "probability": 0.07380396070458749
+  },
+  {
+   "values": {
+    "x1": 109.086,
+    "sbp": 123.2,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.7829115915559142,
+   "probability": 0.31369271092912354
+  },
+  {
+   "values": {
+    "x1": 105.755,
+    "sbp": 159.5,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.5827804440149305,
+   "probability": 0.17040206371067917
+  },
+  {
+   "values": {
+    "x1": 78.754,
+    "sbp": 83.9,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.7037987016464371,
+   "probability": 0.33097054553390354
+  },
+  {
+   "values": {
+    "x1": 12.209,
+    "sbp": 183.2,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.4873360655737705,
+   "probability": 0.3805213230132831
+  },
+  {
+   "values": {
+    "x1": 28.324,
+    "sbp": 194.2,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.747182479700625,
+   "probability": 0.3214355340756087
+  },
+  {
+   "values": {
+    "x1": 39.773,
+    "sbp": 193.3,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.2588206289566266,
+   "probability": 0.4356536457906292
+  },
+  {
+   "values": {
+    "x1": 19.501,
+    "sbp": 189.0,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": 0.012663934426229508,
+   "probability": 0.5031659412951222
+  },
+  {
+   "values": {
+    "x1": 96.426,
+    "sbp": 92.5,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.4601574931952583,
+   "probability": 0.1884432382221224
+  },
+  {
+   "values": {
+    "x1": 56.735,
+    "sbp": 157.7,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": -0.05809547129825514,
+   "probability": 0.4854802157364387
+  },
+  {
+   "values": {
+    "x1": 103.834,
+    "sbp": 191.8,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.7632722472936191,
+   "probability": 0.31793624788995895
+  },
+  {
+   "values": {
+    "x1": 107.059,
+    "sbp": 98.2,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.8487148702444387,
+   "probability": 0.29970251228836214
+  },
+  {
+   "values": {
+    "x1": 32.993,
+    "sbp": 95.6,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.6655779495849629,
+   "probability": 0.3394877179090603
+  },
+  {
+   "values": {
+    "x1": 51.53,
+    "sbp": 137.2,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": 0.02622015059797498,
+   "probability": 0.5065546621283012
+  },
+  {
+   "values": {
+    "x1": 82.815,
+    "sbp": 158.3,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -1.4874112621798226,
+   "probability": 0.1843106007705616
+  },
+  {
+   "values": {
+    "x1": 99.98,
+    "sbp": 173.5,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -1.0462230669657502,
+   "probability": 0.2599510349241284
+  },
+  {
+   "values": {
+    "x1": 43.212,
+    "sbp": 174.1,
+    "group": "b"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.1020617503576724,
+   "probability": 0.24935378384843698
+  },
+  {
+   "values": {
+    "x1": 36.448,
+    "sbp": 146.7,
+    "group": "a"
+   },
+   "stage": "I",
+   "linearPredictor": -0.5251441845546918,
+   "probability": 0.3716501401940458
+  },
+  {
+   "values": {
+    "x1": 59.09,
+    "sbp": 143.3,
+    "group": "b"
+   },
+   "stage": "II",
+   "linearPredictor": -0.3384978319059799,
+   "probability": 0.41617441773913205
+  },
+  {
+   "values": {
+    "x1": 37.14,
+    "sbp": 187.8,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.4992672276246088,
+   "probability": 0.37771288847295564
+  },
+  {
+   "values": {
+    "x1": 12.73,
+    "sbp": 165.4,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -1.3880901639344263,
+   "probability": 0.1997128263390306
+  },
+  {
+   "values": {
+    "x1": 22.645,
+    "sbp": 113.0,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": 0.7064066393442623,
+   "probability": 0.6696066728405238
+  },
+  {
+   "values": {
+    "x1": 41.311,
+    "sbp": 115.9,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -0.5071412937857834,
+   "probability": 0.3758639117288478
+  },
+  {
+   "values": {
+    "x1": 87.339,
+    "sbp": 171.4,
+    "group": "a"
+   },
+   "stage": "III",
+   "linearPredictor": -2.0174488151326813,
+   "probability": 0.11738304661885515
+  },
+  {
+   "values": {
+    "x1": 89.927,
+    "sbp": 135.9,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -2.0569957720167746,
+   "probability": 0.1133474037603157
+  },
+  {
+   "values": {
+    "x1": 27.78,
+    "sbp": 86.3,
+    "group": "b"
+   },
+   "stage": "I",
+   "linearPredictor": 0.6075495081967213,
+   "probability": 0.6473816093288784
+  },
+  {
+   "values": {
+    "x1": 21.542,
+    "sbp": 143.0,
+    "group": "a"
+   },
+   "stage": "II",
+   "linearPredictor": -0.3274331475409836,
+   "probability": 0.418865308658172
+  },
+  {
+   "values": {
+    "x1": 54.04,
+    "sbp": 142.9,
+    "group": "b"
+   },
+   "stage": "III",
+   "linearPredictor": -0.6021533461185045,
+   "probability": 0.3538511967792621
+  },
+  {
+   "values": {
+    "x1": 14.59,
+    "sbp": 137.2,
+    "group": "a"
+   },
+   "stage": "IV",
+   "linearPredictor": -0.9997622950819672,
+   "probability": 0.26898815956028765
+  }
+ ]
+}
