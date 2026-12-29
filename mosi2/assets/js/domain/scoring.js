@@ -122,7 +122,7 @@ export function scoreEquation({ equation, model, values, staging, input, cutoffC
   if (!staging.stages) return { status: "blocked", reasons: [reason(staging.code, staging.text)] };
 
   const reasons = [];
-  if (!cutoffConfirmed) {
+  if (cutoffConfirmed !== true) {
     reasons.push(reason("CUTOFF_NOT_CONFIRMED", "Confirm that the evidence above was available before this treatment began.", "cutoff"));
   }
   if (staging.status !== "exact" && model.terms.some((t) => t.factors.some(usesStage))) {

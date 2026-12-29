@@ -14,8 +14,8 @@
 | M, O and stage rules | Work order text | No accepted file to compare | Yes | Yes | Not performed | Yes |
 | Si evidence routes | Work order text | No accepted file to compare | Yes | Yes | Not performed | Yes |
 | Endpoint list, EQ01 to EQ17 | Work order text | No accepted file to compare | Yes | Yes | – | Shown as information |
-| Models EQ01 to EQ17 | No | No | No | Engine only | Not performed | No |
-| Performance results | No | No | No | No | – | No |
+| Models EQ01 to EQ17 | Not released to this repository | No | No | Engine only | Not performed | No |
+| Performance results | Not released to this repository | No | No | No | – | No |
 
 **Approval.** On 2026-12-29 the project owner, asked directly, approved for release in this public repository:
 
@@ -32,18 +32,21 @@ No separate institutional approval document was supplied or reviewed.
 
 ## Tests
 
+Each row is a different kind of evidence. One does not stand in for another.
+
 | Kind of evidence | Result |
 |---|---|
-| **Rule tests** (staging, answers, reports, release checks) | 88 of 88 passed |
+| **Rule tests** (staging, answers, numbers, reports, release checks) | 114 of 114 passed |
 | Stage table against a separately written Python program | 340 of 340 combinations matched |
-| Evidence cases against the same program | 1,500 of 1,500 matched |
+| Evidence cases against the same program | 1,764 of 1,764 matched |
 | **Synthetic math:** scoring engine against high-precision Python, invented coefficients | 200 of 200 cases within 1e-10 |
-| **Parity with the study's own code** | Not performed; nothing to compare with |
-| **Browser** (Chromium): keyboard, touch, privacy, print, copy, 200% text | 39 of 39 passed |
-| **Accessibility:** axe at seven widths from 320 to 1440 px, light and dark | 14 of 14 passed, no violations |
-| **Clinical validation** | Not performed |
+| **Parity with the study's own engine** | Not performed. Results received for 0 of 21 prepared fictional cases. |
+| **Browser, Chromium:** keyboard, touch, privacy, numbers, layout, print, copy, 200% text | 58 of 58 passed |
+| **Accessibility, Chromium:** axe at seven widths from 320 to 1440 px, light and dark | 14 of 14 passed, no violations |
+| **Browser and accessibility, Firefox and WebKit** | Pending: the first full run on this version has not been recorded yet |
+| **Clinical or external validation** | Not performed |
 
-These results show that the software follows the written rules. Firefox, Safari and screen readers have not been tested.
+These results show that the software follows the written rules. WebKit automation is not Safari on a real device. No screen reader or manual assistive-technology test has been done.
 
 ## Original MOSI baseline
 

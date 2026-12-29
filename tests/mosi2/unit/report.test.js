@@ -104,5 +104,32 @@ test("another type of diabetes leaves the O point open and the type 2 routes clo
   const r = report({ ...enter, bmiDirect: "37", htn: "present", glycemia: "other", uacr: "persistent" });
   assert.equal(r.headline, "Stage I or II");
   assert.equal(r.chips[2].code, "Si0");
-  assert.deepEqual(r.settle, []);
+  assert.deepEqual(r.settle.map((x) => x.id), ["glycemia"], "prediabetes or the HbA1c criterion would settle it");
+});
+
+test("an unusable number in an out-of-scope case prints as unusable, and no stage is claimed", () => {
+  for (const [raw, line] of [[{ ...enter, adult: "no", bmiDirect: "36,2" }, "Baseline BMI: Entry cannot be used"], [{ ...enter, bmiDirect: "25", fib4: "abc" }, "FIB-4: Entry cannot be used"]]) {
+    const { input } = buildCase(raw);
+    const r = buildReport({ input, staging: stageCase(input) });
+    assert.equal(r.headline, "Outside scope");
+    assert.equal(r.kind, "This report gives no stage.");
+    assert.ok(reportText(r).includes(line), line);
+    assert.doesNotMatch(reportText(r), /object/);
+  }
+});
+
+test("the past-dialysis explanation also appears next to other open evidence", () => {
+  const past = { ...enter, bmiDirect: "37", htn: "present", dialysis: "maintenance", dialysisRecency: "beyond", recovery: "unknown" };
+  for (const extra of [{ transplant: "kidney", graft: "unknown" }, { ckd: "present", egfr: "conflicting" }]) {
+    const r = report({ ...past, ...extra });
+    assert.equal(r.headline, "Stage III or IV");
+    assert.match(r.rule, /^Stage III or IV — current dialysis status is unresolved\./);
+    assert.ok(r.settle.some((x) => x.id === "recovery"));
+    assert.ok(r.reasons.length > 0, "the other open evidence is listed too");
+  }
+});
+
+test("type 1 diabetes is listed as recorded but not counted", () => {
+  const r = report({ ...enter, bmiDirect: "37", glycemia: "t1d" });
+  assert.match(r.noted.join(), /Type 1 diabetes alone/);
 });

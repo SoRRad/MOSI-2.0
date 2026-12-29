@@ -41,12 +41,12 @@ function chips(s) {
 
 const plural = (n, one, many) => (n === 1 ? one : many);
 
-/** Past maintenance dialysis on its own keeps Stage III and IV open. */
-const dialysisDecides = (s) => s.stages.join() === "III,IV" && s.trace.some((r) => r.text === UNRESOLVED_DIALYSIS && s.deciding.includes(r.field));
+/** Unresolved past maintenance dialysis keeps Stage III and IV open. */
+const dialysisDecides = (s) => s.stages.join() === "III,IV" && s.trace.some((r) => r.text === UNRESOLVED_DIALYSIS);
 
 function rule(s) {
   if (dialysisDecides(s)) return `Stage III or IV — ${UNRESOLVED_DIALYSIS[0].toLowerCase()}${UNRESOLVED_DIALYSIS.slice(1)}`;
-  if (s.status === "possible") return "The entered evidence fits more than one stage. These are possibilities, not a statistical range.";
+  if (s.status === "possible") return "The entered evidence fits more than one stage. These are possibilities worked out by this tool, not a statistical range.";
   const [stage] = s.stages;
   const { tiers } = s.si;
   if (stage === "IV") return "Si3 always gives Stage IV.";
@@ -73,11 +73,12 @@ function reasons(s) {
 
 /** Entered evidence that a reader might expect to count, but that does not raise the tier. */
 const NOTED = {
+  glycemia: (r) => r.supplied === "t1d",
   uacr: (r) => r.state === "not_applicable" && r.supplied !== null,
   dialysis: (r) => r.supplied === "nonqualifying" || r.supplied === "maintenance",
   transplant: (r) => r.supplied !== null && r.supplied !== "none",
 };
-const noted = (s) => s.trace.filter((r) => r.tiers?.join() === "0" && NOTED[r.route]?.(r)).map((r) => r.text);
+const noted = (s) => s.trace.filter((r) => (r.tiers === null || r.tiers.join() === "0") && NOTED[r.route]?.(r)).map((r) => r.text);
 
 /** Open evidence that is not what keeps the stage from being exact. */
 const otherGaps = (s) => s.trace.filter((r) => r.state === "unresolved" && !s.deciding.includes(r.field)).map((r) => r.text);
@@ -104,7 +105,7 @@ export const enteredValues = (input) => QUESTIONS
   .filter((q) => q.id !== "bmiMethod" && !(q.id === "organReview" && input.organReview === "enter") && isVisible(q, input) && (input[q.id] !== undefined || q.optional) && (q.id !== "dialysisDays" || input[q.id] !== undefined))
   .map((q) => ({
     label: q.list ? `Documented: ${join(q.list.map((x) => x.replace(/^[DCO]/, (c) => c.toLowerCase())))}` : q.label,
-    value: input[q.id] === undefined ? "Not measured or not entered" : q.type === "number" ? `${input[q.id]} ${q.unit}` : optionLabel(q.id, input[q.id]),
+    value: input[q.id] === undefined ? "Not measured or not entered" : input[q.id] === INVALID ? "Entry cannot be used" : q.type === "number" ? `${input[q.id]} ${q.unit}` : optionLabel(q.id, input[q.id]),
   }));
 
 function prediction({ equation, model, values, score, input }) {
@@ -144,7 +145,7 @@ export function buildReport({ input, staging: s, example = "", scored = null }) 
     otherGaps: staged ? otherGaps(s) : [],
     notMeasured: staged ? notMeasured(s) : "",
     missingTests: staged && missingTests(s).length ? `Not measured: ${missingTests(s).join(", ")}.` : "",
-    kind: scored?.score.status === "ok" ? "Stage and research probability." : "Stage-only report. No outcome probability is included.",
+    kind: !staged ? "This report gives no stage." : scored?.score.status === "ok" ? "Stage and research probability." : "Stage-only report. No outcome probability is included.",
     evidence: staged ? evidenceRows(s) : [],
     inputs: enteredValues(input),
     prediction: scored ? prediction({ ...scored, input }) : null,

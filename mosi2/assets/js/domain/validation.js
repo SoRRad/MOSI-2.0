@@ -19,6 +19,20 @@ export function readNumber(field, raw) {
   return { state: "valid", value };
 }
 
+/**
+ * Checks answers that did not come through the form. A missing answer is allowed here and stays open;
+ * anything that is present must be a listed option or a number in range, and must not contradict another answer.
+ */
+export function inputProblem(input) {
+  for (const q of QUESTIONS) {
+    const value = input[q.id];
+    if (value === undefined || value === null || q.role === "display") continue;
+    const ok = q.type === "number" ? isNumber(value) && readNumber(q, value).state === "valid" : q.options.some((o) => o.value === value);
+    if (!ok) return `${q.testName ?? q.short ?? q.label} is not a usable answer, so no stage is given.`;
+  }
+  return contradictions(input)[0]?.message ?? null;
+}
+
 function contradictions(input) {
   const found = [];
   const add = (field, message) => found.push({ field, message });
@@ -72,6 +86,10 @@ export function buildCase(raw) {
   const entered = parts.map((id) => input[id]);
   if (entered.includes(INVALID)) input.bmi = INVALID;
   else if (parts.length && entered.every(isNumber)) input.bmi = toBmi(...entered);
+  const { min, max } = QUESTIONS.find((q) => q.id === "bmiDirect");
+  if (isNumber(input.bmi) && (input.bmi < min || input.bmi > max) && !errors.length) {
+    errors.push({ field: parts.at(-1), message: `This height and weight give a BMI outside ${min} to ${max}. Check both.` });
+  }
   return { input, errors: [...errors, ...contradictions(input)], missing };
 }
 

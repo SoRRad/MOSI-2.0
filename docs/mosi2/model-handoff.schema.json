@@ -1,0 +1,568 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "MOSI 2.0 model hand-off",
+ "description": "One file per equation, EQ01 to EQ17. Keep completed files outside this repository until public release of that exact file is approved. Do not fill values from rounded manuscript tables.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "equationId",
+  "identity",
+  "outcome",
+  "eligibility",
+  "scale",
+  "intercept",
+  "predictors",
+  "terms",
+  "conventions",
+  "provenance",
+  "release",
+  "referencePredictions"
+ ],
+ "properties": {
+  "equationId": {
+   "enum": [
+    "EQ01",
+    "EQ02",
+    "EQ03",
+    "EQ04",
+    "EQ05",
+    "EQ06",
+    "EQ07",
+    "EQ08",
+    "EQ09",
+    "EQ10",
+    "EQ11",
+    "EQ12",
+    "EQ13",
+    "EQ14",
+    "EQ15",
+    "EQ16",
+    "EQ17"
+   ]
+  },
+  "identity": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "scientificVersion",
+    "architecture",
+    "sourceFile",
+    "sourceSha256"
+   ],
+   "properties": {
+    "scientificVersion": {
+     "type": "string",
+     "minLength": 1
+    },
+    "architecture": {
+     "const": "AMENDED_ALT_A"
+    },
+    "sourceFile": {
+     "type": "string",
+     "minLength": 1,
+     "description": "File name only, no internal path"
+    },
+    "sourceSha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "outcome": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "modality",
+    "definition",
+    "months"
+   ],
+   "properties": {
+    "modality": {
+     "enum": [
+      "surgery",
+      "medication"
+     ]
+    },
+    "definition": {
+     "type": "string",
+     "minLength": 1
+    },
+    "months": {
+     "enum": [
+      12,
+      24,
+      36
+     ]
+    }
+   }
+  },
+  "eligibility": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "field",
+     "allowed",
+     "text"
+    ],
+    "properties": {
+     "field": {
+      "type": "string",
+      "minLength": 1
+     },
+     "allowed": {
+      "type": "array",
+      "minItems": 1
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "description": "Population the model was developed in. It is separate from staging evidence and from a clinical diagnosis."
+  },
+  "scale": {
+   "const": "logit"
+  },
+  "intercept": {
+   "type": "number",
+   "description": "Full precision"
+  },
+  "predictors": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "oneOf": [
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "label",
+       "definition",
+       "whenMissing",
+       "type",
+       "unit",
+       "min",
+       "max",
+       "pipeline"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1
+       },
+       "definition": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Variable-specific source rule, including its day window for this treatment"
+       },
+       "whenMissing": {
+        "enum": [
+         "block",
+         "fallback_126"
+        ],
+        "description": "fallback_126 is accepted only for sbp in EQ02, EQ04 and EQ06. An invalid entry always blocks."
+       },
+       "type": {
+        "const": "continuous"
+       },
+       "unit": {
+        "type": "string",
+        "minLength": 1
+       },
+       "min": {
+        "type": "number"
+       },
+       "max": {
+        "type": "number"
+       },
+       "integer": {
+        "type": "boolean"
+       },
+       "pipeline": {
+        "type": "array",
+        "description": "In the order the scorer applies them",
+        "items": {
+         "oneOf": [
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "op",
+            "lower",
+            "upper"
+           ],
+           "properties": {
+            "op": {
+             "const": "winsorize"
+            },
+            "lower": {
+             "type": "number"
+            },
+            "upper": {
+             "type": "number"
+            }
+           }
+          },
+          {
+           "type": "object",
+           "additionalProperties": false,
+           "required": [
+            "op",
+            "center",
+            "scale"
+           ],
+           "properties": {
+            "op": {
+             "const": "standardize"
+            },
+            "center": {
+             "type": "number"
+            },
+            "scale": {
+             "type": "number"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "name",
+       "label",
+       "definition",
+       "whenMissing",
+       "type",
+       "reference",
+       "levels"
+      ],
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "label": {
+        "type": "string",
+        "minLength": 1
+       },
+       "definition": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Variable-specific source rule, including its day window for this treatment"
+       },
+       "whenMissing": {
+        "enum": [
+         "block",
+         "fallback_126"
+        ],
+        "description": "fallback_126 is accepted only for sbp in EQ02, EQ04 and EQ06. An invalid entry always blocks."
+       },
+       "type": {
+        "const": "categorical"
+       },
+       "reference": {
+        "type": "string",
+        "minLength": 1
+       },
+       "levels": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "value",
+          "label"
+         ],
+         "properties": {
+          "value": {
+           "type": "string",
+           "minLength": 1
+          },
+          "label": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  },
+  "terms": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "name",
+     "coefficient",
+     "factors"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "coefficient": {
+      "type": "number",
+      "description": "Full precision"
+     },
+     "factors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "oneOf": [
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "kind",
+          "predictor"
+         ],
+         "properties": {
+          "kind": {
+           "const": "linear"
+          },
+          "predictor": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "kind",
+          "predictor",
+          "level"
+         ],
+         "properties": {
+          "kind": {
+           "const": "level"
+          },
+          "predictor": {
+           "type": "string",
+           "minLength": 1
+          },
+          "level": {
+           "type": "string",
+           "minLength": 1
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "kind",
+          "level"
+         ],
+         "properties": {
+          "kind": {
+           "const": "stage"
+          },
+          "level": {
+           "enum": [
+            "I",
+            "II",
+            "III",
+            "IV"
+           ]
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "kind"
+         ],
+         "properties": {
+          "kind": {
+           "const": "stage_lin"
+          }
+         }
+        },
+        {
+         "type": "object",
+         "additionalProperties": false,
+         "required": [
+          "kind",
+          "predictor",
+          "knots",
+          "index",
+          "normalized"
+         ],
+         "properties": {
+          "kind": {
+           "const": "rcs"
+          },
+          "predictor": {
+           "type": "string",
+           "minLength": 1
+          },
+          "knots": {
+           "type": "array",
+           "minItems": 3,
+           "items": {
+            "type": "number"
+           }
+          },
+          "index": {
+           "type": "integer",
+           "minimum": 0
+          },
+          "normalized": {
+           "type": "boolean"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "conventions": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "stageLin",
+    "splineBasis",
+    "shrinkage",
+    "calendarEra"
+   ],
+   "properties": {
+    "stageLin": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Numeric coding of Stages I to IV"
+    },
+    "splineBasis": {
+     "type": "string",
+     "minLength": 1,
+     "description": "Basis, normalization, and whether knots are on the raw or transformed scale; 'none' if there is no spline"
+    },
+    "shrinkage": {
+     "enum": [
+      "incorporated",
+      "none"
+     ]
+    },
+    "calendarEra": {
+     "type": "string",
+     "minLength": 1,
+     "description": "How calendar year or era enters the score, and the value to use now; 'none' if it does not"
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "fitDate",
+    "scorerRevision",
+    "scorerSha256"
+   ],
+   "properties": {
+    "fitDate": {
+     "type": "string",
+     "minLength": 1
+    },
+    "scorerRevision": {
+     "type": "string",
+     "minLength": 1
+    },
+    "scorerSha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "release": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "status",
+    "approvalRecord",
+    "approvedOn"
+   ],
+   "properties": {
+    "status": {
+     "enum": [
+      "not_reviewed",
+      "approved_public",
+      "refused"
+     ]
+    },
+    "approvalRecord": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "approvedOn": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    }
+   }
+  },
+  "referencePredictions": {
+   "type": "array",
+   "minItems": 1,
+   "description": "Entirely fictional cases scored by the frozen study scorer",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "inputs",
+     "stage",
+     "linearPredictor",
+     "probability"
+    ],
+    "properties": {
+     "inputs": {
+      "type": "object"
+     },
+     "stage": {
+      "enum": [
+       "I",
+       "II",
+       "III",
+       "IV"
+      ]
+     },
+     "linearPredictor": {
+      "type": "number"
+     },
+     "probability": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "exclusiveMaximum": 1
+     }
+    }
+   }
+  }
+ }
+}

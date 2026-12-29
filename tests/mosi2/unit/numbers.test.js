@@ -153,3 +153,60 @@ test("transplant and diagnosis fixtures", () => {
   assert.equal(stageCase({ ...organ, transplant: "kidney", graft: "functioning", egfr: "below60" }).exactStage, "III");
   assert.deepEqual(stageCase({ ...organ, ckd: "present" }).si.tiers, [2]);
 });
+
+test("staging refuses answers that are not on the list, out of range, or contradictory", () => {
+  const answers = ["htn", "lipids", "osa", "glycemia", "organReview", "ckd", "microvascular", "dialysis", "dialysisRecency", "recovery", "cirrhosis", "cardiac", "stroke", "transplant", "graft", "egfr", "uacr"];
+  for (const id of answers) {
+    for (const x of ["yes", "", true, 1, {}, "constructor"]) assert.equal(stageCase({ ...organ, [id]: x }).status, "invalid_input", `${id} ${String(x)}`);
+  }
+  for (const bad of [{ bmi: 1e9 }, { fib4: 5000 }, { dialysis: "maintenance", dialysisRecency: "within", dialysisDays: 200 },
+    { dialysis: "maintenance", dialysisRecency: "beyond", dialysisDays: 50, recovery: "met" }, { recovery: "met", egfr: "below15" }]) {
+    assert.equal(stageCase({ ...organ, ...bad }).status, "invalid_input", JSON.stringify(bad));
+  }
+});
+
+test("a missing answer stays open and never counts as no", () => {
+  for (const id of ["htn", "lipids", "osa", "glycemia"]) {
+    const s = stageCase({ ...base, [id]: undefined, ...(id === "htn" ? { lipids: "present" } : {}) });
+    assert.deepEqual([s.exactStage, s.stages], [null, ["I", "II"]], id);
+  }
+});
+
+test("only an explicit true confirms the evidence cutoff", () => {
+  for (const x of ["false", "no", "true", [], {}, 1, NaN, false, undefined]) {
+    const r = scoreEquation({ equation: getEquation("EQ02"), model, values: { x1: 42, group: "a", sbp: 120 }, staging: stageCase(base), input: base, cutoffConfirmed: x });
+    assert.deepEqual(r.reasons?.map((y) => y.code), ["CUTOFF_NOT_CONFIRMED"], String(x));
+  }
+});
+
+test("a height and weight that give an impossible BMI are an error, not a stage", () => {
+  assert.deepEqual(buildCase({ ...form, bmiMethod: "metric", heightCm: "100", weightKg: "300" }).errors.map((e) => e.field), ["heightCm"]);
+});
+
+/* Source-alignment order: three edge cases. */
+test("unknown dialysis keeps known injury and never sets a tier of its own", () => {
+  const tiers = (extra) => stageCase({ ...organ, dialysis: "unknown", ...extra }).si.tiers;
+  assert.deepEqual(tiers(), [0, 2, 3]);
+  assert.deepEqual(tiers({ glycemia: "t2d", microvascular: "present" }), [1, 2, 3]);
+  assert.deepEqual(tiers({ ckd: "present" }), [2, 3]);
+  assert.deepEqual(tiers({ transplant: "kidney", graft: "functioning" }), [2, 3]);
+  assert.equal(stageCase({ ...organ, dialysis: "unknown", transplant: "heart", graft: "failed" }).exactStage, "IV");
+  assert.equal(stageCase({ ...organ, dialysis: "unknown", egfr: "below15" }).exactStage, "IV");
+});
+
+test("failure without a named organ is not Stage IV, and says why the organ matters", () => {
+  const s = stageCase({ ...organ, transplant: "unspecified", graft: "failed" });
+  assert.deepEqual([s.exactStage, s.stages, s.settle], [null, ["I", "III", "IV"], ["transplant"]]);
+  assert.match(s.trace.find((r) => r.route === "transplant").text, /Only current failure of a named organ/);
+  assert.equal(stageCase({ ...organ, transplant: "unspecified", graft: "failed", dialysis: "maintenance", dialysisRecency: "within" }).exactStage, "IV");
+  assert.equal(stageCase({ ...organ, transplant: "unspecified", graft: "failed", egfr: "below15" }).exactStage, "IV");
+});
+
+test("type 1 diabetes alone adds no O point; another type is never type 2", () => {
+  const o = (glycemia, extra) => stageCase({ ...base, glycemia, ...extra });
+  assert.deepEqual(o("t1d").o, { min: 1, max: 1 });
+  assert.equal(o("t1d").exactStage, "I");
+  assert.deepEqual(o("other").o, { min: 1, max: 2 });
+  assert.deepEqual(o("lab").o, { min: 2, max: 2 });
+  for (const g of ["t1d", "other", "lab"]) assert.deepEqual(o(g, { uacr: "persistent" }).si.tiers, [0], g);
+});

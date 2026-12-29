@@ -5,7 +5,7 @@
  * optional  may stay blank; blank means "not measured" and is reported that way
  * help      [short explanation, longer definition], shown from the information button
  */
-import { DIALYSIS_WINDOW_DAYS, FIB4_THRESHOLD, NONKIDNEY_ORGANS } from "../domain/evidence.js";
+import { DIALYSIS_WINDOW_DAYS, FIB4_THRESHOLD, FIB4_WINDOW_DAYS, GRAFT_FAILURE_WINDOW_DAYS, NONKIDNEY_ORGANS } from "../domain/evidence.js";
 
 const opt = (value, label) => ({ value, label });
 const FOUND = [opt("present", "Documented"), opt("not_established", "Not found"), opt("unknown", "Unknown")];
@@ -25,7 +25,7 @@ export const QUESTIONS = [
     { role: "display", initial: "direct" }),
   number("bmiDirect", "baseline", "Baseline BMI", "kg/m²", 10, 150, { showIf: (v) => v.bmiMethod === "direct",
     help: ["Enter BMI as recorded, without rounding. For example, 34.96 is class M1 and 35 is class M2.",
-      "Baseline means before the procedure for surgery, or before treatment starts for medication. Classes begin at exactly 30, 35, 40, 45 and 50. BMI below 30 is outside the scope of the tool."] }),
+      "Baseline is the point before treatment, not today. The study used a weight from 180 days to 1 day before surgery, or from 90 days before medication up to the day it started. Classes begin at exactly 30, 35, 40, 45 and 50. BMI below 30 is outside the scope of the tool."] }),
   number("heightCm", "baseline", "Measured height", "cm", 100, 250, { showIf: (v) => v.bmiMethod === "metric" }),
   number("weightKg", "baseline", "Measured weight", "kg", 20, 500, { showIf: (v) => v.bmiMethod === "metric" }),
   number("heightFt", "baseline", "Measured height, feet", "ft", 3, 8, { showIf: (v) => v.bmiMethod === "us", integer: true }),
@@ -41,10 +41,11 @@ export const QUESTIONS = [
     help: ["A documented diagnosis adds one O point.", "Snoring or suspected sleep apnea does not count. Choose Unknown if testing is still under way."] }),
   choice("glycemia", "metabolic", "Diabetes or prediabetes", [
     opt("t2d", "Type 2 diabetes, documented"), opt("prediabetes", "Prediabetes, documented"),
-    opt("lab", "No diagnosis, but repeated HbA1c meets the study criterion"),
-    opt("other", "Another type of diabetes"), opt("not_established", "Not found"), opt("unknown", "Unknown")],
+    opt("lab", "Repeated HbA1c meets the study criterion, neither of these documented"),
+    opt("t1d", "Type 1 diabetes only"), opt("other", "Another type of diabetes, HbA1c criterion not confirmed"),
+    opt("not_established", "Not found"), opt("unknown", "Unknown, or type unclear")],
     { help: ["Any of the first three answers adds one O point. They never add two.",
-      "Only documented type 2 diabetes opens the diabetic kidney, eye and nerve disease routes. An HbA1c result alone does not. The study applies specific HbA1c ranges on separate dates; choose that answer only if you have checked them. The rules supplied for this tool do not cover other types, such as type 1. With that answer, the O point stays open."] }),
+      "Only documented type 2 diabetes opens the diabetic kidney, eye and nerve disease routes. An HbA1c result alone does not. The study has an exact rule for repeated HbA1c, including ranges, separate dates and diabetes type. That rule is not built in, so choose the answer only if the study definition is confirmed; two results of 5.7% or above are not enough. Type 1 diabetes alone adds no point. Another type leaves the point open. If type 2 diabetes or prediabetes is also documented, choose that."] }),
 
   /* Organ evidence */
   choice("organReview", "organ", "Does the record document any of these?", [
@@ -97,7 +98,7 @@ export const QUESTIONS = [
     opt("functioning", "Confirmed functioning"), opt("failed", "Qualifying current failure documented"), opt("unknown", "Unknown")],
     { showIf: (v) => detailed(v) && SOLID.includes(v.transplant),
       help: ["Current failure of the transplanted organ qualifies as Si3. A functioning kidney transplant is Si2. Other functioning transplants do not raise the stage by themselves.",
-        "Failure must be current and documented for a named organ. If the organ is not specified, the stage stays open. Rejection, infection, waitlisting or immune-suppressing medication is not failure. For organs other than the kidney, a normal eGFR or the lack of a failure code does not confirm function. A kidney transplant with eGFR 20 to 29 has not failed on that value alone."] }),
+        `Qualifying failure is recorded for a named organ at an active encounter within ${GRAFT_FAILURE_WINDOW_DAYS} days of baseline, without recovery and not just around the time of the transplant. The study’s exact code list is not built in, so confirm the criterion yourself. If the organ is not named, the stage stays open. Rejection, infection, waitlisting or immune-suppressing medication is not failure. For organs other than the kidney, a normal eGFR or the lack of a failure code does not confirm function. A kidney transplant with eGFR 20 to 29 has not failed on that value alone.`] }),
 
   /* Optional laboratory evidence */
   choice("egfr", "labs", "Persistent low eGFR", [
@@ -113,10 +114,10 @@ export const QUESTIONS = [
     opt("not_met", "Measured, criterion not met")],
     { optional: true, blank: "Not measured or not entered", testName: "UACR",
       help: ["UACR is a urine test. It is not serum albumin, the albumin-to-globulin ratio or a general urine protein result.",
-        "It counts only with documented type 2 diabetes, where a persistent elevation qualifies as Si1. One raised result is not enough. Leaving it blank does not change the stage, but does not show that the kidneys are normal either."] }),
+        "It counts only with documented type 2 diabetes, where a persistent elevation qualifies as Si1. One raised result is not enough. Any outpatient results from before baseline can be used; there is no fixed look-back. Leaving it blank does not change the stage, but does not show that the kidneys are normal either."] }),
   number("fib4", "labs", "FIB-4", "index", 0, 100, { optional: true, testName: "FIB-4",
-    help: [`FIB-4 is a liver fibrosis score. A recent value above ${FIB4_THRESHOLD} qualifies as Si2. Exactly ${FIB4_THRESHOLD} does not.`,
-      "Enter a value already calculated for the study. Leaving it blank does not change the stage, but does not show that the liver is normal either."] }),
+    help: [`FIB-4 is a liver fibrosis score. A value above ${FIB4_THRESHOLD} qualifies as Si2. Exactly ${FIB4_THRESHOLD} does not.`,
+      `Enter the most recent qualifying value from the ${FIB4_WINDOW_DAYS} days before baseline: up to the day before surgery, or up to the day medication starts. Leaving it blank does not change the stage, but does not show that the liver is normal either.`] }),
 ];
 
 export const GROUPS = {

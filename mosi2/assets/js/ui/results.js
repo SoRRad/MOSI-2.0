@@ -49,11 +49,12 @@ export function renderPending(items, note) {
   ].filter(Boolean);
 }
 
-export function renderResults(r, { evidenceOpen, onSwitchTier }) {
+export function renderResults(r, { evidenceOpen, onSwitchTier, note }) {
   return [
     el("p", { class: "headline" }, r.headline),
     r.basis && el("p", { class: "sub" }, r.basis),
     r.message && el("p", {}, r.message),
+    note && el("p", { class: "note" }, note),
     r.stages.length > 0 && stageScale(r.stages),
     r.chips.length > 0 && chipRow(r.chips),
     r.rule && section("h3", "Why this stage?", el("p", {}, r.rule), r.reasons.length > 0 && list(r.reasons)),

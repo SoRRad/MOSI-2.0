@@ -29,7 +29,7 @@ M1 to M5 start at BMI 30, 35, 40, 45 and 50, using the unrounded value. O counts
 3. Stage I: Si0, BMI 30 to under 40, O count ≤1
 4. Stage II: everything else in scope
 
-Another type of diabetes leaves that O point open and does not open the type 2 diabetes routes, because no rule was supplied.
+The diabetes condition means documented type 2 diabetes or prediabetes, or the study's repeated-HbA1c criterion. Type 1 diabetes alone is excluded and adds nothing. Another type of diabetes is not counted as type 2 and leaves the point open until prediabetes or the HbA1c criterion is settled. Only documented type 2 diabetes opens the Si1 routes.
 
 BMI below 30 or age under 18 is outside the scope.
 
@@ -89,6 +89,25 @@ When maintenance dialysis was more than 45 days before baseline, recovery is not
 > Stage III or IV — current dialysis status is unresolved. Maintenance dialysis was documented, but recent ongoing treatment or sustained recovery has not been established.
 
 This is a rule for handling uncertain records. It has not been validated against outcomes.
+
+It applies only to known maintenance dialysis. “Unknown” dialysis could mean none or acute treatment only (adds nothing), current maintenance (Si3), or past maintenance without shown recovery (Si2 or Si3). Each possibility is combined with the other evidence through the highest tier, so known injury is never lowered. These sets of possible stages are derived by this tool, not by the study.
+
+## Evidence windows
+
+Day 0 is the procedure date, or the first day of medication. It is never today's date.
+
+| Evidence | Surgery | Medication |
+|---|---|---|
+| Coded diagnoses | Any time to day −1 | Any time to day 0 |
+| Weight for BMI | −180 to −1 | −90 to 0 |
+| FIB-4, most recent qualifying | −365 to −1 | −365 to 0 |
+| Outpatient UACR | All history before the cutoff; no fixed look-back | Same |
+| Current graft failure | Organ-specific code at an active encounter within 180 days | Same |
+| Persistent eGFR, dialysis, recovery | Their own rules, above | Same |
+| Blood pressure and prescriptions, for equations | −180 to −1 | −180 to 0 |
+| Laboratory values and smoking, for equations | −365 to −1 | −365 to 0 |
+
+The user confirms the windows; the tool collects no calendar dates. They describe which records qualify. They do not create separate stage rules: the same evidence gives the same stage whichever treatment is chosen.
 
 ## Equations
 

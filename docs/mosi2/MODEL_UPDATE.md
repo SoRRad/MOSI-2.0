@@ -1,5 +1,13 @@
 # Adding or updating a model
 
+## What to hand over
+
+One file per equation, EQ01 to EQ17, following [model-handoff.schema.json](model-handoff.schema.json). It covers identity and hash, outcome and population, full-precision intercept and coefficients, each predictor's definition and day window, the order of transformations, winsorization, splines, category and `stage_lin` coding, shrinkage, calendar era, missing-input rules, provenance and release status. Include reference predictions for fictional cases from the frozen study scorer.
+
+Rounded manuscript tables are not a source. Approval to publish the staging criteria is not approval to publish a model. EQ02 is a sensible first pilot once its file is released.
+
+## Steps
+
 Everything in `mosi2/models/` is public as soon as it is pushed, including on a branch. Do steps 1 to 3 outside this repository.
 
 1. **Verify the source.** Confirm the bundle's version and SHA-256 against the accepted manifest.

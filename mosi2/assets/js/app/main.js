@@ -16,13 +16,22 @@ const state = { raw: {}, touched: new Set(), example: null, edited: false, clear
 
 const modelFor = (e) => (e && Object.hasOwn(APPROVED_MODELS, e.id) ? APPROVED_MODELS[e.id] : undefined);
 const isEnabled = (e) => validateModel(e, modelFor(e)).length === 0;
-const prediction = createPrediction(modelFor, isEnabled, (isTyping) => { markEdited(); if (isTyping) waitForPause(); else update(); });
+const prediction = createPrediction(modelFor, isEnabled, (how) => {
+  markEdited();
+  if (how === "typing") waitForPause();
+  else if (how === "left") afterLeaving();
+  else update();
+});
 
 const SECTION_NAMES = { baseline: "Baseline", metabolic: "Metabolic conditions", organ: "Organ evidence" };
 const exampleText = () => (state.example ? `${state.edited ? "Edited from a fictional example" : "Fictional example"}: ${state.example.label}` : "");
 const announce = (text) => { if (byId("status").textContent !== text) byId("status").textContent = text; };
 
 /* ---------- Result ---------- */
+
+/** Shown while a question whose answer was cleared is back on the page and still blank. */
+const clearedNote = () => (QUESTIONS.some((q) => state.cleared.has(q.id) && isVisible(q, state.raw))
+  ? "Some follow-up answers were cleared when their question was hidden. Enter them again if they apply." : "");
 
 function showPending(items, note) {
   state.report = null;
@@ -51,7 +60,7 @@ function showResult(input) {
     if (score.reasons?.some((r) => r.code === "PREDICTOR_MISSING") && prediction.tierOne()) onSwitchTier = () => prediction.switchTier();
   }
   state.report = buildReport({ input, staging, example: exampleText(), scored });
-  byId("result-body").replaceChildren(...renderResults(state.report, { evidenceOpen, onSwitchTier }));
+  byId("result-body").replaceChildren(...renderResults(state.report, { evidenceOpen, onSwitchTier, note: clearedNote() }));
   byId("print-summary").replaceChildren(...renderSummary(state.report));
   byId("print").disabled = false;
   byId("copy").disabled = false;
@@ -86,7 +95,7 @@ function update() {
   if (!items.length) { showResult(input); return; }
   prediction.show(false);
   if (byId("status").textContent.startsWith("Result:")) announce("The result was removed because an answer changed.");
-  showPending(items, QUESTIONS.some((q) => state.cleared.has(q.id) && isVisible(q, state.raw)) ? "Some follow-up answers were cleared when their question was hidden. Enter them again." : "");
+  showPending(items, clearedNote());
 }
 
 /* ---------- Form ---------- */
@@ -131,7 +140,11 @@ function updateAfterClick() {
 function waitForPause() {
   clearTimeout(timer);
   showPending([]);
-  timer = setTimeout(update, 350);
+  timer = setTimeout(updateAfterClick, 350);
+}
+function afterLeaving() {
+  clearTimeout(timer);
+  timer = setTimeout(updateAfterClick, 50);
 }
 
 function onAnswer(id, value, isTyping) {
@@ -142,7 +155,7 @@ function onAnswer(id, value, isTyping) {
   markEdited();
   if (isTyping) { waitForPause(); return; }
   syncVisibility();
-  if (question(id).type === "number") timer = setTimeout(updateAfterClick, 50);
+  if (question(id).type === "number") afterLeaving();
   else update();
 }
 
@@ -272,6 +285,14 @@ document.querySelector(".skip").addEventListener("click", (e) => {
 });
 setupTheme();
 setupResultPanel();
+/* Keep keyboard focus clear of the strip at the bottom. Not every browser applies scroll-padding to focus. */
+document.addEventListener("focusin", (e) => requestAnimationFrame(() => {
+  const strip = byId("strip");
+  if (pointerDown || strip.contains(e.target) || strip.classList.contains("away")) return;
+  const box = e.target.getBoundingClientRect();
+  const over = box.bottom + 8 - strip.getBoundingClientRect().top;
+  if (over > 0 && box.top > 0) window.scrollBy({ top: Math.min(over, box.top), behavior: "instant" });
+}));
 window.addEventListener("hashchange", () => route(true));
 route(false);
 document.documentElement.classList.add("ready");

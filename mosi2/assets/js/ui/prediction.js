@@ -80,7 +80,7 @@ export function createPrediction(modelFor, isEnabled, onChange) {
           (_, value, isTyping) => {
             state.raw[p.name] = value;
             if (!isTyping) touched.add(p.name);
-            onChange(isTyping);
+            onChange(isTyping ? "typing" : p.type === "categorical" ? undefined : "left");
           }));
       }
     }

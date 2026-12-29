@@ -58,7 +58,7 @@ test(`stage table matches the reference (${ref.staging.length} combinations)`, (
 });
 
 test(`evidence cases match the reference (${ref.evidence.length} cases)`, () => {
-  assert.equal(ref.evidence.length, 1500);
+  assert.equal(ref.evidence.length, 1764);
   const wrong = [];
   for (const c of ref.evidence) {
     const r = stageCase(c.input);

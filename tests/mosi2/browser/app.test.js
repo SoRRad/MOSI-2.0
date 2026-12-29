@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { inflateSync } from "node:zlib";
 import test, { after, before } from "node:test";
 import * as playwright from "playwright";
 import { EXAMPLES } from "../../../mosi2/assets/js/app/examples.js";
@@ -212,10 +213,13 @@ test("information opens by tap, and only one at a time", async (t) => {
     const box = await b.boundingBox();
     assert.ok(box.width >= 44 && box.height >= 44);
     await b.tap();
-    assert.equal(await page.locator(".info-panel:visible").count(), 1);
+    /* The browser may deliver the click a moment after the tap. The panel must then open and stay open. */
+    await page.getByRole("dialog", { name: `About ${topic}` }).waitFor();
+    await page.waitForTimeout(400);
+    assert.equal(await page.locator(".info-panel:visible").count(), 1, topic);
   }
   await page.tap("#title-metabolic");
-  assert.equal(await page.locator(".info-panel:visible").count(), 0);
+  await page.locator(".info-panel:visible").waitFor({ state: "detached" });
 });
 
 test("keyboard only: skip link, whole case and result links", async (t) => {
@@ -253,7 +257,8 @@ test("the mobile strip shows the stage, leads to the result, and never covers fo
   await page.focus("[name=adult]:checked");
   for (let i = 0; i < 45; i += 1) {
     await page.keyboard.press("Tab");
-    const hidden = await page.evaluate(() => {
+    const hidden = await page.evaluate(async () => {
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
       const a = document.activeElement; const strip = document.getElementById("strip");
       if (strip.contains(a) || strip.classList.contains("away") || a === document.body) return false;
       return a.getBoundingClientRect().bottom > strip.getBoundingClientRect().top + 1;
@@ -522,6 +527,48 @@ test("pasted SBP text is judged like typed text", async (t) => {
   assert.deepEqual(await outcome(page), { number: 2, fallback: false, error: false, stage: "Stage I" });
 });
 
+test("a click that leaves a prediction number still counts", async (t) => {
+  const page = await open(t, {}, withModel({ EQ01: { ...reference.model, equationId: "EQ01" }, EQ02: reference.model }));
+  await load(page, "ordinary");
+  await page.locator("[name=x_modality]").first().check();
+  await page.locator("[name=x_name]").first().check();
+  await pick(page, "x_tier", "Tier 2");
+  await page.check("[name=cutoff]");
+  const slowClick = async (target) => {
+    await target.evaluate((n) => n.scrollIntoView({ block: "center", behavior: "instant" }));
+    const box = await target.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.waitForTimeout(150);
+    await page.mouse.up();
+  };
+  await page.click("#input-p_sbp");
+  await page.keyboard.type("900");
+  await page.waitForTimeout(500);
+  await slowClick(page.locator("[name=p_group][value=a]"));
+  assert.equal(await page.locator("[name=p_group]:checked").getAttribute("value"), "a");
+  await page.waitForSelector("#error-p_sbp:not([hidden])");
+  await enter(page, "#input-p_x1", "42");
+  await enter(page, "#input-p_sbp", "");
+  await page.click("#input-p_x1");
+  await page.keyboard.type("1");
+  await page.waitForTimeout(500);
+  await slowClick(page.getByRole("button", { name: "Switch to the Tier 1 equation" }));
+  await page.waitForFunction(() => document.querySelector("[name=x_tier]:checked").value === "Tier 1");
+});
+
+test("an out-of-scope case with an unusable number prints in words", async (t) => {
+  const page = await open(t);
+  await load(page, "ordinary");
+  await enter(page, "#input-bmiDirect", "36,2");
+  await pick(page, "adult", "no");
+  assert.equal(await headline(page), "Outside scope");
+  const text = await page.textContent("#print-summary");
+  assert.match(text, /Baseline BMI\s*Entry cannot be used/);
+  assert.match(text, /This report gives no stage/);
+  assert.doesNotMatch(text, /object/);
+});
+
 test("a blank SBP has no fallback outside EQ02, EQ04 and EQ06", async (t) => {
   const page = await openScored(t, "EQ01");
   assert.equal((await outcome(page)).number, 0);
@@ -556,6 +603,16 @@ test("a cleared follow-up answer is explained, and does not come back", async (t
   assert.match(await page.textContent("#result-body"), /follow-up answers were cleared/);
   await pick(page, "dialysisRecency", "beyond");
   assert.equal(await page.inputValue("#input-dialysisDays"), "");
+  /* Only the optional day count was cleared here, so there is a result, and the note stands beside it. */
+  await load(page, "dialysis");
+  await page.click("#confirm-clear");
+  assert.doesNotMatch(await page.textContent("#result-body"), /were cleared/);
+  await pick(page, "dialysisRecency", "unknown");
+  await pick(page, "dialysisRecency", "within");
+  assert.equal(await headline(page), "Stage IV");
+  assert.match(await page.textContent("#result-body"), /follow-up answers were cleared/);
+  await enter(page, "#input-dialysisDays", "3");
+  assert.doesNotMatch(await page.textContent("#result-body"), /were cleared/);
 });
 
 test("past maintenance dialysis reads the same on screen and in print", async (t) => {
@@ -607,19 +664,31 @@ for (const [width, height, most] of [[320, 700, 0.5], [375, 667, 0.4], [390, 844
   });
 }
 
+/** Number of text-drawing commands on each page of a Chromium PDF. */
+function textPerPage(pdf) {
+  const raw = pdf.toString("latin1");
+  return [...raw.matchAll(/\/Type\s*\/Page\b[^]*?\/Contents\s+(\d+) 0 R/g)].map(([, id]) => {
+    const at = raw.search(new RegExp(`(^|\\n)${id} 0 obj`));
+    const start = raw.indexOf("stream", at) + 6 + (raw[raw.indexOf("stream", at) + 6] === "\r" ? 2 : 1);
+    return (inflateSync(pdf.subarray(start, raw.indexOf("endstream", start))).toString("latin1").match(/\bT[jJ]\b/g) ?? []).length;
+  });
+}
+
 for (const [format, name] of [["A4", "a4"], ["Letter", "letter"]]) {
   test(`the ${format} printout has no blank page and keeps its words whole`, chromiumOnly, async (t) => {
     const page = await open(t, { colorScheme: "dark" });
     for (const id of ["ordinary", "pastDialysis", "graftUnknown"]) {
       await load(page, id);
       const pdf = await page.pdf({ path: `${SHOTS}summary-${id}-${name}.pdf`, format });
-      const pages = pdf.toString("latin1").match(/\/Type\s*\/Page\b/g).length;
-      assert.ok(pages <= 2, `${id}: ${pages} pages`);
+      const text = textPerPage(pdf);
+      assert.ok(text.length >= 1 && text.length <= 2, `${id}: ${text.length} pages`);
+      assert.ok(text.every((n) => n > 3), `${id}: text per page ${text}`);
     }
     await page.emulateMedia({ media: "print" });
     await page.setViewportSize({ width: format === "A4" ? 680 : 703, height: 960 });
     const broken = await page.evaluate(() => [...document.querySelectorAll("#print-summary *")].filter((n) => n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).display !== "inline").map((n) => n.textContent.slice(0, 40)));
     assert.deepEqual(broken, []);
+    assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll("#print-summary tr")].filter((n) => getComputedStyle(n).breakInside !== "avoid").length), 0);
     assert.equal(await page.evaluate(() => [...document.querySelectorAll("body *")].filter((n) => n.offsetParent && ["sticky", "fixed"].includes(getComputedStyle(n).position)).length), 0);
   });
 }

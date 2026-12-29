@@ -7,7 +7,7 @@ A browser-based tool for obesity severity staging under MOSI 2.0. It is built to
 | | Status in 0.2.1 |
 |---|---|
 | Staging | Available, from documented diagnoses and optional laboratory evidence |
-| Probability equations | 0 of 17 available. No approved model files have been supplied. |
+| Probability equations | 0 of 17 available. The study models have not been released for this public repository. |
 | Explanations, limitations, printed and copied summary | Available |
 
 - MOSI 2.0: https://sorrad.github.io/MOSI-2.0/
