@@ -4,7 +4,7 @@ A browser-based tool for obesity severity staging under MOSI 2.0. It is built to
 
 **For research and methodological evaluation only. Not for clinical decision-making, treatment selection, or patient-care use.**
 
-| | Status in 0.2.0 |
+| | Status in 0.2.1 |
 |---|---|
 | Staging | Available, from documented diagnoses and optional laboratory evidence |
 | Probability equations | 0 of 17 available. No approved model files have been supplied. |

@@ -12,11 +12,11 @@ import { EXAMPLES } from "./examples.js";
 import { GROUPS, QUESTIONS, isVisible, question } from "./schema.js";
 
 /* All case data lives in this object and is gone when the page closes. */
-const state = { raw: {}, touched: new Set(), example: null, edited: false, report: null };
+const state = { raw: {}, touched: new Set(), example: null, edited: false, cleared: new Set(), report: null };
 
 const modelFor = (e) => (e && Object.hasOwn(APPROVED_MODELS, e.id) ? APPROVED_MODELS[e.id] : undefined);
 const isEnabled = (e) => validateModel(e, modelFor(e)).length === 0;
-const prediction = createPrediction(modelFor, isEnabled, () => { markEdited(); update(); });
+const prediction = createPrediction(modelFor, isEnabled, (isTyping) => { markEdited(); if (isTyping) waitForPause(); else update(); });
 
 const SECTION_NAMES = { baseline: "Baseline", metabolic: "Metabolic conditions", organ: "Organ evidence" };
 const exampleText = () => (state.example ? `${state.edited ? "Edited from a fictional example" : "Fictional example"}: ${state.example.label}` : "");
@@ -24,9 +24,9 @@ const announce = (text) => { if (byId("status").textContent !== text) byId("stat
 
 /* ---------- Result ---------- */
 
-function showPending(items) {
+function showPending(items, note) {
   state.report = null;
-  byId("result-body").replaceChildren(...renderPending(items));
+  byId("result-body").replaceChildren(...renderPending(items, note));
   byId("print-summary").replaceChildren(el("p", {}, "There is no result to print yet. Answer the remaining questions first."));
   byId("print").disabled = true;
   byId("copy").disabled = true;
@@ -46,10 +46,7 @@ function showResult(input) {
     const model = modelFor(equation);
     const { values, errors } = buildPredictors(model, prediction.state.raw);
     prediction.showErrors(errors);
-    /* An unreadable entry blocks the score. It must never be treated as a missing value. */
-    const score = errors.length
-      ? { status: "blocked", reasons: errors.map((e) => ({ code: "PREDICTOR_INVALID", text: `${model.predictors.find((p) => p.name === e.field).label}: ${e.message}` })) }
-      : scoreEquation({ equation, model, values, staging, input, cutoffConfirmed: prediction.state.cutoff });
+    const score = scoreEquation({ equation, model, values, staging, input, cutoffConfirmed: prediction.state.cutoff });
     scored = { equation, model, values, score };
     if (score.reasons?.some((r) => r.code === "PREDICTOR_MISSING") && prediction.tierOne()) onSwitchTier = () => prediction.switchTier();
   }
@@ -89,7 +86,7 @@ function update() {
   if (!items.length) { showResult(input); return; }
   prediction.show(false);
   if (byId("status").textContent.startsWith("Result:")) announce("The result was removed because an answer changed.");
-  showPending(items);
+  showPending(items, QUESTIONS.some((q) => state.cleared.has(q.id) && isVisible(q, state.raw)) ? "Some follow-up answers were cleared when their question was hidden. Enter them again." : "");
 }
 
 /* ---------- Form ---------- */
@@ -106,6 +103,7 @@ function syncVisibility() {
         state.touched.delete(q.id);
         setValue(q.id, "");
         changed = true;
+        state.cleared.add(q.id);
       }
     }
   }
@@ -129,17 +127,20 @@ function updateAfterClick() {
   else update();
 }
 
+/** Drops the old result at once, then recalculates after a pause in typing. */
+function waitForPause() {
+  clearTimeout(timer);
+  showPending([]);
+  timer = setTimeout(update, 350);
+}
+
 function onAnswer(id, value, isTyping) {
   clearTimeout(timer);
   if (value) state.raw[id] = value; else delete state.raw[id];
   if (!isTyping) state.touched.add(id);
+  state.cleared.delete(id);
   markEdited();
-  if (isTyping) {
-    /* Drop the old result at once, then wait for a pause in typing. */
-    showPending([]);
-    timer = setTimeout(update, 350);
-    return;
-  }
+  if (isTyping) { waitForPause(); return; }
   syncVisibility();
   if (question(id).type === "number") timer = setTimeout(updateAfterClick, 50);
   else update();
@@ -152,7 +153,7 @@ function renderBadge() {
 
 function setAnswers(values, example) {
   clearTimeout(timer);
-  Object.assign(state, { raw: { ...values }, touched: new Set(Object.keys(values)), example, edited: false });
+  Object.assign(state, { raw: { ...values }, touched: new Set(Object.keys(values)), cleared: new Set(), example, edited: false });
   for (const q of QUESTIONS) {
     if (q.initial && !state.raw[q.id]) state.raw[q.id] = q.initial;
     setValue(q.id, state.raw[q.id]);
@@ -220,7 +221,11 @@ function setupTheme() {
   const button = byId("theme");
   const system = matchMedia("(prefers-color-scheme: dark)");
   const isDark = () => (document.documentElement.dataset.theme ?? (system.matches ? "dark" : "light")) === "dark";
-  const label = () => { button.textContent = isDark() ? "Light theme" : "Dark theme"; };
+  const label = () => {
+    const name = isDark() ? "Light" : "Dark";
+    button.replaceChildren(name, el("span", { class: "wide-only" }, " theme"));
+    button.setAttribute("aria-label", `${name} theme`);
+  };
   button.addEventListener("click", () => { document.documentElement.dataset.theme = isDark() ? "light" : "dark"; label(); });
   system.addEventListener("change", label);
   label();

@@ -35,11 +35,11 @@
   <div id="view-calculator">
     <div class="view-head">
       <h1 tabindex="-1">Obesity severity stage</h1>
-      <p>Answer from documented evidence at baseline: before the procedure for surgery, or before treatment starts for medication. Do not enter names, dates or record numbers. Nothing you enter is saved or sent.</p>
+      <p>Use documented evidence from before surgery, or before medication starts. Do not enter names, dates or record numbers. Nothing you enter is saved or sent.</p>
       <p class="help" id="model-note"></p>
       <div class="tools">
-        <label for="example">Fictional example</label>
-        <select id="example" autocomplete="off"><option value="">Choose an example</option></select>
+        <label for="example">Try a fictional example</label>
+        <select id="example" aria-label="Try a fictional example" autocomplete="off"><option value="">Fictional example</option></select>
         <button type="button" id="load-example">Load</button>
         <button type="button" class="quiet" id="reset">Clear all</button>
       </div>
@@ -93,9 +93,9 @@
         <div class="actions">
           <button type="button" id="print" disabled>Print summary</button>
           <button type="button" id="copy" disabled>Copy summary</button>
+          <span class="help" id="copy-status" role="status"></span>
           <button type="button" class="quiet narrow-only" data-jump="form">Back to answers</button>
         </div>
-        <p class="help" id="copy-status" role="status"></p>
       </section>
     </div>
     <div class="strip" id="strip"><span id="strip-text"></span><button type="button" data-jump="results">View result</button></div>

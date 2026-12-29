@@ -1,28 +1,35 @@
-import { bmiFromMetric, bmiFromUs, parseDecimal } from "./units.js";
+import { INVALID, bmiFromMetric, bmiFromUs, isNumber, parseDecimal } from "./units.js";
 import { DIALYSIS_WINDOW_DAYS, RECOVERY_MIN_DAYS } from "./evidence.js";
 import { QUESTIONS, isVisible } from "../app/schema.js";
 
-/** @returns {{value:number}|{error:string}|{blank:true}} */
-export function checkNumber(field, raw) {
+/**
+ * Reads one number field. The three states are never merged:
+ *   missing  left blank
+ *   invalid  unreadable, not a whole number where one is needed, or outside the accepted range
+ *   valid    a finite number in the field's unit
+ * @returns {{state:"missing"}|{state:"invalid", message:string}|{state:"valid", value:number}}
+ */
+export function readNumber(field, raw) {
+  const invalid = (message) => ({ state: "invalid", message });
   const value = parseDecimal(raw);
-  if (value === null) return { blank: true };
-  if (Number.isNaN(value)) return { error: "Enter a plain number, using a period for decimals." };
-  if (field.integer && !Number.isInteger(value)) return { error: "Enter a whole number." };
-  if (value < field.min || value > field.max) return { error: `Enter a value from ${field.min} to ${field.max} ${field.unit}.` };
-  return { value };
+  if (value === null) return { state: "missing" };
+  if (!isNumber(value)) return invalid("Enter one plain number without units, using a period for decimals.");
+  if (field.integer && !Number.isInteger(value)) return invalid("Enter a whole number.");
+  if (value < field.min || value > field.max) return invalid(`Enter a value from ${field.min} to ${field.max} ${field.unit}.`);
+  return { state: "valid", value };
 }
 
 function contradictions(input) {
   const found = [];
   const add = (field, message) => found.push({ field, message });
   const { dialysisDays: days, dialysisRecency: recency } = input;
-  if (days !== undefined && recency === "within" && days > DIALYSIS_WINDOW_DAYS) {
+  if (isNumber(days) && recency === "within" && days > DIALYSIS_WINDOW_DAYS) {
     add("dialysisDays", `This does not match “${DIALYSIS_WINDOW_DAYS} days or less”. Correct one of them.`);
   }
-  if (days !== undefined && recency === "beyond" && days <= DIALYSIS_WINDOW_DAYS) {
+  if (isNumber(days) && recency === "beyond" && days <= DIALYSIS_WINDOW_DAYS) {
     add("dialysisDays", `This does not match “more than ${DIALYSIS_WINDOW_DAYS} days”. Correct one of them.`);
   }
-  if (input.recovery === "met" && days !== undefined && days > DIALYSIS_WINDOW_DAYS && days < RECOVERY_MIN_DAYS) {
+  if (input.recovery === "met" && isNumber(days) && days > DIALYSIS_WINDOW_DAYS && days < RECOVERY_MIN_DAYS) {
     add("recovery", `The criterion cannot be met in ${days} days. It needs at least ${RECOVERY_MIN_DAYS} days after the last dialysis.`);
   }
   if (input.recovery === "met" && input.egfr === "below15") {
@@ -31,9 +38,16 @@ function contradictions(input) {
   return found;
 }
 
+const BMI_FROM = {
+  direct: [["bmiDirect"], (bmi) => bmi],
+  metric: [["weightKg", "heightCm"], bmiFromMetric],
+  us: [["weightLb", "heightFt", "heightIn"], bmiFromUs],
+};
+
 /**
  * Turns raw form answers into a staging case. Hidden questions are ignored.
  * `missing` lists required questions without an answer; none is assumed to be "no".
+ * A number that cannot be used stays in `input` as INVALID, so staging refuses it as well.
  */
 export function buildCase(raw) {
   const errors = [];
@@ -47,19 +61,21 @@ export function buildCase(raw) {
       else if (!q.optional) missing.push(q.id);
       continue;
     }
-    const { value, error } = checkNumber(q, raw[q.id]);
-    if (error) errors.push({ field: q.id, message: error });
-    else if (value !== undefined) input[q.id] = value;
+    const entry = readNumber(q, raw[q.id]);
+    if (entry.state === "invalid") {
+      errors.push({ field: q.id, message: entry.message });
+      input[q.id] = INVALID;
+    } else if (entry.state === "valid") input[q.id] = entry.value;
     else if (!q.optional) missing.push(q.id);
   }
-  const has = (...ids) => ids.every((id) => input[id] !== undefined);
-  if (input.bmiMethod === "direct" && has("bmiDirect")) input.bmi = input.bmiDirect;
-  if (input.bmiMethod === "metric" && has("weightKg", "heightCm")) input.bmi = bmiFromMetric(input.weightKg, input.heightCm);
-  if (input.bmiMethod === "us" && has("weightLb", "heightFt", "heightIn")) input.bmi = bmiFromUs(input.weightLb, input.heightFt, input.heightIn);
+  const [parts, toBmi] = BMI_FROM[input.bmiMethod] ?? [[]];
+  const entered = parts.map((id) => input[id]);
+  if (entered.includes(INVALID)) input.bmi = INVALID;
+  else if (parts.length && entered.every(isNumber)) input.bmi = toBmi(...entered);
   return { input, errors: [...errors, ...contradictions(input)], missing };
 }
 
-/** Values for a model's own predictors. Blanks stay null so the engine can report them. */
+/** Values for a model's own predictors: null when missing, INVALID when unusable. The engine treats them differently. */
 export function buildPredictors(model, raw) {
   const errors = [];
   const values = {};
@@ -67,9 +83,9 @@ export function buildPredictors(model, raw) {
     if (p.derivedFrom) continue;
     const text = raw[p.name];
     if (p.type === "categorical") { values[p.name] = text || null; continue; }
-    const { value, error } = checkNumber(p, text);
-    values[p.name] = value ?? null;
-    if (error) errors.push({ field: p.name, message: error });
+    const entry = readNumber(p, text);
+    values[p.name] = { missing: null, invalid: INVALID, valid: entry.value }[entry.state];
+    if (entry.state === "invalid") errors.push({ field: p.name, message: entry.message });
   }
   return { values, errors };
 }

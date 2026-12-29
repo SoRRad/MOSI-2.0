@@ -1,8 +1,8 @@
-# Release status: 0.2.0
+# Release status: 0.2.1
 
 | Identity | Value |
 |---|---|
-| Software version | 0.2.0 |
+| Software version | 0.2.1 |
 | Scientific version | MOSI 2.0, amended v2.12 (rules as written in the work orders) |
 | Staging architecture | AMENDED_ALT_A |
 | Reference fixtures | `scripts/mosi2/reference.py`, seed 20260 |
@@ -21,7 +21,10 @@
 
 - the staging rules and the 17-endpoint list (0.1.0)
 - the detailed Si criteria: persistent UACR of 30 mg/g or above with documented type 2 diabetes, the persistent eGFR rules below 60 and below 15, the dialysis recovery rule, and current non-kidney transplant failure as Si3 (0.2.0)
-- Stage III or IV when maintenance dialysis is more than 45 days old and recovery is not shown (0.2.0)
+- Stage III or IV when maintenance dialysis is more than 45 days old and recovery is not shown (0.2.0), with the explanation wording used since 0.2.1
+- merging and deploying the software update once its checks pass (0.2.1)
+
+This approval covers the research-site criteria and the software update. It does not establish institutional clinical-use clearance, waive disclosure restrictions, or authorize publishing private manuscripts, patient data, suppressed counts, model coefficients, donor pools, internal reports or unrelated research assets.
 
 No separate institutional approval document was supplied or reviewed.
 

@@ -1,5 +1,6 @@
 /** MOSI 2.0 staging, architecture AMENDED_ALT_A. Pure functions, no DOM. */
 import { O_DOMAINS, collectEvidence } from "./evidence.js";
+import { isNumber } from "./units.js";
 
 export const ARCHITECTURE = "AMENDED_ALT_A";
 export const STAGES = ["I", "II", "III", "IV"];
@@ -83,20 +84,32 @@ const alreadyAnswered = (input, f) => (f === "recovery" && input.recovery === "n
 /** Reason the case cannot be staged at all, or null. Needs only adult status and BMI. */
 export function scopeProblem({ adult, bmi }) {
   if (adult === "no") return { status: "out_of_scope", code: "NOT_ADULT", text: "MOSI 2.0 staging covers adults aged 18 or older." };
-  if (bmi !== undefined && !(bmi >= 30)) {
+  if (isNumber(bmi) && bmi > 0 && bmi < 30) {
     return { status: "out_of_scope", code: "BMI_BELOW_30", text: "BMI is below 30 kg/m². This is outside the scope of MOSI 2.0, not a lower stage." };
   }
   return null;
 }
 
+/** Checks the numbers again, so that a caller that skips the form cannot get a stage from unusable ones. */
+function numberProblem({ bmi, fib4, dialysisDays }) {
+  const missing = (x) => x === undefined || x === null;
+  const text = missing(bmi) ? "BMI is missing, so no stage is given."
+    : !(isNumber(bmi) && bmi > 0) ? "BMI is not a usable number, so no stage is given."
+      : !missing(fib4) && !(isNumber(fib4) && fib4 >= 0) ? "FIB-4 is not a usable number, so no stage is given."
+        : !missing(dialysisDays) && !(Number.isInteger(dialysisDays) && dialysisDays >= 0) ? "Days before baseline is not a usable number, so no stage is given."
+          : null;
+  return text && { status: "invalid_input", code: missing(bmi) ? "BMI_MISSING" : "INVALID_NUMBER", text };
+}
+
 /**
  * Stage one validated case.
- * status: "exact" | "possible" | "out_of_scope" | "scope_unresolved"
+ * status: "exact" | "possible" | "out_of_scope" | "scope_unresolved" | "invalid_input"
+ * exactStage: the one stage the evidence supports, or null; stages: every stage still possible
  * deciding: open questions that keep the stage from being exact; settle: those the user can still answer
  */
 export function stageCase(input) {
-  const base = { architecture: ARCHITECTURE, bmi: input.bmi };
-  const problem = scopeProblem(input);
+  const base = { architecture: ARCHITECTURE, bmi: input.bmi, exactStage: null };
+  const problem = scopeProblem(input) ?? numberProblem(input);
   if (problem) return { ...base, ...problem };
   if (input.adult !== "yes") {
     return { ...base, status: "scope_unresolved", code: "ADULT_UNKNOWN", text: "It is unknown whether the person is an adult, so no stage is given." };
@@ -105,6 +118,6 @@ export function stageCase(input) {
   const { stages, o, si } = evaluate(input);
   const status = stages.length === 1 ? "exact" : "possible";
   const deciding = status === "possible" ? decidingFields(input, trace) : [];
-  return { ...base, status, code: null, text: null, stages, m: mClass(input.bmi), o, si, trace,
+  return { ...base, status, code: null, text: null, exactStage: status === "exact" ? stages[0] : null, stages, m: mClass(input.bmi), o, si, trace,
     deciding, settle: deciding.filter((f) => !alreadyAnswered(input, f)) };
 }

@@ -34,6 +34,8 @@ const CRITERIA = {
 const finding = (route, state, tiers, text, supplied, field = route) =>
   ({ route, field, criterion: CRITERIA[route], supplied: supplied ?? null, tiers, state, text });
 
+export const UNRESOLVED_DIALYSIS = "Current dialysis status is unresolved. Maintenance dialysis was documented, but recent ongoing treatment or sustained recovery has not been established.";
+
 /** Answers to the diagnosis questions, taking the section-level review into account. */
 export function diagnosisAnswer(input, id) {
   if (input.organReview === "enter") return input[id];
@@ -130,14 +132,11 @@ function dialysis(input) {
   if (input.dialysisRecency === "beyond" && diagnosisAnswer(input, "transplant") === "kidney" && input.graft === "functioning") {
     return make("not_established", [0], "Past maintenance dialysis is settled by the confirmed functioning kidney transplant.");
   }
-  return make("unresolved", [2, 3], input.dialysisRecency === "beyond"
-    ? `The last maintenance dialysis was more than ${DIALYSIS_WINDOW_DAYS} days before baseline. That does not prove recovery, so Si2 and Si3 remain possible.`
-    : "Maintenance dialysis is documented, but its last date is unknown and recovery is not shown. Si2 and Si3 remain possible.",
-  input.dialysisRecency === "beyond" ? "recovery" : "dialysisRecency");
+  return make("unresolved", [2, 3], UNRESOLVED_DIALYSIS, input.dialysisRecency === "beyond" ? "recovery" : "dialysisRecency");
 }
 
 function fib4(input) {
-  if (input.fib4 === undefined) return finding("fib4", "not_measured", [0], "FIB-4 was not entered.", null);
+  if (input.fib4 === undefined || input.fib4 === null) return finding("fib4", "not_measured", [0], "FIB-4 was not entered.", null);
   return input.fib4 > FIB4_THRESHOLD
     ? finding("fib4", "met", [2], `FIB-4 above ${FIB4_THRESHOLD} qualifies as Si2.`, input.fib4)
     : finding("fib4", "not_established", [0], `FIB-4 is not above ${FIB4_THRESHOLD}.`, input.fib4);
