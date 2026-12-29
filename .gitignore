@@ -1,0 +1,10 @@
+node_modules/
+dist/
+test-output/
+# Restricted research material never belongs in this repository
+private/
+*.csv
+*.xlsx
+*.parquet
+*.rds
+*.sas7bdat
