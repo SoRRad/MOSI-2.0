@@ -43,7 +43,8 @@ Each row is a different kind of evidence. One does not stand in for another.
 | **Parity with the study's own engine** | Not performed. Results received for 0 of 16 comparable fictional cases. Five more cover answers that exist only in this tool. |
 | **Browser, Chromium:** keyboard, touch, privacy, numbers, layout, print, copy, 200% text | 46 of 46 passed |
 | **Accessibility, Chromium:** axe at seven widths from 320 to 1440 px, light and dark | 14 of 14 passed, no violations |
-| **Browser and accessibility, Firefox and WebKit** | Pending: the first full run on this version has not been recorded yet |
+| **Browser, Firefox and WebKit:** the same tests | 43 of 43 passed in each. Three more need Chromium and were skipped: clipboard reading and two PDF checks. |
+| **Accessibility, Firefox and WebKit:** the same axe tests | 14 of 14 passed in each, no violations |
 | **Clinical or external validation** | Not performed |
 
 These results show that the software follows the written rules. WebKit automation is not Safari on a real device. No screen reader or manual assistive-technology test has been done.
