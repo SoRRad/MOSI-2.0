@@ -2,73 +2,80 @@
 
 Staging architecture: `AMENDED_ALT_A`. Scientific version: MOSI 2.0, amended v2.12.
 
-The rules come from the project owner's written work order. The accepted executable definitions and case fixtures have not been supplied, so parity with the study code has **not** been tested.
+The rules come from the project owner's written work orders. [Rule reconciliation](RULE_RECONCILIATION.md) links each one to its source and lists what is still unconfirmed.
 
-## Code map
+## How a result is made
+
+Answers → evidence findings → M, O and Si → stage → which equations apply. The results panel, printed summary and copied text are all built from the same report.
 
 | Path under `mosi2/` | Purpose |
 |---|---|
-| `assets/js/app/schema.js` | Every input question, its options, limits and visibility. This is the input dictionary. |
+| `assets/js/app/schema.js` | Every question: options, limits, visibility, role and help text. This is the input dictionary. |
+| `assets/js/domain/validation.js`, `units.js` | Reads answers, converts units, finds contradictions |
+| `assets/js/domain/evidence.js` | Turns answers into one finding per evidence route |
 | `assets/js/domain/staging.js` | M, O, Si, stage and possible stages |
 | `assets/js/domain/registry.js` | The 17 equations and their policies |
 | `assets/js/domain/scoring.js` | Model checks and probability engine; contains no coefficients |
-| `assets/js/domain/validation.js`, `units.js` | Input checks and unit conversion |
-| `assets/js/reporting/`, `ui/`, `app/` | Wording, page elements, page behavior |
+| `assets/js/reporting/report.js` | One report object, and its plain-text form |
+| `assets/js/ui/`, `app/` | Page elements and behavior |
 | `models/approved-models.js` | Approved model files; empty in this release |
 
 ## Stage
 
-M1 to M5 start at BMI 30, 35, 40, 45 and 50, using the unrounded value. O counts hypertension, dyslipidemia, obstructive sleep apnea and dysglycemia once each; O3 means three or four. The first matching rule applies:
+M1 to M5 start at BMI 30, 35, 40, 45 and 50, using the unrounded value. O counts hypertension, dyslipidemia, obstructive sleep apnea, and diabetes or prediabetes once each; O3 means three or four. The first matching rule applies:
 
 1. Stage IV: Si3
 2. Stage III: Si2, or Si1 with BMI ≥45 or O count ≥3
 3. Stage I: Si0, BMI 30 to under 40, O count ≤1
 4. Stage II: everything else in scope
 
-## Si routes
+Another type of diabetes leaves that O point open and does not open the type 2 diabetes routes, because no rule was supplied.
 
-Each route gives the tiers its evidence leaves possible. The case tier is the highest across routes, worked out for every combination.
+BMI below 30 or age under 18 is outside the scope.
 
-| Route | Evidence | Tiers left possible |
+## Si
+
+The case tier is the highest across routes. An unknown answer leaves every tier it could support.
+
+| Route | Finding | Tiers left possible |
 |---|---|---|
-| Reviewer | Tier assigned / unknown or conflicting | That tier / 0–3 |
-| Reviewer, with confirmed positive UACR | Unknown or conflicting | 1–3 |
-| UACR | Reviewed / unmeasured or conflicting | 0 / 0–2 |
-| FIB-4 | >2.67 / ≤2.67 / not available | 2 / 0 / 0 or 2 |
-| Persistent eGFR <15 | Established / not established / single value, unknown or conflicting | 3 / 0 / 0 or 3 |
-| Maintenance dialysis | Active within 45 days, no conflicting recovery evidence | 3 |
-| | Outside 45 days or activity unknown, without sustained recovery | 0 or 3 |
-| | Outside 45 days or activity unknown, with sustained recovery | 0 |
-| | Within 45 days, but recovery is recorded as sustained or conflicting | 0 or 3 |
-| Other dialysis evidence | Acute only / generic procedure, unknown or conflicting | 0 / 0 or 3 |
-| Kidney-containing transplant | Functioning / failed / function unresolved | 2 / 3 / 2 or 3 |
-| Non-kidney solid organ | Functioning / failed or function unresolved | 0 / 0–3 |
-| Unknown organ | Functioning / otherwise | 0 or 2 / 0–3 |
-| Tissue, cornea, marrow | Any | 0 |
-| Transplant history | Unknown or conflicting | 0–3 |
+| Diabetic kidney, eye or nerve disease | Documented, with documented type 2 diabetes | 1 |
+| UACR ≥30 mg/g on ≥2 outpatient dates ≥90 days apart, no normal result between | Met, with documented type 2 diabetes | 1 |
+| Chronic kidney disease, not on dialysis | Documented | 2 |
+| Outpatient eGFR <60 on 2 dates ≥90 days apart, none ≥60 between | Met | 2 |
+| Cirrhosis | Documented | 2 |
+| FIB-4 | Above 2.67 | 2 |
+| Coronary artery disease or heart failure | Documented | 2 |
+| Stroke or TIA | Documented | 2 |
+| Kidney-containing transplant | Functioning / failed / unknown | 2 / 3 / 2 or 3 |
+| Other solid-organ transplant | Functioning / failed / unknown | 0 / 3 / 0 or 3 |
+| Solid organ not specified | Functioning / failed or unknown | 0 or 2 / 0, 2 or 3 |
+| Tissue, cornea, marrow or stem cells | Any | 0 |
+| Outpatient eGFR <15 on 2 dates ≥90 days apart, latest ≤180 days before baseline, no recovery | Met | 3 |
+| Maintenance dialysis | ≤45 days before baseline | 3 |
+| | >45 days, recovery not shown | 2 or 3 |
+| | >45 days, recovery criterion met | 0 |
+| | >45 days, then a confirmed functioning kidney transplant | Set by the transplant: 2 |
+| | Unknown whether there was any | 0, 2 or 3 |
+| Only acute treatment, access surgery, planning or a single unspecified procedure | Any | 0 |
 
-If it is uncertain whether a transplant came before baseline, 0 is also possible. A confirmed positive UACR must be reflected in the reviewer's tier, so it cannot be combined with Si0.
+**Recovery criterion:** at least two outpatient eGFR values ≥20, at least 30 days apart, all more than 30 days after the last dialysis or kidney transplant. The second value can therefore be no earlier than day 61.
 
-Recorded but never used for the stage: acute episodes alongside maintenance dialysis, and rejection, infection or waitlisting.
+## Missing and unknown
 
-## Missing inputs
+| Situation | Effect |
+|---|---|
+| UACR, eGFR or FIB-4 not measured | Adds nothing. Listed as not measured, never as normal. |
+| Diagnosis, dialysis or transplant answer is Unknown | Every stage still possible is worked out. If all agree, the stage is exact. |
+| Required question unanswered | No result. Never read as “no”. |
+| Contradictory answers | No result until corrected |
 
-- Unanswered questions block the calculation. None is read as absent.
-- If all remaining combinations agree, the stage is exact. Otherwise every possible stage is shown.
-- An equation that uses the stage is not scored unless the stage is exact.
-- Every model predictor must be observed. The one exception is systolic blood pressure in EQ02, EQ04 and EQ06, where 126 mmHg is used and disclosed.
+## Equations
 
-## Choices to confirm against the accepted definitions
+- An equation that uses the stage needs one exact stage. `stage_lin` is 0, 1, 2, 3 for Stages I to IV and is always computed from the staging result.
+- Every predictor must be observed, inside its accepted range, and the case must be in the model's declared population.
+- The one substitution is systolic blood pressure in EQ02, EQ04 and EQ06: 126 mmHg if it is missing, and reported. An unreadable entry is an error, not a missing value.
+- The user confirms that the evidence came before the chosen treatment. Changing treatment clears that confirmation.
+- Tier 1 and Tier 2 are never swapped automatically.
 
-These fill gaps in the supplied text. Each is conservative, but none is confirmed.
-
-1. Day 45 counts as inside the dialysis window.
-2. Unmeasured UACR leaves both Si1 and Si2 possible, because its tier was not supplied.
-3. An unavailable FIB-4 leaves Si2 possible.
-4. The tier for current non-kidney graft failure was not supplied, so it stays unresolved.
-5. Dialysis that ended before a functioning kidney transplant stays unresolved unless sustained recovery is recorded.
-6. “Adult” has no age limits, because the study's exact range was not supplied.
-7. The exact baseline evidence windows were not supplied; the form describes them in general terms.
-8. A kidney graft marked functioning together with established persistent eGFR below 15 gives Stage IV through the eGFR rule. The owner may prefer to treat that pair as conflicting evidence.
-
-Not offered: the 90-day dialysis sensitivity and the `ALT_B` architecture, because no approved implementation was supplied.
+Not offered: the 90-day dialysis sensitivity and the `ALT_B` architecture, because no approved implementation was supplied. The transplant sensitivity with a minimum of Stage II was not evaluable in the study and is described that way.

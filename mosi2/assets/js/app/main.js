@@ -1,224 +1,219 @@
 import { APPROVED_MODELS } from "../../../models/approved-models.js";
-import { EQUATIONS, equationName, equationsFor, getEquation } from "../domain/registry.js";
+import { EQUATIONS } from "../domain/registry.js";
 import { scoreEquation, validateModel } from "../domain/scoring.js";
-import { stageCase } from "../domain/staging.js";
+import { scopeProblem, stageCase } from "../domain/staging.js";
 import { buildCase, buildPredictors } from "../domain/validation.js";
-import { VERSION_LINE, predictorValues, stageHeadline } from "../reporting/describe.js";
+import { VERSION_LINE, buildReport, reportText } from "../reporting/report.js";
 import { byId, el } from "../ui/dom.js";
-import { focusField, renderField, setError, setValue } from "../ui/form.js";
-import { renderResults, renderSummary } from "../ui/results.js";
+import { renderField, setError, setValue } from "../ui/form.js";
+import { createPrediction } from "../ui/prediction.js";
+import { renderPending, renderResults, renderSummary } from "../ui/results.js";
 import { EXAMPLES } from "./examples.js";
-import { QUESTIONS, SECTIONS, isVisible } from "./schema.js";
+import { GROUPS, QUESTIONS, isVisible, question } from "./schema.js";
 
 /* All case data lives in this object and is gone when the page closes. */
-const state = { values: {}, task: "", equationId: "", example: "", result: null };
+const state = { raw: {}, touched: new Set(), example: null, edited: false, report: null };
 
 const modelFor = (e) => (e && Object.hasOwn(APPROVED_MODELS, e.id) ? APPROVED_MODELS[e.id] : undefined);
 const isEnabled = (e) => validateModel(e, modelFor(e)).length === 0;
-const chosenEquation = () => (state.task === "stage" ? null : getEquation(state.equationId));
+const prediction = createPrediction(modelFor, isEnabled, () => { markEdited(); update(); });
 
-const TASK = { id: "task", type: "choice", label: "What do you want to calculate?", stacked: true, options: [
-  { value: "stage", label: "Stage only" },
-  { value: "surgery", label: "Stage and surgical research probability" },
-  { value: "medication", label: "Stage and medication research probability" },
-] };
+const SECTION_NAMES = { baseline: "Baseline", metabolic: "Metabolic conditions", organ: "Organ evidence" };
+const exampleText = () => (state.example ? `${state.edited ? "Edited from a fictional example" : "Fictional example"}: ${state.example.label}` : "");
+const announce = (text) => { if (byId("status").textContent !== text) byId("status").textContent = text; };
 
-/* ---------- Results ---------- */
+/* ---------- Result ---------- */
 
-function showMessage(text) {
-  byId("result-body").replaceChildren(el("p", { class: "headline muted" }, "No result yet"), el("p", {}, text));
-  byId("print-summary").replaceChildren(el("p", {}, "No current result. Calculate a case before printing."));
+function showPending(items) {
+  state.report = null;
+  byId("result-body").replaceChildren(...renderPending(items));
+  byId("print-summary").replaceChildren(el("p", {}, "There is no result to print yet. Answer the remaining questions first."));
   byId("print").disabled = true;
+  byId("copy").disabled = true;
+  byId("strip-text").textContent = items.length ? (items.length === 1 ? "1 answer left" : `${items.length} answers left`) : "Updating…";
 }
 
-function invalidate() {
-  const had = state.result !== null;
-  state.result = null;
-  if (had) {
-    showMessage("An input changed, so the last result was removed. Calculate again.");
-    byId("status").textContent = "Result removed because an input changed.";
+function showResult(input) {
+  const evidenceOpen = byId("evidence-details")?.open ?? false;
+  /* Remove the old result first, so that nothing can leave it on screen. */
+  showPending([]);
+  const staging = stageCase(input);
+  prediction.show(Boolean(staging.stages));
+  let scored = null;
+  let onSwitchTier = null;
+  const equation = staging.stages ? prediction.equation() : null;
+  if (equation) {
+    const model = modelFor(equation);
+    const { values, errors } = buildPredictors(model, prediction.state.raw);
+    prediction.showErrors(errors);
+    /* An unreadable entry blocks the score. It must never be treated as a missing value. */
+    const score = errors.length
+      ? { status: "blocked", reasons: errors.map((e) => ({ code: "PREDICTOR_INVALID", text: `${model.predictors.find((p) => p.name === e.field).label}: ${e.message}` })) }
+      : scoreEquation({ equation, model, values, staging, input, cutoffConfirmed: prediction.state.cutoff });
+    scored = { equation, model, values, score };
+    if (score.reasons?.some((r) => r.code === "PREDICTOR_MISSING") && prediction.tierOne()) onSwitchTier = () => prediction.switchTier();
+  }
+  state.report = buildReport({ input, staging, example: exampleText(), scored });
+  byId("result-body").replaceChildren(...renderResults(state.report, { evidenceOpen, onSwitchTier }));
+  byId("print-summary").replaceChildren(...renderSummary(state.report));
+  byId("print").disabled = false;
+  byId("copy").disabled = false;
+  byId("strip-text").textContent = state.report.headline;
+  const p = state.report.prediction;
+  announce(`Result: ${state.report.headline}.${p ? ` Research probability: ${p.probability ?? p.problem.toLowerCase()}.` : ""}`);
+}
+
+function showProgress(missing, invalid) {
+  for (const id of Object.keys(SECTION_NAMES)) {
+    const required = QUESTIONS.filter((q) => GROUPS[q.group].section === id && !q.optional && q.role !== "display" && isVisible(q, state.raw));
+    const done = required.filter((q) => !missing.includes(q.id) && !invalid.has(q.id)).length;
+    const node = byId(`progress-${id}`);
+    node.textContent = done === required.length ? "Complete" : `${done} of ${required.length}`;
+    node.classList.toggle("done", done === required.length);
   }
 }
 
-function clearErrors() {
-  document.querySelectorAll(".field.has-error").forEach((f) => setError(f.id.replace("field-", ""), null));
-  byId("error-summary").hidden = true;
-}
-
-function showErrors(errors) {
-  errors.forEach((e) => setError(e.field, e.message));
-  const box = byId("error-summary");
-  const label = (id) => byId(`field-${id}`).querySelector("legend, label").textContent;
-  box.replaceChildren(
-    el("h3", {}, errors.length === 1 ? "1 answer needs attention" : `${errors.length} answers need attention`),
-    el("ul", {}, errors.map((e) => el("li", {}, el("button", { type: "button", class: "link", onclick: () => focusField(e.field) }, label(e.field)), `: ${e.message}`))));
-  box.hidden = false;
-  box.focus();
-}
-
-function calculate(event) {
-  event.preventDefault();
-  clearErrors();
-  const errors = [];
-  if (!state.task) errors.push({ field: "task", message: "Choose an answer." });
-  const equation = chosenEquation();
-  if (state.task && state.task !== "stage" && !equation) errors.push({ field: "equation", message: "Choose an equation." });
-  const built = buildCase(state.values);
-  const model = equation && isEnabled(equation) ? modelFor(equation) : undefined;
-  const predictors = buildPredictors(model, state.values);
-  errors.push(...built.errors, ...predictors.errors);
-  if (errors.length) { invalidate(); showErrors(errors); return; }
-
-  const staging = stageCase(built.input);
-  const score = equation ? scoreEquation(equation, modelFor(equation), predictors.values, staging) : null;
-  state.result = { input: built.input, staging, equation, score, example: state.example,
-    predictors: predictorValues(model, predictors.values, score) };
-  byId("result-body").replaceChildren(...renderResults(state.result));
-  byId("print-summary").replaceChildren(...renderSummary(state.result));
-  byId("print").disabled = false;
-  byId("status").textContent = `Result: ${stageHeadline(staging)}.`;
-  updateSticky();
-  byId("results").focus({ preventScroll: true });
-  const { top } = byId("results").getBoundingClientRect();
-  if (top < 0 || top > window.innerHeight * 0.6) byId("results").scrollIntoView({ block: "start" });
+/** Recalculates everything from the current answers, so a result can never be out of date. */
+function update() {
+  const { input, errors, missing } = buildCase(state.raw);
+  const byField = new Map(errors.map((e) => [e.field, e.message]));
+  for (const q of QUESTIONS) {
+    const message = byField.get(q.id);
+    setError(q.id, message && (q.type !== "number" || state.touched.has(q.id)) ? message : null);
+  }
+  showProgress(missing, byField);
+  if (scopeProblem(input)) { showResult(input); return; }
+  const items = [...missing.map((id) => ({ id })), ...errors.map((e) => ({ id: e.field, note: e.message }))]
+    .sort((a, b) => QUESTIONS.findIndex((q) => q.id === a.id) - QUESTIONS.findIndex((q) => q.id === b.id))
+    .map((x) => ({ ...x, label: question(x.id).short ?? question(x.id).label.replace(/\?$/, "") }));
+  if (!items.length) { showResult(input); return; }
+  prediction.show(false);
+  if (byId("status").textContent.startsWith("Result:")) announce("The result was removed because an answer changed.");
+  showPending(items);
 }
 
 /* ---------- Form ---------- */
 
 function syncVisibility() {
-  /* Clearing a hidden question can hide others, so repeat until nothing changes. */
+  /* Clearing a hidden answer can hide others, so repeat until nothing changes. */
   for (let changed = true; changed;) {
     changed = false;
     for (const q of QUESTIONS) {
-      const visible = isVisible(q, state.values);
+      const visible = isVisible(q, state.raw);
       byId(`field-${q.id}`).hidden = !visible;
-      if (!visible && state.values[q.id]) {
-        delete state.values[q.id];
+      if (!visible && state.raw[q.id]) {
+        delete state.raw[q.id];
+        state.touched.delete(q.id);
         setValue(q.id, "");
-        setError(q.id, null);
         changed = true;
       }
     }
   }
+  for (const [id, g] of Object.entries(GROUPS)) if (g.title) byId(`group-${id}`).hidden = state.raw.organReview !== "enter";
 }
 
 function markEdited() {
-  if (!state.example) return;
-  if (!state.example.startsWith("Edited")) state.example = `Edited from a fictional example: ${state.example.split(": ")[1]}`;
+  if (!state.example || state.edited) return;
+  state.edited = true;
   renderBadge();
 }
 
-function onAnswer(id, value) {
-  state.values[id] = value;
+let timer;
+let pointerDown = false;
+for (const type of ["pointerdown", "pointerup", "pointercancel"]) {
+  document.addEventListener(type, () => { pointerDown = type === "pointerdown"; }, true);
+}
+/** Leaving a number field can show an error and move the page. Wait for the click that left it to finish. */
+function updateAfterClick() {
+  if (pointerDown) timer = setTimeout(updateAfterClick, 50);
+  else update();
+}
+
+function onAnswer(id, value, isTyping) {
+  clearTimeout(timer);
+  if (value) state.raw[id] = value; else delete state.raw[id];
+  if (!isTyping) state.touched.add(id);
   markEdited();
-  setError(id, null);
-  if (id === "uacr") setError("siReviewer", null);
-  byId("error-summary").hidden = true;
+  if (isTyping) {
+    /* Drop the old result at once, then wait for a pause in typing. */
+    showPending([]);
+    timer = setTimeout(update, 350);
+    return;
+  }
   syncVisibility();
-  invalidate();
+  if (question(id).type === "number") timer = setTimeout(updateAfterClick, 50);
+  else update();
 }
 
 function renderBadge() {
-  byId("example-badge").textContent = state.example;
+  byId("example-badge").textContent = exampleText();
   byId("example-badge").hidden = !state.example;
 }
 
-function renderPredictors() {
-  const equation = chosenEquation();
-  const box = byId("predictor-fields");
-  Object.keys(state.values).filter((k) => k.startsWith("p_")).forEach((k) => delete state.values[k]);
-  byId("section-equation").hidden = !state.task || state.task === "stage";
-  if (!equation) { box.replaceChildren(); return; }
-  if (!isEnabled(equation)) {
-    box.replaceChildren(el("div", { class: "note" },
-      el("p", {}, `${equation.id} is not available in this release. Its approved model file has not been supplied, so there is nothing to enter here. The stage can still be calculated.`)));
-    return;
+function setAnswers(values, example) {
+  clearTimeout(timer);
+  Object.assign(state, { raw: { ...values }, touched: new Set(Object.keys(values)), example, edited: false });
+  for (const q of QUESTIONS) {
+    if (q.initial && !state.raw[q.id]) state.raw[q.id] = q.initial;
+    setValue(q.id, state.raw[q.id]);
   }
-  const { predictors } = modelFor(equation);
-  box.replaceChildren(
-    el("h3", {}, "Required for this equation"),
-    el("ul", { class: "checklist" }, predictors.map((p) => el("li", {}, p.label,
-      p.name === "sbp" && equation.sbpFallback !== null && ` (${equation.sbpFallback} ${p.unit} is used if blank)`))),
-    ...predictors.map((p) => renderField(p.type === "categorical"
-      ? { id: `p_${p.name}`, type: "choice", label: p.label, options: p.levels }
-      : { ...p, id: `p_${p.name}`, type: "number" }, onAnswer)));
-}
-
-function onTask(id, value) {
-  state.task = value;
-  state.equationId = "";
-  setError(id, null);
-  setError("equation", null);
-  const select = byId("equation");
-  select.replaceChildren(el("option", { value: "" }, "Choose an equation"),
-    ...(value === "stage" ? [] : equationsFor(value).map((e) => el("option", { value: e.id }, `${equationName(e)}${isEnabled(e) ? "" : " – not available"}`))));
-  renderPredictors();
-  invalidate();
-}
-
-function resetAll() {
-  Object.assign(state, { values: {}, task: "", equationId: "", example: "" });
-  clearErrors();
-  setValue("task", "");
-  QUESTIONS.forEach((q) => setValue(q.id, ""));
-  byId("example").value = "";
+  byId("example").value = example?.id ?? "";
+  byId("labs").open = QUESTIONS.some((q) => q.group === "labs" && state.raw[q.id]);
+  prediction.reset();
   renderBadge();
-  renderPredictors();
   syncVisibility();
-  state.result = null;
-  showMessage("Answer the questions, then calculate.");
-  byId("status").textContent = "All inputs cleared.";
+  update();
 }
 
-function loadExample() {
-  const example = EXAMPLES.find((x) => x.id === byId("example").value);
-  if (!example) return;
-  const { task } = state;
-  resetAll();
-  byId("example").value = example.id;
-  setValue("task", task || "stage");
-  onTask("task", task || "stage");
-  state.values = { ...example.values };
-  Object.entries(state.values).forEach(([k, v]) => setValue(k, v));
-  state.example = `Fictional example: ${example.label}`;
-  syncVisibility();
-  renderBadge();
-  byId("status").textContent = "Fictional example loaded.";
+const hasOwnAnswers = () => (!state.example || state.edited)
+  && (Object.keys(state.raw).some((id) => !question(id).initial) || prediction.state.modality !== "");
+
+/** Runs the action, first asking for confirmation if it would discard typed answers. */
+function confirmDiscard(action) {
+  if (!hasOwnAnswers()) { action(); return; }
+  byId("confirm-clear").onclick = () => { byId("confirm").close(); action(); };
+  byId("confirm").showModal();
 }
 
 function buildForm() {
-  byId("section-task").append(renderField(TASK, onTask));
-  for (const s of SECTIONS) {
-    byId(`section-${s.id}`).append(
-      ...(s.help ? [el("p", { class: "help" }, s.help)] : []),
-      ...QUESTIONS.filter((q) => q.section === s.id).map((q) => renderField(q, onAnswer)));
-  }
-  byId("equation").addEventListener("change", (e) => {
-    state.equationId = e.target.value;
-    setError("equation", null);
-    renderPredictors();
-    invalidate();
-  });
+  for (const q of QUESTIONS) byId(`group-${q.group}`).append(renderField(q, onAnswer));
   byId("example").append(...EXAMPLES.map((x) => el("option", { value: x.id }, x.label)));
-  byId("load-example").addEventListener("click", loadExample);
-  byId("reset").addEventListener("click", () => { resetAll(); byId("calc-title").focus(); });
-  byId("form").addEventListener("submit", calculate);
+  byId("load-example").addEventListener("click", () => {
+    const example = EXAMPLES.find((x) => x.id === byId("example").value);
+    if (example) confirmDiscard(() => setAnswers(example.values, example));
+    else byId("example").focus();
+  });
+  byId("reset").addEventListener("click", () => confirmDiscard(() => { setAnswers({}, null); announce("All answers cleared."); }));
+  byId("confirm-keep").addEventListener("click", () => byId("confirm").close());
+  byId("form").addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(timer); update(); });
   byId("print").addEventListener("click", () => window.print());
+  byId("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(reportText(state.report));
+      byId("copy-status").textContent = "Summary copied.";
+    } catch {
+      byId("copy-status").textContent = "The browser blocked copying. Use Print instead.";
+    }
+    setTimeout(() => { byId("copy-status").textContent = ""; }, 4000);
+  });
 }
 
 /* ---------- Page ---------- */
 
-const VIEWS = { calculator: "Calculator", methods: "Methods", evidence: "Evidence and limitations", about: "About" };
+const VIEWS = { calculator: "Calculator", "how-it-works": "How it works", evidence: "Evidence and about" };
+const OLD_VIEWS = { methods: "how-it-works", about: "evidence" };
 
 function route(moveFocus) {
-  const name = Object.hasOwn(VIEWS, location.hash.slice(1)) ? location.hash.slice(1) : "calculator";
+  const hash = location.hash.slice(1);
+  const wanted = OLD_VIEWS[hash] ?? hash;
+  const name = Object.hasOwn(VIEWS, wanted) ? wanted : "calculator";
   for (const v of Object.keys(VIEWS)) {
     byId(`view-${v}`).hidden = v !== name;
     const link = document.querySelector(`nav a[href="#${v}"]`);
     if (v === name) link.setAttribute("aria-current", "page"); else link.removeAttribute("aria-current");
   }
   document.title = name === "calculator" ? "MOSI 2.0 Research Tool" : `${VIEWS[name]} | MOSI 2.0 Research Tool`;
-  if (moveFocus) { window.scrollTo(0, 0); byId(`view-${name}`).querySelector("h1, h2").focus({ preventScroll: true }); }
+  if (moveFocus) { window.scrollTo(0, 0); byId(`view-${name}`).querySelector("h1").focus({ preventScroll: true }); }
 }
 
 function setupTheme() {
@@ -238,33 +233,40 @@ function renderAvailability() {
       [e.modality === "surgery" ? "Surgery" : "Medication", e.tier].filter(Boolean).join(", "), e.note && `. ${e.note}`)),
     el("td", {}, isEnabled(e) ? "Available" : "Not available"))));
   const count = EQUATIONS.filter(isEnabled).length;
-  document.querySelectorAll("[data-enabled-count]").forEach((n) => { n.textContent = `${count} of ${EQUATIONS.length}`; });
+  byId("model-note").textContent = count === 0
+    ? "Staging is available. Outcome probabilities are not enabled in this release."
+    : `Staging is available. Outcome probabilities are available for ${count} of ${EQUATIONS.length} equations.`;
+  byId("enabled-count").textContent = `${count} of ${EQUATIONS.length}`;
 }
 
-/* Stick the results only when all of them fit on screen. */
-function updateSticky() {
+function setupResultPanel() {
   const panel = byId("results");
-  panel.classList.toggle("fits", panel.offsetHeight + 32 <= window.innerHeight);
+  /* Stick the panel only when all of it fits on screen. */
+  const fit = () => panel.classList.toggle("fits", panel.offsetHeight + 32 <= window.innerHeight);
+  new ResizeObserver(fit).observe(panel);
+  window.addEventListener("resize", fit);
+  /* The strip at the bottom repeats the result, so hide it while the result is in view. */
+  new IntersectionObserver((entries) => byId("strip").classList.toggle("away", entries.at(-1).isIntersecting), { threshold: 0.1 }).observe(panel);
+}
+
+function jumpTo(id) {
+  byId(id).scrollIntoView({ block: "start" });
+  byId(id).focus({ preventScroll: true });
 }
 
 buildForm();
-syncVisibility();
-renderPredictors();
-showMessage("Answer the questions, then calculate.");
+prediction.start();
+setAnswers({}, null);
 renderAvailability();
 document.querySelectorAll("[data-version]").forEach((n) => { n.textContent = VERSION_LINE; });
-document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => {
-  byId(b.dataset.jump).scrollIntoView({ block: "start" });
-  byId(b.dataset.jump).focus({ preventScroll: true });
-}));
+document.querySelectorAll("[data-jump]").forEach((b) => b.addEventListener("click", () => jumpTo(b.dataset.jump)));
 /* Handled here so that the address keeps naming the current view. */
 document.querySelector(".skip").addEventListener("click", (e) => {
   e.preventDefault();
   document.querySelector("#main > :not([hidden]) h1").focus();
 });
 setupTheme();
-new ResizeObserver(updateSticky).observe(byId("results"));
-window.addEventListener("resize", updateSticky);
+setupResultPanel();
 window.addEventListener("hashchange", () => route(true));
 route(false);
 document.documentElement.classList.add("ready");
