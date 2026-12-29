@@ -2,10 +2,12 @@
  * Builds one plain report object from a staged case. The results panel, the printed
  * summary and the copied text are all rendered from it, so they cannot disagree.
  */
+import { UNRESOLVED_DIALYSIS } from "../domain/evidence.js";
 import { ARCHITECTURE, oCategory } from "../domain/staging.js";
+import { INVALID } from "../domain/units.js";
 import { QUESTIONS, isVisible, optionLabel, question } from "../app/schema.js";
 
-export const APP_VERSION = "0.2.0";
+export const APP_VERSION = "0.2.1";
 export const SCIENTIFIC_VERSION = "MOSI 2.0, amended v2.12";
 export const VERSION_LINE = `App ${APP_VERSION}. Staging rules: ${SCIENTIFIC_VERSION}, ${ARCHITECTURE}.`;
 export const NOTICE = "For research and methodological evaluation only. Not for clinical decision-making, treatment selection, or patient-care use.";
@@ -29,18 +31,22 @@ const SI_NAMES = ["No qualifying organ injury documented", "Diabetic kidney, eye
 function chips(s) {
   const counts = Array.from({ length: s.o.max - s.o.min + 1 }, (_, i) => s.o.min + i);
   return [
-    { code: `M${s.m}`, name: "Body mass index", detail: `${displayBmi(s.bmi)} kg/m². M${s.m} is ${M_RANGE[s.m]}.` },
-    { code: join([...new Set(counts.map((c) => `O${oCategory(c)}`))]), name: "Metabolic conditions",
+    { code: `M${s.m}`, name: "Body mass index", short: `BMI ${displayBmi(s.bmi)}`, detail: `${displayBmi(s.bmi)} kg/m². M${s.m} is ${M_RANGE[s.m]}.` },
+    { code: join([...new Set(counts.map((c) => `O${oCategory(c)}`))]), name: "Metabolic conditions", short: `${counts.length > 1 ? `${s.o.min} to ${s.o.max}` : s.o.min} of 4 conditions`,
       detail: `${counts.length > 1 ? `${s.o.min} to ${s.o.max}` : s.o.min} of 4 conditions.` },
-    { code: join(s.si.tiers.map((t) => `Si${t}`)), name: "Organ injury",
+    { code: join(s.si.tiers.map((t) => `Si${t}`)), name: "Organ injury", short: "Organ injury",
       detail: s.si.tiers.length === 1 ? `${SI_NAMES[s.si.tiers[0]]}.` : "Not settled by the entered evidence." },
   ];
 }
 
 const plural = (n, one, many) => (n === 1 ? one : many);
 
+/** Unresolved past maintenance dialysis keeps Stage III and IV open. */
+const dialysisDecides = (s) => s.stages.join() === "III,IV" && s.trace.some((r) => r.text === UNRESOLVED_DIALYSIS);
+
 function rule(s) {
-  if (s.status === "possible") return "The entered evidence fits more than one stage. These are possibilities, not a statistical range.";
+  if (dialysisDecides(s)) return `Stage III or IV — ${UNRESOLVED_DIALYSIS[0].toLowerCase()}${UNRESOLVED_DIALYSIS.slice(1)}`;
+  if (s.status === "possible") return "The entered evidence fits more than one stage. These are possibilities worked out by this tool, not a statistical range.";
   const [stage] = s.stages;
   const { tiers } = s.si;
   if (stage === "IV") return "Si3 always gives Stage IV.";
@@ -56,7 +62,10 @@ function rule(s) {
 
 /** Trace entries that decided the result: those that set the tier, or that keep the stage open. */
 function reasons(s) {
-  if (s.status === "possible") return s.trace.filter((r) => r.state === "unresolved" && s.deciding.includes(r.field)).map((r) => r.text);
+  if (s.status === "possible") {
+    return s.trace.filter((r) => r.state === "unresolved" && s.deciding.includes(r.field) && !(dialysisDecides(s) && r.text === UNRESOLVED_DIALYSIS))
+      .map((r) => r.text);
+  }
   const top = s.si.tiers.at(-1);
   if (s.si.tiers.length > 1) return [];
   return top === 0 ? [`${SI_NAMES[0]}.`] : s.trace.filter((r) => r.state === "met" && r.tiers?.join() === String(top)).map((r) => r.text);
@@ -64,17 +73,19 @@ function reasons(s) {
 
 /** Entered evidence that a reader might expect to count, but that does not raise the tier. */
 const NOTED = {
+  glycemia: (r) => r.supplied === "t1d",
   uacr: (r) => r.state === "not_applicable" && r.supplied !== null,
   dialysis: (r) => r.supplied === "nonqualifying" || r.supplied === "maintenance",
   transplant: (r) => r.supplied !== null && r.supplied !== "none",
 };
-const noted = (s) => s.trace.filter((r) => r.tiers?.join() === "0" && NOTED[r.route]?.(r)).map((r) => r.text);
+const noted = (s) => s.trace.filter((r) => (r.tiers === null || r.tiers.join() === "0") && NOTED[r.route]?.(r)).map((r) => r.text);
 
 /** Open evidence that is not what keeps the stage from being exact. */
 const otherGaps = (s) => s.trace.filter((r) => r.state === "unresolved" && !s.deciding.includes(r.field)).map((r) => r.text);
 
+const missingTests = (s) => s.trace.filter((r) => r.state === "not_measured").map((r) => question(r.route).testName);
 function notMeasured(s) {
-  const tests = s.trace.filter((r) => r.state === "not_measured").map((r) => question(r.route).testName);
+  const tests = missingTests(s);
   return tests.length ? `${join(tests, "and")} evidence not entered. This does not raise the stage, and it is not proof of normal results.` : "";
 }
 
@@ -94,7 +105,7 @@ export const enteredValues = (input) => QUESTIONS
   .filter((q) => q.id !== "bmiMethod" && !(q.id === "organReview" && input.organReview === "enter") && isVisible(q, input) && (input[q.id] !== undefined || q.optional) && (q.id !== "dialysisDays" || input[q.id] !== undefined))
   .map((q) => ({
     label: q.list ? `Documented: ${join(q.list.map((x) => x.replace(/^[DCO]/, (c) => c.toLowerCase())))}` : q.label,
-    value: input[q.id] === undefined ? "Not measured or not entered" : q.type === "number" ? `${input[q.id]} ${q.unit}` : optionLabel(q.id, input[q.id]),
+    value: input[q.id] === undefined ? "Not measured or not entered" : input[q.id] === INVALID ? "Entry cannot be used" : q.type === "number" ? `${input[q.id]} ${q.unit}` : optionLabel(q.id, input[q.id]),
   }));
 
 function prediction({ equation, model, values, score, input }) {
@@ -109,7 +120,7 @@ function prediction({ equation, model, values, score, input }) {
     inputs: model.predictors.map((p) => {
       const used = score.substitutions?.find((x) => x.predictor === p.name);
       const value = p.derivedFrom ? input[p.derivedFrom] : values[p.name];
-      const shown = value == null ? "Not observed" : p.type === "categorical" ? p.levels.find((l) => l.value === value)?.label : `${value} ${p.unit}`;
+      const shown = value === INVALID ? "Entry cannot be used" : value == null ? "Not observed" : p.type === "categorical" ? p.levels.find((l) => l.value === value)?.label : `${value} ${p.unit}`;
       return { label: p.label, value: used ? `Not observed; ${used.value} ${used.unit} used` : shown };
     }),
     caution: "This is a research estimate for a yes-or-no outcome in the study population. It is not expected weight loss, a treatment recommendation, or a way to compare surgery with medication.",
@@ -133,6 +144,8 @@ export function buildReport({ input, staging: s, example = "", scored = null }) 
     gapsTitle: s.status === "possible" ? "Other open evidence" : "Open evidence that does not change the stage",
     otherGaps: staged ? otherGaps(s) : [],
     notMeasured: staged ? notMeasured(s) : "",
+    missingTests: staged && missingTests(s).length ? `Not measured: ${missingTests(s).join(", ")}.` : "",
+    kind: !staged ? "This report gives no stage." : scored?.score.status === "ok" ? "Stage and research probability." : "Stage-only report. No outcome probability is included.",
     evidence: staged ? evidenceRows(s) : [],
     inputs: enteredValues(input),
     prediction: scored ? prediction({ ...scored, input }) : null,
@@ -146,7 +159,7 @@ export function reportText(r) {
   const bullets = (items) => items.map((t) => `- ${t}`);
   const block = (title, lines) => (lines.length ? ["", title, ...lines] : []);
   return [
-    "MOSI 2.0 research summary", NOTICE, ...(r.example ? [r.example] : []),
+    "MOSI 2.0 research summary", r.kind, NOTICE, ...(r.example ? [r.example] : []),
     "", r.headline, ...(r.basis ? [r.basis] : []), ...(r.message ? [r.message] : []),
     ...r.chips.map((c) => `${c.code} ${c.name}: ${c.detail}`),
     ...block("Why this stage", r.rule ? [r.rule, ...bullets(r.reasons)] : []),

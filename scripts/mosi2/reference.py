@@ -105,7 +105,7 @@ def worlds(c):
         c = {**c, **{k: "unknown" for k in DISEASES + ["microvascular", "dialysis", "transplant"]}}
     truths = {
         "htn": YES_NO[c["htn"]], "lipids": YES_NO[c["lipids"]], "osa": YES_NO[c["osa"]],
-        "sugar": {"t2d": ["t2d"], "prediabetes": ["other"], "lab": ["other"], "not_established": ["none"], "other": ["other", "none"],
+        "sugar": {"t2d": ["t2d"], "prediabetes": ["other"], "lab": ["other"], "not_established": ["none"], "t1d": ["none"], "other": ["other", "none"],
                   "unknown": ["t2d", "other", "none"]}[c["glycemia"]],
         "micro": YES_NO[c.get("microvascular", "not_established")],
         "uacr": [c.get("uacr") == "persistent"],
@@ -218,6 +218,13 @@ def random_case(rng):
     return case(bmi, glycemia=g, review=review, **a)
 
 
+def type_one():
+    """Added for 0.2.1: type 1 diabetes alone is excluded from the metabolic condition and from both type 2 gates.
+    Kept apart so that the earlier cases stay exactly as they were."""
+    return [{"input": c, **judge(c)} for c in (case(b, o, "t1d", r, **lab)
+            for b, o, r, lab in product((36, 45), range(4), ("enter", "none", "unknown"), LABS))]
+
+
 def evidence(total=1500):
     rng, out, seen = random.Random(SEED), [], set()
     pool = systematic()
@@ -327,7 +334,7 @@ def lines(rows):
 print("{\n" + ",\n".join([
     '"note": "Synthetic software fixtures. Not patient data and not MOSI 2.0 model output."',
     '"staging": ' + lines(stage_table()),
-    '"evidence": ' + lines(evidence()),
+    '"evidence": ' + lines(evidence() + type_one()),
     '"model": ' + json.dumps(MODEL, indent=1),
     '"scoring": ' + lines(scoring()),
 ]) + "\n}")

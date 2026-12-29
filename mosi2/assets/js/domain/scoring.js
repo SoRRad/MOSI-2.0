@@ -7,6 +7,7 @@
  *   stage_lin              0, 1, 2, 3 for Stages I to IV, always computed here
  */
 import { ARCHITECTURE, STAGES } from "./staging.js";
+import { isNumber } from "./units.js";
 
 export function logistic(x) {
   if (x >= 0) return 1 / (1 + Math.exp(-x));
@@ -106,7 +107,7 @@ const reason = (code, text, field = null) => ({ code, text, field });
 /**
  * @param equation registry entry
  * @param model approved model file, or undefined
- * @param values raw predictor values by name; null means not observed
+ * @param values predictor values by name; null means not observed, and only that can use the SBP fallback
  * @param staging result of stageCase
  * @param input validated case answers
  * @param cutoffConfirmed whether the evidence is confirmed for this treatment's baseline
@@ -121,7 +122,7 @@ export function scoreEquation({ equation, model, values, staging, input, cutoffC
   if (!staging.stages) return { status: "blocked", reasons: [reason(staging.code, staging.text)] };
 
   const reasons = [];
-  if (!cutoffConfirmed) {
+  if (cutoffConfirmed !== true) {
     reasons.push(reason("CUTOFF_NOT_CONFIRMED", "Confirm that the evidence above was available before this treatment began.", "cutoff"));
   }
   if (staging.status !== "exact" && model.terms.some((t) => t.factors.some(usesStage))) {
@@ -142,7 +143,7 @@ export function scoreEquation({ equation, model, values, staging, input, cutoffC
     if (value === null) {
       reasons.push(reason("PREDICTOR_MISSING", `${p.label} is required and was not observed.`, p.name));
     } else if (p.type === "continuous") {
-      const valid = finite(value) && value >= p.min && value <= p.max && (!p.integer || Number.isInteger(value));
+      const valid = isNumber(value) && value >= p.min && value <= p.max && (!p.integer || Number.isInteger(value));
       if (valid) processed[p.name] = applyPipeline(value, p.pipeline);
       else reasons.push(reason("PREDICTOR_INVALID", `${p.label} must be ${p.integer ? "a whole number" : "a number"} from ${p.min} to ${p.max} ${p.unit}.`, p.name));
     } else if (p.levels.some((l) => l.value === value)) {
@@ -154,8 +155,8 @@ export function scoreEquation({ equation, model, values, staging, input, cutoffC
   if (reasons.length) return { status: "blocked", reasons };
 
   const column = (f) => {
-    if (f.kind === "stage") return staging.stages[0] === f.level ? 1 : 0;
-    if (f.kind === "stage_lin") return STAGES.indexOf(staging.stages[0]);
+    if (f.kind === "stage") return staging.exactStage === f.level ? 1 : 0;
+    if (f.kind === "stage_lin") return STAGES.indexOf(staging.exactStage);
     if (f.kind === "level") return processed[f.predictor] === f.level ? 1 : 0;
     if (f.kind === "rcs") return rcsColumn(processed[f.predictor], f.knots, f.index, f.normalized);
     return processed[f.predictor];

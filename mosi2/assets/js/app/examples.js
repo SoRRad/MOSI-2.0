@@ -12,5 +12,7 @@ export const EXAMPLES = [
   { id: "liverGraft", label: "Functioning liver transplant", values: { ...reviewed, bmiDirect: "37", htn: "present", transplant: "liver", graft: "functioning" } },
   { id: "dialysis", label: "Current maintenance dialysis", values: { ...reviewed, bmiDirect: "46", htn: "present", glycemia: "t2d", microvascular: "unknown",
     dialysis: "maintenance", dialysisRecency: "within", dialysisDays: "3" } },
+  { id: "pastDialysis", label: "Past maintenance dialysis, recovery not shown", values: { ...reviewed, bmiDirect: "39", htn: "present",
+    dialysis: "maintenance", dialysisRecency: "beyond", dialysisDays: "120", recovery: "unknown" } },
   { id: "graftUnknown", label: "Heart transplant, function unknown", values: { ...reviewed, bmiDirect: "38.4", lipids: "present", transplant: "heart", graft: "unknown" } },
 ];

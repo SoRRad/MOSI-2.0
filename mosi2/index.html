@@ -35,11 +35,11 @@
   <div id="view-calculator">
     <div class="view-head">
       <h1 tabindex="-1">Obesity severity stage</h1>
-      <p>Answer from documented evidence at baseline: before the procedure for surgery, or before treatment starts for medication. Do not enter names, dates or record numbers. Nothing you enter is saved or sent.</p>
+      <p>Use documented evidence from before surgery, or before medication starts. Do not enter names, dates or record numbers. Nothing you enter is saved or sent.</p>
       <p class="help" id="model-note"></p>
       <div class="tools">
-        <label for="example">Fictional example</label>
-        <select id="example" autocomplete="off"><option value="">Choose an example</option></select>
+        <label for="example">Try a fictional example</label>
+        <select id="example" aria-label="Try a fictional example" autocomplete="off"><option value="">Fictional example</option></select>
         <button type="button" id="load-example">Load</button>
         <button type="button" class="quiet" id="reset">Clear all</button>
       </div>
@@ -93,9 +93,9 @@
         <div class="actions">
           <button type="button" id="print" disabled>Print summary</button>
           <button type="button" id="copy" disabled>Copy summary</button>
+          <span class="help" id="copy-status" role="status"></span>
           <button type="button" class="quiet narrow-only" data-jump="form">Back to answers</button>
         </div>
-        <p class="help" id="copy-status" role="status"></p>
       </section>
     </div>
     <div class="strip" id="strip"><span id="strip-text"></span><button type="button" data-jump="results">View result</button></div>
@@ -116,7 +116,7 @@
 
     <h2>Stage</h2>
     <p>Rules are checked in this order, and the first match applies.</p>
-    <div class="table"><table>
+    <div class="table" role="region" aria-label="Stage rules" tabindex="0"><table>
       <thead><tr><th scope="col">Stage</th><th scope="col">Rule</th></tr></thead>
       <tbody>
         <tr><th scope="row">IV</th><td>Si3</td></tr>
@@ -130,11 +130,11 @@
     <p>M1 starts at BMI 30, M2 at 35, M3 at 40, M4 at 45 and M5 at 50. The unrounded BMI is used. BMI below 30 is outside the scope of the tool.</p>
 
     <h2>O: metabolic conditions</h2>
-    <p>One point each for hypertension, dyslipidemia, obstructive sleep apnea, and diabetes or prediabetes. The supplied rules do not cover types of diabetes other than type 2, so that point stays open for them. O3 stands for three or four points. Reflux, arthritis and other conditions do not count.</p>
+    <p>One point each for hypertension, dyslipidemia, obstructive sleep apnea, and type 2 diabetes or prediabetes. The last one can also come from the study’s repeated-HbA1c criterion. Type 1 diabetes alone adds no point. Another type of diabetes is never counted as type 2, and leaves the point open. O3 stands for three or four points. Reflux, arthritis and other conditions do not count.</p>
 
     <h2>Si: organ injury</h2>
     <p>The highest tier supported by any one route applies.</p>
-    <div class="table"><table>
+    <div class="table" role="region" aria-label="Organ injury tiers" tabindex="0"><table>
       <thead><tr><th scope="col">Tier</th><th scope="col">Any one of these</th></tr></thead>
       <tbody>
         <tr><th scope="row">Si3</th><td><ul>
@@ -145,7 +145,7 @@
           <li>Documented chronic kidney disease, not on dialysis</li>
           <li>Outpatient eGFR below 60 on two dates at least 90 days apart, with none of 60 or above between them</li>
           <li>Functioning kidney transplant</li>
-          <li>Documented cirrhosis, or recent FIB-4 above 2.67</li>
+          <li>Documented cirrhosis, or a most recent FIB-4 above 2.67</li>
           <li>Documented coronary artery disease or heart failure</li>
           <li>Documented stroke or TIA</li></ul></td></tr>
         <tr><th scope="row">Si1</th><td>Documented type 2 diabetes, with either:<ul>
@@ -159,8 +159,24 @@
     <h2>Missing and unknown evidence</h2>
     <p><strong>An optional test that was not measured adds nothing.</strong> The stage is based on what is documented, so a missing UACR, eGFR or FIB-4 does not raise it or make it uncertain. The result says which tests are missing, because that is not proof of normal results.</p>
     <p><strong>An unknown diagnosis or transplant function stays open.</strong> The tool works out every stage the evidence still allows. If they all agree, the stage is exact. If not, it shows each possible stage and the questions that would settle it.</p>
-    <p>If it is not known which organ was transplanted, neither a kidney transplant nor failure of a specific organ can be confirmed, so those tiers stay open.</p>
+    <p>If it is not known which organ was transplanted, neither a kidney transplant nor failure of a specific organ can be confirmed, so those tiers stay open. This is also true when failure is recorded without naming the organ.</p>
+    <p>“Unknown” dialysis is not the same as known past dialysis. It could mean none, acute treatment only, or maintenance dialysis, so each is considered together with the other evidence. Known organ injury always counts.</p>
     <p>If maintenance dialysis ended more than 45 days before baseline and recovery is not shown, Si2 and Si3 both stay possible.</p>
+    <p>Sets of possible stages are worked out by this tool from the written rules. They are not study results.</p>
+
+    <h2>When evidence counts</h2>
+    <p>Day 0 is the date of the procedure or the first day of medication, not today. You confirm these windows; the tool does not ask for dates. Changing the planned treatment never changes the stage.</p>
+    <div class="table" role="region" aria-label="Evidence windows" tabindex="0"><table>
+      <thead><tr><th scope="col">Evidence</th><th scope="col">Surgery</th><th scope="col">Medication</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Documented diagnoses</th><td>Any time up to day −1</td><td>Any time up to day 0</td></tr>
+        <tr><th scope="row">Weight for BMI</th><td>Day −180 to −1</td><td>Day −90 to 0</td></tr>
+        <tr><th scope="row">FIB-4, most recent qualifying</th><td>Day −365 to −1</td><td>Day −365 to 0</td></tr>
+        <tr><th scope="row">UACR</th><td colspan="2">All outpatient results before the cutoff, with no fixed look-back</td></tr>
+        <tr><th scope="row">Current transplant failure</th><td colspan="2">Active encounter within 180 days of baseline</td></tr>
+        <tr><th scope="row">eGFR and dialysis</th><td colspan="2">Their own rules, given above</td></tr>
+      </tbody>
+    </table></div>
 
     <h2>Diagnosis or laboratory value</h2>
     <p>A documented diagnosis can establish a tier without a laboratory result. It cannot supply a number that a prediction equation needs, such as eGFR or HbA1c.</p>
@@ -185,7 +201,7 @@
     <p><span id="enabled-count">0 of 17</span> equations are available. No performance results are shown, because none have been supplied for release.</p>
     <details>
       <summary>Show all 17 equations</summary>
-      <div class="table"><table>
+      <div class="table" role="region" aria-label="Equation availability" tabindex="0"><table>
         <thead><tr><th scope="col">Equation</th><th scope="col">Outcome</th><th scope="col">Status</th></tr></thead>
         <tbody id="availability"></tbody>
       </table></div>

@@ -13,7 +13,7 @@ const report = (values) => {
 };
 
 test("each fictional example gives its intended stage", () => {
-  const want = { ordinary: "Stage I", nephropathy: "Stage II", ckd: "Stage III", kidneyGraft: "Stage III", liverGraft: "Stage I", dialysis: "Stage IV", graftUnknown: "Stage I or IV" };
+  const want = { ordinary: "Stage I", nephropathy: "Stage II", ckd: "Stage III", kidneyGraft: "Stage III", liverGraft: "Stage I", dialysis: "Stage IV", pastDialysis: "Stage III or IV", graftUnknown: "Stage I or IV" };
   assert.deepEqual(Object.fromEntries(EXAMPLES.map((x) => [x.id, report(x.values).headline])), want);
 });
 
@@ -54,7 +54,7 @@ test("the escalation from Si1 names what caused it", () => {
 
 test("copied text carries the notice, answers and versions", () => {
   const text = reportText(report(example("dialysis")));
-  for (const part of ["Not for clinical decision-making", "Stage IV", "Days before baseline: 3 days", "App 0.2.0", "AMENDED_ALT_A"]) assert.ok(text.includes(part), part);
+  for (const part of ["Not for clinical decision-making", "Stage IV", "Days before baseline: 3 days", "App 0.2.1", "AMENDED_ALT_A"]) assert.ok(text.includes(part), part);
 });
 
 const enter = { ...example("ckd"), ckd: "not_established" };
@@ -63,11 +63,13 @@ test("a possible stage always says what keeps it open", () => {
   const past = { ...enter, dialysis: "maintenance", dialysisRecency: "beyond" };
   const unknown = report({ ...past, recovery: "unknown" });
   assert.equal(unknown.headline, "Stage III or IV");
-  assert.match(unknown.reasons.join(), /more than 45 days/);
+  const wording = "Stage III or IV — current dialysis status is unresolved. Maintenance dialysis was documented, but recent ongoing treatment or sustained recovery has not been established.";
+  assert.equal(unknown.rule, wording);
+  assert.ok(reportText(unknown).includes(wording));
   assert.deepEqual(unknown.settle.map((x) => x.id), ["recovery"]);
 
   const notMet = report({ ...past, recovery: "not_met" });
-  assert.match(notMet.reasons.join(), /more than 45 days/);
+  assert.equal(notMet.rule, wording);
   assert.deepEqual(notMet.settle, [], "an answered question is not asked again");
   assert.match(notMet.cannotNarrow, /cannot be narrowed further/);
 
@@ -86,7 +88,7 @@ test("every open answer leads to a reason, over all reference cases", async () =
   assert.ok(cases.length > 500);
   for (const { input } of cases) {
     const r = buildReport({ input, staging: stageCase(input) });
-    assert.ok(r.reasons.length > 0, JSON.stringify(input));
+    assert.ok(r.reasons.length > 0 || r.rule.includes("current dialysis status is unresolved"), JSON.stringify(input));
     assert.ok(r.settle.length > 0 || r.cannotNarrow, JSON.stringify(input));
   }
 });
@@ -102,5 +104,32 @@ test("another type of diabetes leaves the O point open and the type 2 routes clo
   const r = report({ ...enter, bmiDirect: "37", htn: "present", glycemia: "other", uacr: "persistent" });
   assert.equal(r.headline, "Stage I or II");
   assert.equal(r.chips[2].code, "Si0");
-  assert.deepEqual(r.settle, []);
+  assert.deepEqual(r.settle.map((x) => x.id), ["glycemia"], "prediabetes or the HbA1c criterion would settle it");
+});
+
+test("an unusable number in an out-of-scope case prints as unusable, and no stage is claimed", () => {
+  for (const [raw, line] of [[{ ...enter, adult: "no", bmiDirect: "36,2" }, "Baseline BMI: Entry cannot be used"], [{ ...enter, bmiDirect: "25", fib4: "abc" }, "FIB-4: Entry cannot be used"]]) {
+    const { input } = buildCase(raw);
+    const r = buildReport({ input, staging: stageCase(input) });
+    assert.equal(r.headline, "Outside scope");
+    assert.equal(r.kind, "This report gives no stage.");
+    assert.ok(reportText(r).includes(line), line);
+    assert.doesNotMatch(reportText(r), /object/);
+  }
+});
+
+test("the past-dialysis explanation also appears next to other open evidence", () => {
+  const past = { ...enter, bmiDirect: "37", htn: "present", dialysis: "maintenance", dialysisRecency: "beyond", recovery: "unknown" };
+  for (const extra of [{ transplant: "kidney", graft: "unknown" }, { ckd: "present", egfr: "conflicting" }]) {
+    const r = report({ ...past, ...extra });
+    assert.equal(r.headline, "Stage III or IV");
+    assert.match(r.rule, /^Stage III or IV — current dialysis status is unresolved\./);
+    assert.ok(r.settle.some((x) => x.id === "recovery"));
+    assert.ok(r.reasons.length > 0, "the other open evidence is listed too");
+  }
+});
+
+test("type 1 diabetes is listed as recorded but not counted", () => {
+  const r = report({ ...enter, bmiDirect: "37", glycemia: "t1d" });
+  assert.match(r.noted.join(), /Type 1 diabetes alone/);
 });

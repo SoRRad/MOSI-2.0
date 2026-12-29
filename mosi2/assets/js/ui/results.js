@@ -16,7 +16,11 @@ function stageScale(stages) {
 const chipList = (chips) => el("dl", { class: "chips" }, chips.map((c) =>
   el("div", {}, el("dt", {}, c.name), el("dd", {}, el("strong", {}, c.code), el("span", {}, c.detail)))));
 
-const evidenceTable = (rows) => el("table", {},
+/** Compact row for the panel. The full wording is in the expandable section and in print. */
+const chipRow = (chips) => el("ul", { class: "chip-row", "aria-label": "Stage components" }, chips.map((c) =>
+  el("li", {}, el("strong", {}, c.code), el("span", {}, c.short))));
+
+const evidenceTable = (rows) => el("table", { class: "evidence" },
   el("thead", {}, el("tr", {}, ["Evidence", "Finding", "Adds"].map((h) => el("th", { scope: "col" }, h)))),
   el("tbody", {}, rows.map((r) => el("tr", {},
     el("th", { scope: "row" }, r.label, el("span", { class: "cell-note" }, r.criterion)), el("td", {}, r.finding), el("td", {}, r.tier)))));
@@ -35,31 +39,35 @@ function predictionBlock(p, tag, onSwitchTier) {
 }
 
 /** Shown until every required answer is in. */
-export function renderPending(items) {
+export function renderPending(items, note) {
   if (!items.length) return [el("p", { class: "headline muted" }, "Updating…")];
   return [
     el("p", { class: "headline muted" }, items.length === 1 ? "1 answer left" : `${items.length} answers left`),
+    note && el("p", { class: "note" }, note),
     el("p", {}, "The stage appears here once these are answered."),
     el("ul", {}, items.map(fieldLink)),
-  ];
+  ].filter(Boolean);
 }
 
-export function renderResults(r, { evidenceOpen, onSwitchTier }) {
+export function renderResults(r, { evidenceOpen, onSwitchTier, note }) {
   return [
     el("p", { class: "headline" }, r.headline),
     r.basis && el("p", { class: "sub" }, r.basis),
     r.message && el("p", {}, r.message),
+    note && el("p", { class: "note" }, note),
     r.stages.length > 0 && stageScale(r.stages),
-    r.chips.length > 0 && chipList(r.chips),
+    r.chips.length > 0 && chipRow(r.chips),
     r.rule && section("h3", "Why this stage?", el("p", {}, r.rule), r.reasons.length > 0 && list(r.reasons)),
     r.settle.length > 0 && section("h3", "What would settle it", el("ul", {}, r.settle.map(fieldLink))),
     r.cannotNarrow && el("p", {}, r.cannotNarrow),
     r.noted.length > 0 && section("h3", "Recorded, but does not raise the stage", list(r.noted)),
-    r.otherGaps.length > 0 && section("h3", r.gapsTitle, list(r.otherGaps)),
-    r.notMeasured && el("p", { class: "help" }, r.notMeasured),
+    r.missingTests && el("p", { class: "help" }, r.missingTests),
     r.prediction && predictionBlock(r.prediction, "h3", onSwitchTier),
     r.evidence.length > 0 && el("details", { id: "evidence-details", open: evidenceOpen },
-      el("summary", {}, "All evidence and version"), evidenceTable(r.evidence), el("p", { class: "help" }, r.version)),
+      el("summary", {}, "Full evidence and limits"), chipList(r.chips),
+      r.notMeasured && el("p", {}, r.notMeasured),
+      r.otherGaps.length > 0 && section("h3", r.gapsTitle, list(r.otherGaps)),
+      el("div", { class: "table", role: "region", "aria-label": "Full evidence", tabindex: "0" }, evidenceTable(r.evidence)), el("p", { class: "help" }, r.version)),
   ].flat(Infinity).filter(Boolean);
 }
 
@@ -70,6 +78,7 @@ export function renderSummary(r) {
   return [
     el("h1", {}, "MOSI 2.0 research summary"),
     el("p", {}, `${NOTICE} This is not a clinical note.`),
+    el("p", {}, r.kind),
     r.example && el("p", {}, el("strong", {}, r.example)),
     el("p", { class: "headline" }, r.headline),
     r.basis && el("p", {}, r.basis),

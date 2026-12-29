@@ -11,6 +11,8 @@
 export const DIALYSIS_WINDOW_DAYS = 45;
 export const RECOVERY_MIN_DAYS = 61;
 export const FIB4_THRESHOLD = 2.67;
+export const FIB4_WINDOW_DAYS = 365;
+export const GRAFT_FAILURE_WINDOW_DAYS = 180;
 export const O_DOMAINS = ["htn", "lipids", "osa"];
 export const NONKIDNEY_ORGANS = ["liver", "heart", "lung", "pancreas", "intestine", "multiple_nonkidney"];
 
@@ -18,14 +20,14 @@ const CRITERIA = {
   htn: "Documented hypertension",
   lipids: "Documented dyslipidemia",
   osa: "Documented obstructive sleep apnea",
-  glycemia: "Documented diabetes or prediabetes, or the repeated-HbA1c criterion",
+  glycemia: "Documented type 2 diabetes or prediabetes, or the repeated-HbA1c criterion",
   microvascular: "Documented type 2 diabetes with documented diabetic nephropathy, retinopathy or neuropathy",
   uacr: "Documented type 2 diabetes with outpatient UACR ≥30 mg/g on at least 2 dates ≥90 days apart",
   ckd: "Documented chronic kidney disease, not on dialysis",
   egfr: "Outpatient eGFR <60 (Si2) or <15 (Si3) on 2 dates ≥90 days apart",
   dialysis: `Maintenance dialysis active ≤${DIALYSIS_WINDOW_DAYS} days before baseline`,
   cirrhosis: "Documented cirrhosis",
-  fib4: `Recent FIB-4 >${FIB4_THRESHOLD}`,
+  fib4: `Most recent FIB-4 in the ${FIB4_WINDOW_DAYS} days before baseline >${FIB4_THRESHOLD}`,
   cardiac: "Documented coronary artery disease or heart failure",
   stroke: "Documented stroke or TIA",
   transplant: "Kidney-containing transplant (Si2), or current failure of a transplanted solid organ (Si3)",
@@ -33,6 +35,8 @@ const CRITERIA = {
 
 const finding = (route, state, tiers, text, supplied, field = route) =>
   ({ route, field, criterion: CRITERIA[route], supplied: supplied ?? null, tiers, state, text });
+
+export const UNRESOLVED_DIALYSIS = "Current dialysis status is unresolved. Maintenance dialysis was documented, but recent ongoing treatment or sustained recovery has not been established.";
 
 /** Answers to the diagnosis questions, taking the section-level review into account. */
 export function diagnosisAnswer(input, id) {
@@ -52,8 +56,9 @@ function metabolic(input) {
     t2d: ["met", "Documented type 2 diabetes adds one O point."],
     prediabetes: ["met", "Documented prediabetes adds one O point."],
     lab: ["met", "The repeated-HbA1c criterion adds one O point. It does not document type 2 diabetes."],
+    t1d: ["not_applicable", "Type 1 diabetes alone is excluded from this condition, so it adds no O point. That does not make it a normal finding."],
     not_established: ["not_established", "Diabetes and prediabetes were not established after review."],
-    other: ["unresolved", "The supplied rules do not say whether another type of diabetes adds an O point. It does not open the type 2 diabetes routes."],
+    other: ["unresolved", "Another type of diabetes does not count as type 2 diabetes. The O point stays open until prediabetes or the repeated-HbA1c criterion is confirmed or ruled out."],
   }[input.glycemia] ?? ["unresolved", "Diabetes status is unknown."];
   return [...rows, finding("glycemia", glycemia[0], null, glycemia[1], input.glycemia)];
 }
@@ -93,7 +98,7 @@ function microvascular(input) {
 }
 
 function uacr(input) {
-  if (input.uacr === undefined) return finding("uacr", "not_measured", [0], "Urine albumin-to-creatinine ratio was not entered.", null);
+  if (input.uacr === undefined || input.uacr === null) return finding("uacr", "not_measured", [0], "Urine albumin-to-creatinine ratio was not entered.", null);
   if (input.uacr !== "persistent") {
     return finding("uacr", "not_established", [0], "Persistent UACR of 30 mg/g or above was not established.", input.uacr);
   }
@@ -106,6 +111,7 @@ function uacr(input) {
 
 function egfr(input) {
   switch (input.egfr) {
+    case null:
     case undefined: return finding("egfr", "not_measured", [0], "Persistent eGFR evidence was not entered.", null);
     case "below15": return finding("egfr", "met", [3], "Persistent eGFR below 15 without recovery qualifies as Si3.", input.egfr);
     case "below60": return finding("egfr", "met", [2], "Persistent eGFR below 60 qualifies as Si2. No urine albumin result is needed.", input.egfr);
@@ -122,7 +128,7 @@ function dialysis(input) {
   if (answer === "nonqualifying") {
     return make("not_established", [0], "Acute treatment, access surgery, planning or a single unspecified procedure does not establish maintenance dialysis.");
   }
-  if (answer !== "maintenance") return make("unresolved", [0, 2, 3], "It is unknown whether there was maintenance dialysis. Current dialysis is Si3. Past dialysis without proven recovery is Si2 or Si3.");
+  if (answer !== "maintenance") return make("unresolved", [0, 2, 3], "It is unknown whether there was maintenance dialysis. None, or acute treatment only, adds nothing. Current maintenance dialysis is Si3. Past maintenance dialysis without proven recovery is Si2 or Si3.");
   if (input.dialysisRecency === "within") {
     return make("met", [3], `Maintenance dialysis within ${DIALYSIS_WINDOW_DAYS} days of baseline qualifies as Si3.`);
   }
@@ -130,14 +136,11 @@ function dialysis(input) {
   if (input.dialysisRecency === "beyond" && diagnosisAnswer(input, "transplant") === "kidney" && input.graft === "functioning") {
     return make("not_established", [0], "Past maintenance dialysis is settled by the confirmed functioning kidney transplant.");
   }
-  return make("unresolved", [2, 3], input.dialysisRecency === "beyond"
-    ? `The last maintenance dialysis was more than ${DIALYSIS_WINDOW_DAYS} days before baseline. That does not prove recovery, so Si2 and Si3 remain possible.`
-    : "Maintenance dialysis is documented, but its last date is unknown and recovery is not shown. Si2 and Si3 remain possible.",
-  input.dialysisRecency === "beyond" ? "recovery" : "dialysisRecency");
+  return make("unresolved", [2, 3], UNRESOLVED_DIALYSIS, input.dialysisRecency === "beyond" ? "recovery" : "dialysisRecency");
 }
 
 function fib4(input) {
-  if (input.fib4 === undefined) return finding("fib4", "not_measured", [0], "FIB-4 was not entered.", null);
+  if (input.fib4 === undefined || input.fib4 === null) return finding("fib4", "not_measured", [0], "FIB-4 was not entered.", null);
   return input.fib4 > FIB4_THRESHOLD
     ? finding("fib4", "met", [2], `FIB-4 above ${FIB4_THRESHOLD} qualifies as Si2.`, input.fib4)
     : finding("fib4", "not_established", [0], `FIB-4 is not above ${FIB4_THRESHOLD}.`, input.fib4);
@@ -160,9 +163,10 @@ function transplant(input) {
     return make("unresolved", [0, 3], "The current function of the transplanted organ is unknown. If it has failed, it is Si3.", "graft");
   }
   if (organ === "unspecified") {
-    return input.graft === "functioning"
-      ? make("unresolved", [0, 2], "The transplanted organ is not specified. If it includes a kidney, the minimum is Si2.")
-      : make("unresolved", [0, 2, 3], "The transplanted organ is not specified, so neither a kidney transplant nor failure of a specific organ can be confirmed.");
+    if (input.graft === "functioning") return make("unresolved", [0, 2], "The transplanted organ is not specified. If it includes a kidney, the minimum is Si2.");
+    return make("unresolved", [0, 2, 3], input.graft === "failed"
+      ? "Transplant failure is recorded, but not for which organ. Only current failure of a named organ qualifies as Si3, so check which organ failed and how the failure is documented."
+      : "The transplanted organ is not specified, so neither a kidney transplant nor failure of a specific organ can be confirmed.");
   }
   return make("unresolved", [0, 2, 3], "It is unknown whether there has been a transplant.");
 }

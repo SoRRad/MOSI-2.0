@@ -13,6 +13,7 @@ const unique = (items) => [...new Set(items)];
 export function createPrediction(modelFor, isEnabled, onChange) {
   const enabled = EQUATIONS.filter(isEnabled);
   const state = { modality: "", name: "", months: "", tier: "", cutoff: false, raw: {} };
+  const touched = new Set();
   let shownModel = null;
   const section = byId("section-prediction");
   const matches = () => enabled.filter((e) => e.modality === state.modality && (!state.name || e.endpoint.name === state.name)
@@ -76,7 +77,11 @@ export function createPrediction(modelFor, isEnabled, onChange) {
         if (p.derivedFrom) { fields.push(el("p", { class: "help" }, `${p.label} is taken from your answers above.`)); continue; }
         const note = p.name === "sbp" && e.sbpFallback !== null ? `If left blank, ${e.sbpFallback} ${p.unit} is used and reported.` : undefined;
         fields.push(renderField({ ...p, note, id: `p_${p.name}`, type: p.type === "categorical" ? "choice" : "number", options: p.levels },
-          (_, value) => { state.raw[p.name] = value; onChange(); }));
+          (_, value, isTyping) => {
+            state.raw[p.name] = value;
+            if (!isTyping) touched.add(p.name);
+            onChange(isTyping ? "typing" : p.type === "categorical" ? undefined : "left");
+          }));
       }
     }
     byId("prediction-fields").replaceChildren(...fields);
@@ -94,9 +99,9 @@ export function createPrediction(modelFor, isEnabled, onChange) {
     },
     switchTier() { state.tier = "Tier 1"; render("x_tier"); onChange(); },
     showErrors(errors) {
-      for (const p of modelFor(equation())?.predictors ?? []) setError(`p_${p.name}`, errors.find((x) => x.field === p.name)?.message ?? null);
+      for (const p of modelFor(equation())?.predictors ?? []) setError(`p_${p.name}`, (touched.has(p.name) && errors.find((x) => x.field === p.name)?.message) || null);
     },
-    reset() { Object.assign(state, { modality: "", name: "", months: "", tier: "", cutoff: false, raw: {} }); render(); },
+    reset() { touched.clear(); Object.assign(state, { modality: "", name: "", months: "", tier: "", cutoff: false, raw: {} }); render(); },
     start() { if (enabled.length) render(); },
   };
 }
