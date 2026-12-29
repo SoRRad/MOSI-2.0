@@ -1,9 +1,9 @@
-# Release status: 0.1.0
+# Release status: 0.2.0
 
 | Identity | Value |
 |---|---|
-| Software version | 0.1.0 |
-| Scientific version | MOSI 2.0, amended v2.12 (rules as written in the work order) |
+| Software version | 0.2.0 |
+| Scientific version | MOSI 2.0, amended v2.12 (rules as written in the work orders) |
 | Staging architecture | AMENDED_ALT_A |
 | Reference fixtures | `scripts/mosi2/reference.py`, seed 20260 |
 
@@ -11,27 +11,36 @@
 
 | Component | Source available | Source verified | Release approval | Implemented | Parity with study code | Enabled |
 |---|---|---|---|---|---|---|
-| M, O and stage rules | Work order text | No accepted file to compare | Yes | Yes | Not tested | Yes |
-| Si routes listed in the specification | Work order text | No accepted file to compare | Yes | Yes | Not tested | Yes |
-| Remaining Si criteria | No | No | – | Reviewer assigns the tier | – | Reviewer entry only |
+| M, O and stage rules | Work order text | No accepted file to compare | Yes | Yes | Not performed | Yes |
+| Si evidence routes | Work order text | No accepted file to compare | Yes | Yes | Not performed | Yes |
 | Endpoint list, EQ01 to EQ17 | Work order text | No accepted file to compare | Yes | Yes | – | Shown as information |
-| Models EQ01 to EQ17 | No | No | No | Engine only | Not tested | No |
+| Models EQ01 to EQ17 | No | No | No | Engine only | Not performed | No |
 | Performance results | No | No | No | No | – | No |
 
-**Approval.** On 2026-12-29 the project owner, asked directly, confirmed that the staging rules and the 17-endpoint list are approved for release in this public repository. No separate institutional approval document was supplied or reviewed.
+**Approval.** On 2026-12-29 the project owner, asked directly, approved for release in this public repository:
+
+- the staging rules and the 17-endpoint list (0.1.0)
+- the detailed Si criteria: persistent UACR of 30 mg/g or above with documented type 2 diabetes, the persistent eGFR rules below 60 and below 15, the dialysis recovery rule, and current non-kidney transplant failure as Si3 (0.2.0)
+- Stage III or IV when maintenance dialysis is more than 45 days old and recovery is not shown (0.2.0)
+
+No separate institutional approval document was supplied or reviewed.
 
 **Fonts.** Plus Jakarta Sans, SIL Open Font License, copied unchanged from Original MOSI. No institutional logos are used.
 
 ## Tests
 
-| Suite | Result |
+| Kind of evidence | Result |
 |---|---|
-| Unit, scientific and release | 26 of 26 passed |
-| Browser (Chromium), including axe accessibility checks | 17 of 17 passed |
-| Stage table against a separate Python program | 340 of 340 combinations matched |
-| Scoring engine against 60-digit Python arithmetic, **synthetic model** | 200 of 200 cases; largest error 2.2e-16, limit 1e-10 |
+| **Rule tests** (staging, answers, reports, release checks) | 88 of 88 passed |
+| Stage table against a separately written Python program | 340 of 340 combinations matched |
+| Evidence cases against the same program | 1,500 of 1,500 matched |
+| **Synthetic math:** scoring engine against high-precision Python, invented coefficients | 200 of 200 cases within 1e-10 |
+| **Parity with the study's own code** | Not performed; nothing to compare with |
+| **Browser** (Chromium): keyboard, touch, privacy, print, copy, 200% text | 39 of 39 passed |
+| **Accessibility:** axe at seven widths from 320 to 1440 px, light and dark | 14 of 14 passed, no violations |
+| **Clinical validation** | Not performed |
 
-These results show that the software follows the written rules. They are not clinical validation. Firefox, Safari and screen readers have not been tested.
+These results show that the software follows the written rules. Firefox, Safari and screen readers have not been tested.
 
 ## Original MOSI baseline
 
@@ -45,8 +54,6 @@ These results show that the software follows the written rules. They are not cli
 ## Deployment
 
 A push to `main` runs the tests, then publishes `dist/`. The build copies only the files listed in `scripts/mosi2/build.mjs`. The live `release-manifest.json` records versions, commit and file hashes.
-
-First-time setup, by a repository admin: **Settings → Pages → Build and deployment → Source: GitHub Actions**, then re-run the workflow.
 
 ## Rollback
 

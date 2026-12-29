@@ -1,101 +1,135 @@
-/** Every staging question, in display order. The form, validation and summary all read this list. */
+/**
+ * Every staging question, in display order. The form, validation and reports all read this list.
+ *
+ * role      why the answer is collected: applicability, staging, or certainty (evidence behind a staging answer)
+ * optional  may stay blank; blank means "not measured" and is reported that way
+ * help      [short explanation, longer definition], shown from the information button
+ */
+import { DIALYSIS_WINDOW_DAYS, FIB4_THRESHOLD, NONKIDNEY_ORGANS } from "../domain/evidence.js";
+
 const opt = (value, label) => ({ value, label });
+const FOUND = [opt("present", "Documented"), opt("not_established", "Not found"), opt("unknown", "Unknown")];
 
-const EVIDENCE = [
-  opt("present", "Present"),
-  opt("not_established", "Not established"),
-  opt("unknown", "Unknown"),
-  opt("conflicting", "Conflicting"),
-];
-const domain = (id, label, help = "") => ({ id, section: "cardiometabolic", type: "choice", label, help, options: EVIDENCE });
-const number = (id, section, label, unit, min, max, showIf, extra = {}) =>
-  ({ id, section, type: "number", label, unit, min, max, showIf, ...extra });
+const choice = (id, group, label, options, extra = {}) => ({ id, group, type: "choice", role: "staging", label, options, ...extra });
+const number = (id, group, label, unit, min, max, extra = {}) => ({ id, group, type: "number", role: "staging", label, unit, min, max, ...extra });
 
-const onDialysis = (v) => v.dialysis === "established";
-const hasTx = (v) => v.transplant === "yes";
-const solidTx = (v) => hasTx(v) && v.txOrgan && v.txOrgan !== "tissue";
+const detailed = (v) => v.organReview === "enter";
+const maintenance = (v) => detailed(v) && v.dialysis === "maintenance";
+const SOLID = ["kidney", ...NONKIDNEY_ORGANS, "unspecified"];
 
 export const QUESTIONS = [
-  { id: "adult", section: "population", type: "choice", label: "Is this an adult case?",
-    options: [opt("yes", "Yes"), opt("no", "No"), opt("unknown", "Unknown")] },
+  /* Baseline */
+  choice("adult", "baseline", "Is the person 18 or older?", [opt("yes", "Yes"), opt("no", "No"), opt("unknown", "Unknown")],
+    { role: "applicability", row: true, short: "Age 18 or older" }),
+  choice("bmiMethod", "baseline", "Enter BMI as", [opt("direct", "BMI"), opt("metric", "Height and weight, metric"), opt("us", "Height and weight, US")],
+    { role: "display", initial: "direct" }),
+  number("bmiDirect", "baseline", "Baseline BMI", "kg/m²", 10, 150, { showIf: (v) => v.bmiMethod === "direct",
+    help: ["Enter BMI as recorded, without rounding. For example, 34.96 is class M1 and 35 is class M2.",
+      "Baseline means before the procedure for surgery, or before treatment starts for medication. Classes begin at exactly 30, 35, 40, 45 and 50. BMI below 30 is outside the scope of the tool."] }),
+  number("heightCm", "baseline", "Measured height", "cm", 100, 250, { showIf: (v) => v.bmiMethod === "metric" }),
+  number("weightKg", "baseline", "Measured weight", "kg", 20, 500, { showIf: (v) => v.bmiMethod === "metric" }),
+  number("heightFt", "baseline", "Measured height, feet", "ft", 3, 8, { showIf: (v) => v.bmiMethod === "us", integer: true }),
+  number("heightIn", "baseline", "Measured height, inches", "in", 0, 11.99, { showIf: (v) => v.bmiMethod === "us" }),
+  number("weightLb", "baseline", "Measured weight", "lb", 45, 1100, { showIf: (v) => v.bmiMethod === "us" }),
 
-  { id: "bmiMethod", section: "anthropometrics", type: "choice", label: "How will you enter BMI?",
-    help: "Only the selected method is used. Switching clears the other values.",
-    options: [opt("direct", "BMI"), opt("metric", "cm and kg"), opt("us", "ft, in and lb")] },
-  number("bmiDirect", "anthropometrics", "Baseline BMI", "kg/m²", 10, 150, (v) => v.bmiMethod === "direct",
-    { help: "Enter the unrounded value. 34.96 and 35.0 fall in different classes." }),
-  number("heightCm", "anthropometrics", "Measured height", "cm", 100, 250, (v) => v.bmiMethod === "metric"),
-  number("weightKg", "anthropometrics", "Measured weight", "kg", 20, 500, (v) => v.bmiMethod === "metric"),
-  number("heightFt", "anthropometrics", "Measured height, feet", "ft", 3, 8, (v) => v.bmiMethod === "us", { integer: true }),
-  number("heightIn", "anthropometrics", "Measured height, inches", "in", 0, 11.99, (v) => v.bmiMethod === "us"),
-  number("weightLb", "anthropometrics", "Measured weight", "lb", 45, 1100, (v) => v.bmiMethod === "us"),
+  /* Metabolic conditions */
+  choice("htn", "metabolic", "Hypertension", FOUND, { row: true,
+    help: ["A documented diagnosis adds one O point.", "The O score counts four conditions once each: hypertension, dyslipidemia, obstructive sleep apnea, and diabetes or prediabetes. Three and four conditions are both shown as O3."] }),
+  choice("lipids", "metabolic", "Dyslipidemia", FOUND, { row: true,
+    help: ["A documented diagnosis, such as high cholesterol or high triglycerides, adds one O point.", "A single lipid result without a diagnosis does not count here."] }),
+  choice("osa", "metabolic", "Obstructive sleep apnea", FOUND, { row: true,
+    help: ["A documented diagnosis adds one O point.", "Snoring or suspected sleep apnea does not count. Choose Unknown if testing is still under way."] }),
+  choice("glycemia", "metabolic", "Diabetes or prediabetes", [
+    opt("t2d", "Type 2 diabetes, documented"), opt("prediabetes", "Prediabetes, documented"),
+    opt("lab", "No diagnosis, but repeated HbA1c meets the study criterion"),
+    opt("other", "Another type of diabetes"), opt("not_established", "Not found"), opt("unknown", "Unknown")],
+    { help: ["Any of the first three answers adds one O point. They never add two.",
+      "Only documented type 2 diabetes opens the diabetic kidney, eye and nerve disease routes. An HbA1c result alone does not. The study applies specific HbA1c ranges on separate dates; choose that answer only if you have checked them. The rules supplied for this tool do not cover other types, such as type 1. With that answer, the O point stays open."] }),
 
-  domain("htn", "Hypertension"),
-  domain("lipids", "Dyslipidemia"),
-  domain("osa", "Obstructive sleep apnea"),
-  domain("dysglycemia", "Dysglycemia", "Diabetes or prediabetes, by accepted diagnosis codes or repeated HbA1c. Both together count once."),
+  /* Organ evidence */
+  choice("organReview", "organ", "Does the record document any of these?", [
+    opt("none", "None found after review"), opt("enter", "Yes, or some need checking"), opt("unknown", "Record not reviewed")],
+    { short: "Organ evidence review", list: ["Diabetic kidney, eye or nerve disease", "Chronic kidney disease or dialysis", "Cirrhosis",
+      "Coronary artery disease or heart failure", "Stroke or TIA", "Organ transplant"],
+    help: ["“None found” means you checked for every condition listed and found no documented diagnosis.",
+      "It does not mean the organs are healthy. Symptoms, suspicion and unspecified “kidney damage” do not count as documented disease. If you have not checked, choose “Record not reviewed”; the result then shows every stage still possible."] }),
 
-  { id: "siReviewer", section: "organ", type: "choice", stacked: true,
-    label: "Highest Si tier assigned by the reviewer",
-    help: "Apply the accepted MOSI 2.0 definition to kidney, microvascular, cardiovascular, liver, neurologic and laboratory evidence. FIB-4, persistent eGFR below 15, dialysis and transplant are asked separately below.",
-    options: [
-      opt("si0", "Si0: no qualifying evidence after review"), opt("si1", "Si1"), opt("si2", "Si2"), opt("si3", "Si3"),
-      opt("unknown", "Unknown or not assessed"), opt("conflicting", "Conflicting evidence"),
-    ] },
-  { id: "uacr", section: "organ", type: "choice", stacked: true, label: "Persistent urine albumin-creatinine ratio (UACR) evidence",
-    help: "If confirmed positive, include it in the reviewer-assigned tier. If unmeasured, higher tiers stay possible.",
-    options: [opt("positive", "Confirmed positive and persistent"), opt("not_positive", "Measured, persistent elevation not established"),
-      opt("unmeasured", "Not measured"), opt("conflicting", "Conflicting evidence")] },
-  { id: "fib4Status", section: "organ", type: "choice", label: "Is a verified FIB-4 value available?",
-    help: "A value above 2.67 qualifies as Si2. If not available, Si2 stays possible.",
-    options: [opt("value", "Yes"), opt("not_assessed", "Not available")] },
-  number("fib4", "organ", "FIB-4", "index", 0, 100, (v) => v.fib4Status === "value"),
-  { id: "persistentEgfr", section: "organ", type: "choice", stacked: true, label: "Persistent eGFR below 15 mL/min/1.73 m²",
-    help: "Established means every accepted criterion is met: persistence, recency, exclusion of acute episodes, and no recovery. Qualifies as Si3.",
-    options: [opt("established", "Established"), opt("not_established", "Not established after review"),
-      opt("single", "Only a single value below 15"), opt("unknown", "Unknown or not assessed"), opt("conflicting", "Conflicting evidence")] },
+  choice("ckd", "kidney", "Chronic kidney disease, not on dialysis", FOUND, { row: true, showIf: detailed,
+    help: ["A documented chronic kidney disease diagnosis qualifies as Si2. No urine albumin result is needed.",
+      "This does not supply a missing eGFR value for a prediction model. Acute kidney injury, kidney stones, isolated protein in the urine and unspecified “kidney damage” are not chronic kidney disease. Chronic kidney disease is not the same as kidney failure, which is Si3."] }),
+  choice("microvascular", "kidney", "Diabetic kidney, eye or nerve disease", FOUND, { row: true,
+    showIf: (v) => detailed(v) && (v.glycemia === "t2d" || v.glycemia === "unknown"),
+    help: ["Documented diabetic nephropathy, retinopathy or neuropathy qualifies as Si1 in a person with documented type 2 diabetes.",
+      "A UACR result is not needed when the diagnosis is documented. A persistent UACR elevation is a separate route to the same tier, under optional laboratory evidence."] }),
+  choice("dialysis", "kidney", "Dialysis", [
+    opt("maintenance", "Maintenance dialysis documented, now or in the past"),
+    opt("nonqualifying", "Only acute treatment, access surgery, planning or a single unspecified procedure"),
+    opt("not_established", "Not found"), opt("unknown", "Unknown")],
+    { showIf: detailed,
+      help: ["Maintenance dialysis is long-term dialysis for kidney failure. Newly started dialysis counts if the record explicitly calls it maintenance or chronic.",
+        "There is no need to wait 90 days. If there were repeated sessions and the record does not say why, choose Unknown, because they may be prolonged acute treatment. Billing code G0491 alone means acute treatment. An acute episode does not cancel established maintenance dialysis."] }),
+  choice("dialysisRecency", "kidney", "Most recent maintenance dialysis", [
+    opt("within", `${DIALYSIS_WINDOW_DAYS} days or less before baseline`), opt("beyond", `More than ${DIALYSIS_WINDOW_DAYS} days before baseline`), opt("unknown", "Unknown")],
+    { role: "certainty", showIf: maintenance,
+      help: [`Dialysis is current if it took place ${DIALYSIS_WINDOW_DAYS} days or less before baseline.`, "An older date does not prove recovery."] }),
+  number("dialysisDays", "kidney", "Days before baseline", "days", 0, 36500, { role: "certainty", integer: true, optional: true, noun: "days before baseline",
+    showIf: (v) => maintenance(v) && (v.dialysisRecency === "within" || v.dialysisRecency === "beyond") }),
+  choice("recovery", "kidney", "Is the sustained recovery criterion met?", [opt("met", "Met"), opt("not_met", "Not met"), opt("unknown", "Unknown")],
+    { role: "certainty", row: true, showIf: (v) => maintenance(v) && (v.dialysisRecency === "beyond" || v.dialysisRecency === "unknown"),
+      note: "At least two outpatient eGFR values of 20 or above, at least 30 days apart, all more than 30 days after the last dialysis or kidney transplant.",
+      help: ["One reassuring result is not enough.", "Values taken during acute illness do not count, and neither do values that conflict with ongoing dialysis. The second value can be no earlier than day 61 after the last dialysis."] }),
 
-  { id: "dialysis", section: "organ", type: "choice", stacked: true, label: "Dialysis evidence",
-    help: "Newly started dialysis counts as maintenance when it is explicitly documented as maintenance.",
-    options: [opt("none", "None established after review"), opt("established", "Maintenance dialysis documented"),
-      opt("acute_only", "Acute treatment only, including G0491 alone"), opt("generic", "Generic dialysis procedure only"),
-      opt("unknown", "Unknown or not assessed"), opt("conflicting", "Conflicting evidence")] },
-  { id: "dialysisLast", section: "organ", type: "choice", label: "When was the most recent maintenance dialysis?", showIf: onDialysis,
-    options: [opt("days", "Days are known"), opt("unknown", "Unknown")] },
-  number("dialysisDays", "organ", "Most recent dialysis, days before baseline", "days", 0, 36500,
-    (v) => onDialysis(v) && v.dialysisLast === "days", { integer: true, help: "Active means 45 days or fewer." }),
-  { id: "recovery", section: "organ", type: "choice", stacked: true, label: "Evidence of kidney recovery", showIf: onDialysis,
-    help: "One reassuring result does not establish recovery.",
-    options: [opt("none", "No recovery evidence"), opt("sustained", "Sustained recovery under the accepted rules"),
-      opt("single", "Single reassuring result only"), opt("unknown", "Unknown or not assessed"), opt("conflicting", "Conflicting evidence")] },
-  { id: "dialysisAcute", section: "organ", type: "choice", label: "Was there also an acute dialysis episode?", showIf: onDialysis,
-    help: "Recorded only. An acute episode does not cancel established maintenance dialysis.",
-    options: [opt("yes", "Yes"), opt("no", "No"), opt("unknown", "Unknown")] },
+  choice("cirrhosis", "liver", "Cirrhosis", FOUND, { row: true, showIf: detailed,
+    help: ["Documented cirrhosis qualifies as Si2.", "Fatty liver disease alone does not. A FIB-4 result is a separate route, under optional laboratory evidence."] }),
 
-  { id: "transplant", section: "organ", type: "choice", stacked: true, label: "Transplant history",
-    options: [opt("none", "None established after review"), opt("yes", "Transplant recipient"),
-      opt("unknown", "Unknown or not assessed"), opt("conflicting", "Conflicting evidence")] },
-  { id: "txOrgan", section: "organ", type: "choice", stacked: true, label: "What was transplanted?", showIf: hasTx,
-    options: [opt("kidney", "Kidney, alone or with another organ"), opt("nonkidney", "Solid organ other than kidney"),
-      opt("tissue", "Tissue, cornea or bone marrow"), opt("unknown", "Unknown")] },
-  { id: "txFunction", section: "organ", type: "choice", stacked: true, label: "Current graft function", showIf: solidTx,
-    help: "A normal eGFR, or the lack of a failure code, does not show that a non-kidney graft is functioning. A kidney graft with eGFR 20 to 29 is not failed on that value alone.",
-    options: [opt("functioning", "Verified functioning"), opt("failed", "Qualifying current failure"),
-      opt("unknown", "Unknown"), opt("conflicting", "Conflicting evidence")] },
-  { id: "txTiming", section: "organ", type: "choice", stacked: true, label: "Was the transplant before baseline?", showIf: solidTx,
-    help: "An exact date is not needed.",
-    options: [opt("before", "Yes, confirmed"), opt("uncertain", "Uncertain"), opt("after", "No, after baseline")] },
-  { id: "txSignals", section: "organ", type: "choice", label: "Rejection, infection or waitlisting recorded?", showIf: solidTx,
-    help: "Recorded only. None of these establishes graft failure.",
-    options: [opt("yes", "Yes"), opt("no", "No"), opt("unknown", "Unknown")] },
+  choice("cardiac", "vascular", "Coronary artery disease or heart failure", FOUND, { row: true, showIf: detailed,
+    help: ["Either documented diagnosis qualifies as Si2.", "Chest pain, a raised risk score or a family history does not count."] }),
+  choice("stroke", "vascular", "Stroke or TIA", FOUND, { row: true, showIf: detailed,
+    help: ["A documented stroke or transient ischemic attack (TIA) qualifies as Si2.", "Symptoms without a diagnosis do not count."] }),
+
+  { id: "transplant", group: "transplant", type: "select", role: "staging", label: "Transplant before baseline", showIf: detailed, options: [
+    opt("none", "None found"), opt("kidney", "Kidney, alone or with another organ"), opt("liver", "Liver"), opt("heart", "Heart"), opt("lung", "Lung"),
+    opt("pancreas", "Pancreas"), opt("intestine", "Intestine"), opt("multiple_nonkidney", "More than one organ, none a kidney"),
+    opt("unspecified", "Solid organ, not specified"), opt("tissue", "Tissue, cornea, marrow or stem cells only"), opt("unknown", "Unknown whether there was a transplant")],
+  help: ["A date is not needed, as long as the transplant took place before baseline.",
+    "If you cannot tell whether it came before baseline, choose Unknown. The tool never assumes which organ was transplanted."] },
+  choice("graft", "transplant", "Current function of the transplanted organ", [
+    opt("functioning", "Confirmed functioning"), opt("failed", "Qualifying current failure documented"), opt("unknown", "Unknown")],
+    { showIf: (v) => detailed(v) && SOLID.includes(v.transplant),
+      help: ["Current failure of the transplanted organ qualifies as Si3. A functioning kidney transplant is Si2. Other functioning transplants do not raise the stage by themselves.",
+        "Failure must be current and documented for a named organ. If the organ is not specified, the stage stays open. Rejection, infection, waitlisting or immune-suppressing medication is not failure. For organs other than the kidney, a normal eGFR or the lack of a failure code does not confirm function. A kidney transplant with eGFR 20 to 29 has not failed on that value alone."] }),
+
+  /* Optional laboratory evidence */
+  choice("egfr", "labs", "Persistent low eGFR", [
+    opt("below15", "Below 15: two outpatient values at least 90 days apart, the latest 180 days or less before baseline, no recovery"),
+    opt("below60", "Below 60: two outpatient values at least 90 days apart, with none of 60 or above between them"),
+    opt("not_met", "Measured, neither criterion met"),
+    opt("conflicting", "Values conflict on timing, acute illness or recovery")],
+    { optional: true, blank: "Not measured or not entered", testName: "eGFR",
+      help: ["Persistent eGFR below 60 qualifies as Si2, and below 15 as Si3. Units are mL/min/1.73 m², using the CKD-EPI 2021 equation.",
+        "One low value does not establish either. An eGFR from 15 to 29 is not Si3. Leave out values taken during acute kidney illness or around a kidney transplant. If chronic kidney disease is already documented, this is needed only to check for Si3."] }),
+  choice("uacr", "labs", "Urine albumin-to-creatinine ratio (UACR)", [
+    opt("persistent", "30 mg/g or above on at least two outpatient dates at least 90 days apart, with no normal result between"),
+    opt("not_met", "Measured, criterion not met")],
+    { optional: true, blank: "Not measured or not entered", testName: "UACR",
+      help: ["UACR is a urine test. It is not serum albumin, the albumin-to-globulin ratio or a general urine protein result.",
+        "It counts only with documented type 2 diabetes, where a persistent elevation qualifies as Si1. One raised result is not enough. Leaving it blank does not change the stage, but does not show that the kidneys are normal either."] }),
+  number("fib4", "labs", "FIB-4", "index", 0, 100, { optional: true, testName: "FIB-4",
+    help: [`FIB-4 is a liver fibrosis score. A recent value above ${FIB4_THRESHOLD} qualifies as Si2. Exactly ${FIB4_THRESHOLD} does not.`,
+      "Enter a value already calculated for the study. Leaving it blank does not change the stage, but does not show that the liver is normal either."] }),
 ];
 
+export const GROUPS = {
+  baseline: { section: "baseline" },
+  metabolic: { section: "metabolic" },
+  organ: { section: "organ" },
+  kidney: { section: "organ", title: "Kidney and diabetes complications" },
+  liver: { section: "organ", title: "Liver" },
+  vascular: { section: "organ", title: "Heart and brain" },
+  transplant: { section: "organ", title: "Transplant" },
+  labs: { section: "organ" },
+};
+
+export const question = (id) => QUESTIONS.find((q) => q.id === id);
 export const isVisible = (q, values) => !q.showIf || Boolean(q.showIf(values));
-
-export const SECTIONS = [
-  { id: "population", title: "Population", help: "" },
-  { id: "anthropometrics", title: "Anthropometrics", help: "" },
-  { id: "cardiometabolic", title: "Cardiometabolic conditions",
-    help: "Each condition present adds one O point. “Not established” means you looked and found no qualifying evidence, not that the condition is ruled out. Unknown and conflicting answers keep both possibilities open." },
-  { id: "organ", title: "Organ function and transplant", help: "" },
-];
+export const optionLabel = (id, value) => question(id).options.find((o) => o.value === value)?.label ?? null;

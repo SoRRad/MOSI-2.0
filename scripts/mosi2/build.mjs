@@ -7,7 +7,7 @@ import { APPROVED_MODELS } from "../../mosi2/models/approved-models.js";
 import { EQUATIONS } from "../../mosi2/assets/js/domain/registry.js";
 import { validateModel } from "../../mosi2/assets/js/domain/scoring.js";
 import { ARCHITECTURE } from "../../mosi2/assets/js/domain/staging.js";
-import { APP_VERSION, SCIENTIFIC_VERSION } from "../../mosi2/assets/js/reporting/describe.js";
+import { APP_VERSION, SCIENTIFIC_VERSION } from "../../mosi2/assets/js/reporting/report.js";
 
 export const PUBLIC_FILES = [
   "index.html",
@@ -19,14 +19,17 @@ export const PUBLIC_FILES = [
   "assets/js/app/examples.js",
   "assets/js/app/main.js",
   "assets/js/app/schema.js",
+  "assets/js/domain/evidence.js",
   "assets/js/domain/registry.js",
   "assets/js/domain/scoring.js",
   "assets/js/domain/staging.js",
   "assets/js/domain/units.js",
   "assets/js/domain/validation.js",
-  "assets/js/reporting/describe.js",
+  "assets/js/reporting/report.js",
   "assets/js/ui/dom.js",
   "assets/js/ui/form.js",
+  "assets/js/ui/info.js",
+  "assets/js/ui/prediction.js",
   "assets/js/ui/results.js",
   "models/approved-models.js",
 ];

@@ -1,16 +1,16 @@
 /** Invented cases for demonstration. None describes a real person. */
-const clear = {
-  adult: "yes", bmiMethod: "direct", htn: "not_established", lipids: "not_established", osa: "not_established",
-  dysglycemia: "not_established", siReviewer: "si0", uacr: "not_positive", fib4Status: "value", fib4: "1.1",
-  persistentEgfr: "not_established", dialysis: "none", transplant: "none",
-};
+const base = { adult: "yes", bmiMethod: "direct", htn: "not_established", lipids: "not_established", osa: "not_established", glycemia: "not_established", organReview: "none" };
+const reviewed = { ...base, organReview: "enter", ckd: "not_established", dialysis: "not_established", cirrhosis: "not_established",
+  cardiac: "not_established", stroke: "not_established", transplant: "none" };
+
 export const EXAMPLES = [
-  { id: "liver", label: "Functioning liver transplant, BMI 37.2", values: { ...clear, bmiDirect: "37.2", htn: "present",
-    transplant: "yes", txOrgan: "nonkidney", txFunction: "functioning", txTiming: "before", txSignals: "no" } },
-  { id: "three", label: "Three conditions with Si1 evidence, BMI 42.5", values: { ...clear, bmiDirect: "42.5", htn: "present",
-    osa: "present", dysglycemia: "present", siReviewer: "si1" } },
-  { id: "dialysis", label: "Maintenance dialysis 3 days before baseline, BMI 46", values: { ...clear, bmiDirect: "46", htn: "present",
-    siReviewer: "si2", dialysis: "established", dialysisLast: "days", dialysisDays: "3", recovery: "none", dialysisAcute: "no" } },
-  { id: "gaps", label: "Unmeasured UACR and FIB-4, BMI 36.4", values: { ...clear, bmiDirect: "36.4", lipids: "present",
-    uacr: "unmeasured", fib4Status: "not_assessed", fib4: "" } },
+  { id: "ordinary", label: "One condition, no organ diagnosis", values: { ...base, bmiDirect: "37", htn: "present" } },
+  { id: "nephropathy", label: "Diabetic kidney disease, UACR not measured", values: { ...reviewed, bmiDirect: "41.5", htn: "present", glycemia: "t2d", microvascular: "present" } },
+  { id: "ckd", label: "Chronic kidney disease, UACR not measured", values: { ...reviewed, bmiDirect: "36.2", htn: "present", ckd: "present" } },
+  { id: "kidneyGraft", label: "Functioning kidney transplant", values: { ...reviewed, bmiDirect: "34.8", htn: "present", transplant: "kidney", graft: "functioning",
+    dialysis: "maintenance", dialysisRecency: "beyond", dialysisDays: "900", recovery: "unknown" } },
+  { id: "liverGraft", label: "Functioning liver transplant", values: { ...reviewed, bmiDirect: "37", htn: "present", transplant: "liver", graft: "functioning" } },
+  { id: "dialysis", label: "Current maintenance dialysis", values: { ...reviewed, bmiDirect: "46", htn: "present", glycemia: "t2d", microvascular: "unknown",
+    dialysis: "maintenance", dialysisRecency: "within", dialysisDays: "3" } },
+  { id: "graftUnknown", label: "Heart transplant, function unknown", values: { ...reviewed, bmiDirect: "38.4", lipids: "present", transplant: "heart", graft: "unknown" } },
 ];

@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { APPROVED_MODELS } from "../../../mosi2/models/approved-models.js";
-import { APP_VERSION } from "../../../mosi2/assets/js/reporting/describe.js";
+import { APP_VERSION } from "../../../mosi2/assets/js/reporting/report.js";
 import { PUBLIC_FILES } from "../../../scripts/mosi2/build.mjs";
 
 const root = new URL("../../../", import.meta.url);
@@ -23,6 +23,13 @@ test("the manifest matches the shipped files", () => {
   assert.equal(m.softwareVersion, JSON.parse(readFileSync(new URL("package.json", root))).version);
   assert.equal(m.softwareVersion, APP_VERSION);
   assert.equal(Object.values(m.equations).filter((e) => e.enabled).length, Object.keys(APPROVED_MODELS).length);
+});
+
+test("every enabled model has its reference fixture in the repository", () => {
+  for (const [id, model] of Object.entries(APPROVED_MODELS)) {
+    const fixture = new URL(`tests/mosi2/fixtures/${model.release.parityFixture}`, root);
+    assert.ok(existsSync(fixture), `${id} has no reference fixture`);
+  }
 });
 
 test("no storage, network, logging or dynamic-markup calls", () => {

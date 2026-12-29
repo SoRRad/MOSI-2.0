@@ -4,13 +4,13 @@ A browser-based tool for obesity severity staging under MOSI 2.0. It is built to
 
 **For research and methodological evaluation only. Not for clinical decision-making, treatment selection, or patient-care use.**
 
-| | Status in 0.1.0 |
+| | Status in 0.2.0 |
 |---|---|
-| Staging | Available. The reviewer assigns the Si tier for evidence whose detailed criteria have not been supplied. |
+| Staging | Available, from documented diagnoses and optional laboratory evidence |
 | Probability equations | 0 of 17 available. No approved model files have been supplied. |
-| Methods, limitations, printed summary | Available |
+| Explanations, limitations, printed and copied summary | Available |
 
-- MOSI 2.0 address, once GitHub Pages is switched on: https://sorrad.github.io/MOSI-2.0/
+- MOSI 2.0: https://sorrad.github.io/MOSI-2.0/
 - Original MOSI, a separate calculator that this project does not change: https://sorrad.github.io/MOSI-System/
 
 ## Run locally
@@ -34,14 +34,15 @@ npm run test:browser
 
 ## Documentation
 
-- [Specification](docs/mosi2/SPECIFICATION.md): rules, inputs, unknown evidence, open questions
+- [Specification](docs/mosi2/SPECIFICATION.md): rules, inputs, unknown evidence
+- [Rule reconciliation](docs/mosi2/RULE_RECONCILIATION.md): source of each rule, and what is still needed
 - [Release status](docs/mosi2/RELEASE.md): approvals, readiness, test results, deployment, rollback
 - [Adding or updating a model](docs/mosi2/MODEL_UPDATE.md)
 - [Change log](CHANGELOG.md)
 
 ## Privacy
 
-Calculations run in the browser. The page does not send, save or log what is entered, and it uses no cookies, analytics or third-party scripts. GitHub may keep ordinary access logs.
+Calculations run in the browser. The page does not send, save or log what is entered. Printing and copying happen only on request. It uses no cookies, analytics or third-party scripts. GitHub may keep ordinary access logs.
 
 ## License
 
