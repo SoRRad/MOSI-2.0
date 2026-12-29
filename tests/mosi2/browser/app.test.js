@@ -239,6 +239,19 @@ test("opening another information panel does not move the page", async (t) => {
   }
 });
 
+test("keyboard navigation to the other pages starts at the top and does not jump", async (t) => {
+  for (const width of [390, 1280]) {
+    const page = await open(t, { viewport: { width, height: 844 }, reducedMotion: "reduce" });
+    for (const view of ["how-it-works", "evidence"]) {
+      await page.focus(`nav a[href="#${view}"]`);
+      await page.keyboard.press("Enter");
+      await page.waitForSelector(`#view-${view}`, { state: "visible" });
+      await page.waitForTimeout(200);
+      assert.equal(await page.evaluate(() => scrollY), 0, `${view} at ${width}`);
+    }
+  }
+});
+
 test("keyboard only: skip link, whole case and result links", async (t) => {
   const page = await open(t);
   await page.keyboard.press("Tab");

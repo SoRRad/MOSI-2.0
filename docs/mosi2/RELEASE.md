@@ -41,7 +41,7 @@ Each row is a different kind of evidence. One does not stand in for another.
 | Evidence cases against the same program | 1,764 of 1,764 matched |
 | **Synthetic math:** scoring engine against high-precision Python, invented coefficients | 200 of 200 cases within 1e-10 |
 | **Parity with the study's own engine** | Not performed. Results received for 0 of 16 comparable fictional cases. Five more cover answers that exist only in this tool. |
-| **Browser, Chromium:** keyboard, touch, privacy, numbers, layout, print, copy, 200% text | 59 of 59 passed |
+| **Browser, Chromium:** keyboard, touch, privacy, numbers, layout, print, copy, 200% text | 46 of 46 passed |
 | **Accessibility, Chromium:** axe at seven widths from 320 to 1440 px, light and dark | 14 of 14 passed, no violations |
 | **Browser and accessibility, Firefox and WebKit** | Pending: the first full run on this version has not been recorded yet |
 | **Clinical or external validation** | Not performed |

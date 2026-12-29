@@ -73,7 +73,8 @@ button, select { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var
 button { cursor: pointer; font-weight: 600; }
 button:hover:not(:disabled) { background: var(--soft); }
 button:disabled { cursor: not-allowed; color: var(--muted); border-style: dashed; }
-select { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* WebKit ignores overflow on a menu; contain keeps its long text from widening the page. */
+select { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; contain: paint; }
 .primary { background: var(--action); border-color: var(--action); color: var(--on-action); }
 .primary:hover:not(:disabled) { background: color-mix(in srgb, var(--action) 85%, var(--heading)); }
 .quiet { border-color: transparent; background: transparent; color: var(--action); }

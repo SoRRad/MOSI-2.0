@@ -288,7 +288,7 @@ setupResultPanel();
 /* Keep keyboard focus clear of the strip at the bottom. Not every browser applies scroll-padding to focus. */
 document.addEventListener("focusin", (e) => requestAnimationFrame(() => {
   const strip = byId("strip");
-  if (pointerDown || !e.target.matches(":focus-visible") || strip.contains(e.target) || strip.classList.contains("away")) return;
+  if (!strip.offsetHeight || pointerDown || !e.target.matches(":focus-visible") || strip.contains(e.target) || strip.classList.contains("away")) return;
   const box = e.target.getBoundingClientRect();
   const over = box.bottom + 8 - strip.getBoundingClientRect().top;
   if (over > 0 && box.top > 0) window.scrollBy({ top: Math.min(over, box.top), behavior: "instant" });
