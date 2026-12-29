@@ -98,7 +98,7 @@ function microvascular(input) {
 }
 
 function uacr(input) {
-  if (input.uacr === undefined) return finding("uacr", "not_measured", [0], "Urine albumin-to-creatinine ratio was not entered.", null);
+  if (input.uacr === undefined || input.uacr === null) return finding("uacr", "not_measured", [0], "Urine albumin-to-creatinine ratio was not entered.", null);
   if (input.uacr !== "persistent") {
     return finding("uacr", "not_established", [0], "Persistent UACR of 30 mg/g or above was not established.", input.uacr);
   }
@@ -111,6 +111,7 @@ function uacr(input) {
 
 function egfr(input) {
   switch (input.egfr) {
+    case null:
     case undefined: return finding("egfr", "not_measured", [0], "Persistent eGFR evidence was not entered.", null);
     case "below15": return finding("egfr", "met", [3], "Persistent eGFR below 15 without recovery qualifies as Si3.", input.egfr);
     case "below60": return finding("egfr", "met", [2], "Persistent eGFR below 60 qualifies as Si2. No urine albumin result is needed.", input.egfr);

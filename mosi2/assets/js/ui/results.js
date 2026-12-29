@@ -67,7 +67,7 @@ export function renderResults(r, { evidenceOpen, onSwitchTier, note }) {
       el("summary", {}, "Full evidence and limits"), chipList(r.chips),
       r.notMeasured && el("p", {}, r.notMeasured),
       r.otherGaps.length > 0 && section("h3", r.gapsTitle, list(r.otherGaps)),
-      evidenceTable(r.evidence), el("p", { class: "help" }, r.version)),
+      el("div", { class: "table", role: "region", "aria-label": "Full evidence", tabindex: "0" }, evidenceTable(r.evidence)), el("p", { class: "help" }, r.version)),
   ].flat(Infinity).filter(Boolean);
 }
 

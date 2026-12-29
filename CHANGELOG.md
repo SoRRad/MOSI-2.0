@@ -11,6 +11,7 @@ The scientific version is unchanged. One staging answer changed, to match the ac
 - Help and “How it works” give the study’s evidence windows, such as the year before baseline for FIB-4.
 - Shorter result panel that fits a laptop screen, with full evidence one click away. Smaller header on phones.
 - A note appears when hidden follow-up answers were cleared.
+- Opening a second help panel no longer makes the page jump. At 200% text, wide tables scroll inside their own area.
 - Printing no longer splits or overlaps table rows, and says when a report holds a stage only.
 - Added a schema for handing over models and 21 fictional cases for a later comparison with the study engine.
 - Every change is now also tested in Firefox and WebKit before it can be deployed.

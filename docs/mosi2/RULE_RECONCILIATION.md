@@ -52,7 +52,7 @@ These settle cases the source does not spell out. Correct any that differ from t
 | Baseline windows | Already specified | See [Specification](SPECIFICATION.md#evidence-windows) | The order of preference between primary and fallback surgical weights |
 | Repeated HbA1c | Source detail not received | A separate accepted criterion with a type 1 exclusion | The exact rule: value bands, sample type and setting, distinct days, cutoff and diabetes types |
 | Current graft failure | Source detail not received | Organ-specific code, active encounter within 180 days | The exact code list by organ, and the recovery and peri-transplant exclusions |
-| Study-engine case results | Public asset not released | 21 fictional cases are ready in `tests/mosi2/fixtures/study-cases.json` | The study engine's own results, with its revision and hash |
+| Study-engine case results | Public asset not released | 16 comparable fictional cases, and 5 that exist only in this tool, are ready in `tests/mosi2/fixtures/study-cases.json` | The study engine's own results, with its revision and hash |
 | Models EQ01 to EQ17 | Public asset not released | Format and checklist are ready in [Adding or updating a model](MODEL_UPDATE.md) | Released files and reference predictions |
 
 No item needs a new scientific decision. The two missing source details affect automatic checking only. Staging works with the user's confirmation.

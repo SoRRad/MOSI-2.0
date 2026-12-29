@@ -56,7 +56,10 @@ test("staging refuses unusable numbers from a direct caller", () => {
   }
   for (const x of [undefined, null]) {
     assert.equal(stageCase({ ...base, bmi: x }).code, "BMI_MISSING");
-    assert.equal(stageCase({ ...base, fib4: x }).exactStage, "I");
+    for (const id of ["fib4", "egfr", "uacr"]) {
+      const s = stageCase({ ...base, [id]: x });
+      assert.deepEqual([s.exactStage, s.trace.find((r) => r.route === id).state], ["I", "not_measured"], id);
+    }
   }
   assert.equal(stageCase({ ...base, bmi: 0 }).status, "invalid_input");
   assert.equal(stageCase({ ...base, bmi: 29.9999 }).code, "BMI_BELOW_30");

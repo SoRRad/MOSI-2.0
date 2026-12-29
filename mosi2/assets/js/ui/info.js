@@ -6,7 +6,8 @@ import { el } from "./dom.js";
 
 let current = null;
 
-function close(returnFocus = false) {
+/** byPointer: a press elsewhere closed the panel, so the page must not scroll back to the button. */
+function close(returnFocus = false, byPointer = false) {
   if (!current) return;
   const { button, panel } = current;
   current = null;
@@ -15,7 +16,7 @@ function close(returnFocus = false) {
   panel.hidden = true;
   panel.querySelector("details").open = false;
   button.setAttribute("aria-expanded", "false");
-  if (returnFocus || inside) button.focus();
+  if (returnFocus || inside) button.focus({ preventScroll: byPointer });
 }
 
 function open(button, panel, pinned) {
@@ -58,7 +59,7 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && current) { e.preventDefault(); close(current.pinned); }
 });
 document.addEventListener("pointerdown", (e) => {
-  if (current && !current.panel.contains(e.target) && !current.button.contains(e.target)) close();
+  if (current && !current.panel.contains(e.target) && !current.button.contains(e.target)) close(false, true);
 });
 document.addEventListener("focusin", (e) => {
   if (current?.pinned && !current.panel.contains(e.target) && e.target !== current.button) {

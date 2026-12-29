@@ -32,7 +32,9 @@ test("website regression anchors for the proposed study cases", () => {
 
 test("a study result is only accepted with its source, and must then match", (t) => {
   const received = study.cases.filter((c) => c.expected !== null);
-  t.diagnostic(`study-engine parity: ${received.length} of ${study.cases.length} cases have study results`);
+  const native = study.cases.filter((c) => c.kind === "native");
+  t.diagnostic(`study-engine parity: ${received.length} of ${native.length} comparable cases have study results`);
+  assert.deepEqual([native.length, study.cases.length], [16, 21]);
   if (!received.length) {
     assert.ok(Object.values(study.studyEngine).every((x) => x === null));
     return;
@@ -51,4 +53,21 @@ test("the model hand-off schema covers all 17 equations and holds no model value
   const schema = read("../../../docs/mosi2/model-handoff.schema.json");
   assert.deepEqual(schema.properties.equationId.enum, EQUATIONS.map((e) => e.id));
   assert.doesNotMatch(JSON.stringify(schema), /"(default|examples?)":/);
+});
+
+test("a hand-off file uses the same field names as the engine", () => {
+  const schema = read("../../../docs/mosi2/model-handoff.schema.json");
+  const { model } = read("../fixtures/reference.json");
+  const known = (value, s, at) => {
+    const options = s.oneOf ?? [s];
+    const fit = options.find((o) => Object.keys(value).every((k) => Object.hasOwn(o.properties, k))
+      && ["type", "op", "kind"].every((k) => o.properties[k]?.const === undefined || o.properties[k].const === value[k]));
+    assert.ok(fit, at);
+    for (const [k, v] of Object.entries(value)) {
+      const child = fit.properties[k];
+      if (Array.isArray(v) && child.items && typeof v[0] === "object") v.forEach((x, i) => known(x, child.items, `${at}.${k}[${i}]`));
+      else if (v && typeof v === "object" && !Array.isArray(v)) known(v, child, `${at}.${k}`);
+    }
+  };
+  known(model, schema, "model");
 });

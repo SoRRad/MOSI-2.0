@@ -73,7 +73,7 @@ button, select { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid var
 button { cursor: pointer; font-weight: 600; }
 button:hover:not(:disabled) { background: var(--soft); }
 button:disabled { cursor: not-allowed; color: var(--muted); border-style: dashed; }
-select { max-width: 100%; min-width: 0; }
+select { max-width: 100%; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .primary { background: var(--action); border-color: var(--action); color: var(--on-action); }
 .primary:hover:not(:disabled) { background: color-mix(in srgb, var(--action) 85%, var(--heading)); }
 .quiet { border-color: transparent; background: transparent; color: var(--action); }
@@ -185,6 +185,7 @@ dialog::backdrop { background: rgb(8 17 31 / .5); }
 
 .prose { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; max-width: 75ch; }
 .prose h2 { margin-top: 1rem; }
+.table { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: .5rem .75rem .5rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
 thead th { white-space: nowrap; }
@@ -221,7 +222,7 @@ thead th { white-space: nowrap; }
   .notice { font-size: .875rem; line-height: 1.35; }
   .tools { gap: .5rem; }
   .tools label { display: none; }
-  .tools select { flex: 1 1 8rem; min-width: 0; max-width: 100%; padding-inline: .5rem; }
+  .tools select { flex: 1 1 8rem; padding-inline: .5rem; }
   .tools button { padding-inline: .75rem; }
   .progress { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); gap: .5rem; }
   .progress button { width: 100%; padding: .375rem .25rem; }

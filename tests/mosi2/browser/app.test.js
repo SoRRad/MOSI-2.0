@@ -222,6 +222,23 @@ test("information opens by tap, and only one at a time", async (t) => {
   await page.locator(".info-panel:visible").waitFor({ state: "detached" });
 });
 
+test("opening another information panel does not move the page", async (t) => {
+  const page = await open(t, { viewport: { width: 390, height: 844 }, hasTouch: true });
+  for (const press of ["tap", "click"]) {
+    await page.locator('button[aria-label="About hypertension"]')[press]();
+    await page.getByRole("dialog", { name: "About hypertension" }).waitFor();
+    const next = page.locator('button[aria-label="About diabetes or prediabetes"]');
+    await next.evaluate((n) => n.scrollIntoView({ block: "start", behavior: "instant" }));
+    await page.waitForTimeout(100);
+    const before = await page.evaluate(() => scrollY);
+    await next[press]();
+    await page.getByRole("dialog", { name: "About diabetes or prediabetes" }).waitFor();
+    await page.waitForTimeout(500);
+    assert.ok(Math.abs(await page.evaluate(() => scrollY) - before) < 5, press);
+    await page.keyboard.press("Escape");
+  }
+});
+
 test("keyboard only: skip link, whole case and result links", async (t) => {
   const page = await open(t);
   await page.keyboard.press("Tab");
@@ -443,10 +460,20 @@ for (const width of [1280, 390]) {
     const page = await open(t, { viewport: { width, height: 900 } });
     await load(page, "graftUnknown");
     await page.locator("#labs > summary").click();
+    await page.locator("#evidence-details > summary").click();
     await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
-    const clipped = await page.evaluate(() => [...document.querySelectorAll("header *, main *")].filter((n) => n.clientWidth > 0 && n.scrollWidth > n.clientWidth + 1
+    const clipped = await page.evaluate(() => [...document.querySelectorAll("header *, main *")].filter((n) => !n.matches(".table") && n.clientWidth > 0 && n.scrollWidth > n.clientWidth + 1
       && getComputedStyle(n).display !== "inline" && !n.closest(".visually-hidden, select")).map((n) => `${n.tagName}.${n.className}#${n.id}`));
-    assert.deepEqual(clipped, []);
+    const past = await page.evaluate(() => [...document.querySelectorAll("header *, main *")].filter((n) => n.offsetParent && !n.closest(".table") && n.getBoundingClientRect().right > innerWidth + 1)
+      .map((n) => `${n.tagName}#${n.id} ends at ${Math.round(n.getBoundingClientRect().right)}`));
+    assert.deepEqual([clipped, past], [[], []]);
+    for (const view of ["how-it-works", "evidence"]) {
+      await page.evaluate((v) => { location.hash = v; }, view);
+      await page.waitForSelector(`#view-${view}`, { state: "visible" });
+      await page.evaluate(() => document.querySelectorAll("article details").forEach((d) => { d.open = true; }));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, view);
+    }
+    await page.evaluate(() => { location.hash = "calculator"; });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0);
   });
 }
@@ -684,6 +711,11 @@ for (const [format, name] of [["A4", "a4"], ["Letter", "letter"]]) {
       assert.ok(text.length >= 1 && text.length <= 2, `${id}: ${text.length} pages`);
       assert.ok(text.every((n) => n > 3), `${id}: text per page ${text}`);
     }
+    const scored = await openScored(t, "EQ02");
+    assert.equal((await outcome(scored)).number, 2);
+    assert.match(await scored.textContent("#print-summary"), /Stage and research probability\./);
+    const text = textPerPage(await scored.pdf({ format }));
+    assert.ok(text.length <= 3 && text.every((n) => n > 3), `with a synthetic probability, text per page ${text}`);
     await page.emulateMedia({ media: "print" });
     await page.setViewportSize({ width: format === "A4" ? 680 : 703, height: 960 });
     const broken = await page.evaluate(() => [...document.querySelectorAll("#print-summary *")].filter((n) => n.scrollWidth > n.clientWidth + 1 && getComputedStyle(n).display !== "inline").map((n) => n.textContent.slice(0, 40)));
