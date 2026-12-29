@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Obesity severity staging and treatment-specific research probabilities. For research and methodological evaluation only.">
+<title>MOSI 2.0 Research Tool</title>
+<link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.css">
+<script type="module" src="assets/js/app/main.js"></script>
+</head>
+<body>
+<header class="site-header no-print">
+  <a class="skip" href="#main">Skip to main content</a>
+  <div class="shell header-row">
+    <div class="brand">
+      <p class="name">MOSI 2.0 Research Tool</p>
+      <p>Obesity severity staging and treatment-specific research probabilities.</p>
+    </div>
+    <button type="button" class="theme" id="theme">Dark theme</button>
+  </div>
+  <nav class="shell" aria-label="Main">
+    <a href="#calculator">Calculator</a>
+    <a href="#methods">Methods</a>
+    <a href="#evidence">Evidence &amp; limitations</a>
+    <a href="#about">About</a>
+    <a href="https://sorrad.github.io/MOSI-System/" rel="noreferrer">Original MOSI</a>
+  </nav>
+  <p class="notice"><span class="shell">For research and methodological evaluation only. Not for clinical decision-making, treatment selection, or patient-care use.</span></p>
+</header>
+
+<main class="shell no-print" id="main">
+  <noscript><p class="note">This calculator runs in your browser and needs JavaScript.</p></noscript>
+
+  <div id="view-calculator">
+    <div class="view-head">
+      <h1 id="calc-title" tabindex="-1">Calculator</h1>
+      <p>Staging is available. Research probabilities are available for <span data-enabled-count>0 of 17</span> equations. Do not enter names, dates or other identifiers. Entries stay in this page and disappear when you close or reload it.</p>
+      <div class="tools">
+        <label for="example">Fictional example</label>
+        <select id="example" autocomplete="off"><option value="">Choose an example</option></select>
+        <button type="button" id="load-example">Load example</button>
+        <button type="button" id="reset">Clear all</button>
+        <button type="button" class="jump" data-jump="results">Go to result</button>
+      </div>
+      <p class="badge" id="example-badge" hidden></p>
+    </div>
+
+    <div class="layout">
+      <form id="form" tabindex="-1" novalidate autocomplete="off" aria-label="Research case">
+        <div class="error-summary" id="error-summary" tabindex="-1" role="group" aria-label="Answers that need attention" hidden></div>
+        <section class="card" id="section-task"><h2>Research task</h2></section>
+        <section class="card" id="section-population">
+          <h2>Population</h2>
+          <p class="help">Baseline means before the index procedure for surgery, and the accepted treatment-start cutoff for medication. Use only evidence available by then.</p>
+        </section>
+        <section class="card" id="section-anthropometrics"><h2>Anthropometrics</h2></section>
+        <section class="card" id="section-cardiometabolic"><h2>Cardiometabolic conditions</h2></section>
+        <section class="card" id="section-organ"><h2>Organ function and transplant</h2></section>
+        <section class="card" id="section-equation" hidden>
+          <h2>Equation</h2>
+          <div class="field" id="field-equation">
+            <label for="equation">Outcome, time point and tier</label>
+            <p class="help" id="help-equation">Tier 1 and Tier 2 are separate equations with different predictors. The tool never swaps one for the other.</p>
+            <select id="equation" name="equation" autocomplete="off" aria-describedby="help-equation error-equation"><option value="">Choose an equation</option></select>
+            <p class="field-error" id="error-equation" hidden></p>
+          </div>
+          <div id="predictor-fields"></div>
+        </section>
+        <div class="submit"><button type="submit" class="primary">Calculate</button></div>
+      </form>
+
+      <section class="card results" id="results" tabindex="-1" aria-labelledby="results-title">
+        <div class="results-head"><h2 id="results-title">Result</h2>
+          <button type="button" class="jump" data-jump="form">Back to inputs</button></div>
+        <div id="result-body"></div>
+        <button type="button" id="print" disabled>Print research summary</button>
+      </section>
+    </div>
+    <p id="status" class="visually-hidden" role="status"></p>
+  </div>
+
+  <article id="view-methods" class="prose" hidden>
+    <h1 tabindex="-1">Methods</h1>
+    <p>MOSI 2.0 describes how severe a person’s obesity-related disease is at baseline. Separate equations estimate the probability of a defined outcome after surgery or medication. The stage is an input to research models, not a prediction by itself, and a higher stage does not mean a lower chance of weight loss.</p>
+
+    <h2>Three components</h2>
+    <h3>M: body mass index</h3>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Class</th><th scope="col">BMI, kg/m²</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">M1</th><td>30 to under 35</td></tr>
+        <tr><th scope="row">M2</th><td>35 to under 40</td></tr>
+        <tr><th scope="row">M3</th><td>40 to under 45</td></tr>
+        <tr><th scope="row">M4</th><td>45 to under 50</td></tr>
+        <tr><th scope="row">M5</th><td>50 or above</td></tr>
+      </tbody>
+    </table></div>
+    <p>The class is set from the unrounded BMI. BMI below 30 is outside the scope of the system.</p>
+    <h3>O: cardiometabolic burden</h3>
+    <p>One point each for hypertension, dyslipidemia, obstructive sleep apnea and dysglycemia. Diabetes and prediabetes share the single dysglycemia point. O3 stands for three or four points. Reflux disease does not count.</p>
+    <h3>Si: systemic impairment</h3>
+    <p>Si runs from 0 (no qualifying organ evidence) to 3 (qualifying organ failure). This tool applies the rules below. For all other kidney, microvascular, cardiovascular, liver, neurologic and laboratory evidence, the reviewer assigns the tier using the accepted definition.</p>
+    <ul>
+      <li>FIB-4 above 2.67 qualifies as Si2.</li>
+      <li>Maintenance dialysis active within 45 days of baseline qualifies as Si3. Day 45 is counted as active.</li>
+      <li>Persistent eGFR below 15 that meets every accepted criterion qualifies as Si3. A single value does not.</li>
+      <li>A kidney-containing transplant is at least Si2. It is Si3 only with qualifying current failure or dialysis.</li>
+      <li>A functioning transplant of another solid organ does not raise the tier by itself.</li>
+      <li>Rejection, infection or waitlisting does not establish graft failure.</li>
+    </ul>
+
+    <h2>Stage assignment</h2>
+    <p>Rules are checked in this order, and the first match applies.</p>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Stage</th><th scope="col">Rule</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">IV</th><td>Si3</td></tr>
+        <tr><th scope="row">III</th><td>Si2, or Si1 with BMI 45 or above or at least three O points</td></tr>
+        <tr><th scope="row">I</th><td>Si0, BMI under 40 and no more than one O point</td></tr>
+        <tr><th scope="row">II</th><td>Every other case in scope</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2>Unknown evidence</h2>
+    <p>An unanswered question is never read as “no”. When evidence is unknown, unmeasured or conflicting, the tool works out every stage the evidence still allows and shows them all. If they agree, the stage is exact. A set of possible stages is not a confidence interval.</p>
+    <p>An unmeasured UACR leaves Si1 and Si2 possible, because its exact tier is not yet in this tool. These single-case results can therefore differ from cohort staging, which was based on observed evidence.</p>
+
+    <h2>Probability equations</h2>
+    <p>There are 17 separate equations, nine for surgery and eight for medication. Each gives the probability of one yes-or-no outcome at one time point. None predicts average weight loss, future weight or a trajectory.</p>
+    <p>A probability appears only when the equation’s model file is approved for public release, matches independent reference results, and has every required predictor. The only accepted substitute is a systolic blood pressure of 126 mmHg in EQ02, EQ04 and EQ06, and the result says when it is used.</p>
+    <p><a href="https://sorrad.github.io/MOSI-System/" rel="noreferrer">Original MOSI</a> is a separate calculator with its own rules and tables. None of its probabilities are used here.</p>
+  </article>
+
+  <article id="view-evidence" class="prose" hidden>
+    <h1 tabindex="-1">Evidence and limitations</h1>
+    <h2>Equation availability</h2>
+    <p><span data-enabled-count>0 of 17</span> equations are available. An equation stays off until its approved model file and reference results are supplied.</p>
+    <div class="table"><table>
+      <thead><tr><th scope="col">Equation</th><th scope="col">Outcome</th><th scope="col">Status</th></tr></thead>
+      <tbody id="availability"></tbody>
+    </table></div>
+
+    <h2>Performance results</h2>
+    <p>No performance results are shown, because none have been supplied with approval for this release. When they are, apparent, optimism-corrected, temporal and site-held-out results will be listed separately.</p>
+
+    <h2>What the tests show</h2>
+    <p>The BMI classes and the stage table are checked against a separately written reference program. The Si evidence rules and possible-stage results are checked by example cases only. These tests show that the software follows the written rules. They do not show that a stage or probability is valid for a particular person.</p>
+
+    <h2>Limitations</h2>
+    <ul>
+      <li>The detailed Si criteria are applied by the reviewer, so two reviewers could assign different tiers.</li>
+      <li>The Si tier for current failure of a non-kidney transplant is not in the supplied rules, so it is left unresolved.</li>
+      <li>A sensitivity analysis giving transplant recipients a minimum of Stage II could not be evaluated in the final study. It is not evidence that the staging is robust to that choice.</li>
+      <li>Surgery and medication equations come from different groups. Comparing their probabilities does not show which treatment works better.</li>
+      <li>This tool has not been validated for clinical use.</li>
+    </ul>
+  </article>
+
+  <article id="view-about" class="prose" hidden>
+    <h1 tabindex="-1">About</h1>
+    <h2>Authors</h2>
+    <p>Reza Shahriarirad (corresponding author)<br>Simon Laplante</p>
+    <h2>Affiliation</h2>
+    <p>AI in Surgical Technology &amp; Augmentation Research (A-STAR) Lab, Department of Surgery, Mayo Clinic, MN, Rochester, USA</p>
+    <p>The affiliation identifies the authors. It is not an institutional endorsement of this tool.</p>
+    <h2>Funding</h2>
+    <p>None</p>
+    <h2>Privacy</h2>
+    <p>The calculation runs in your browser. The page does not send, save or log what you enter, and it uses no cookies or analytics. The website host may keep ordinary access logs, such as page requests.</p>
+    <h2>Version</h2>
+    <p data-version></p>
+    <h2>License</h2>
+    <p>No license has been granted for the code or the staging rules. The Plus Jakarta Sans font is used under the <a href="assets/fonts/OFL-PlusJakartaSans.txt">SIL Open Font License</a>.</p>
+  </article>
+</main>
+<section id="print-summary" aria-label="Printable research summary"></section>
+</body>
+</html>
