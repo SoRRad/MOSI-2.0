@@ -3,7 +3,7 @@ import { EQUATIONS, equationName, equationsFor, getEquation } from "../domain/re
 import { scoreEquation, validateModel } from "../domain/scoring.js";
 import { stageCase } from "../domain/staging.js";
 import { buildCase, buildPredictors } from "../domain/validation.js";
-import { VERSION_LINE, stageHeadline } from "../reporting/describe.js";
+import { VERSION_LINE, predictorValues, stageHeadline } from "../reporting/describe.js";
 import { byId, el } from "../ui/dom.js";
 import { focusField, renderField, setError, setValue } from "../ui/form.js";
 import { renderResults, renderSummary } from "../ui/results.js";
@@ -71,7 +71,8 @@ function calculate(event) {
 
   const staging = stageCase(built.input);
   const score = equation ? scoreEquation(equation, modelFor(equation), predictors.values, staging) : null;
-  state.result = { input: built.input, staging, equation, score, example: state.example };
+  state.result = { input: built.input, staging, equation, score, example: state.example,
+    predictors: predictorValues(model, predictors.values, score) };
   byId("result-body").replaceChildren(...renderResults(state.result));
   byId("print-summary").replaceChildren(...renderSummary(state.result));
   byId("print").disabled = false;
@@ -111,6 +112,8 @@ function onAnswer(id, value) {
   state.values[id] = value;
   markEdited();
   setError(id, null);
+  if (id === "uacr") setError("siReviewer", null);
+  byId("error-summary").hidden = true;
   syncVisibility();
   invalidate();
 }

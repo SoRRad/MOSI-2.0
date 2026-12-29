@@ -5,7 +5,7 @@ import { EQUATIONS } from "../../../mosi2/assets/js/domain/registry.js";
 import { deriveO, stageCase } from "../../../mosi2/assets/js/domain/staging.js";
 import { bmiFromMetric, bmiFromUs, parseDecimal } from "../../../mosi2/assets/js/domain/units.js";
 import { buildCase } from "../../../mosi2/assets/js/domain/validation.js";
-import { components, displayBmi, ruleText } from "../../../mosi2/assets/js/reporting/describe.js";
+import { components, displayBmi, drivers, ruleText, unresolved } from "../../../mosi2/assets/js/reporting/describe.js";
 
 const base = {
   adult: "yes", bmi: 36, htn: "present", lipids: "not_established", osa: "not_established", dysglycemia: "not_established",
@@ -96,6 +96,25 @@ test("fully unknown evidence is never resolved to one stage", () => {
   const r = run({ siReviewer: "unknown" });
   assert.equal(r.status, "possible");
   assert.deepEqual(r.stages, ["I", "II", "III", "IV"]);
+});
+
+test("positive UACR rules out Si0 when the reviewer tier is open", () => {
+  for (const siReviewer of ["unknown", "conflicting"]) stages({ siReviewer, uacr: "positive" }, ["II", "III", "IV"]);
+  stages({ siReviewer: "si1", uacr: "positive" }, ["II"]);
+});
+
+test("explanations agree with the result", () => {
+  const gaps = { siReviewer: "unknown", uacr: "unmeasured", fib4Status: "not_assessed" };
+  const settled = run({ ...gaps, ...dialysis() });
+  assert.equal(settled.status, "exact");
+  assert.equal(drivers(settled).length, 1);
+  assert.match(drivers(settled)[0], /Maintenance dialysis was active/);
+  assert.equal(unresolved(settled).note, "These gaps do not change the stage.");
+  assert.equal(unresolved(settled).items.length, 3);
+  assert.match(drivers(run({ lipids: "unknown" }))[0], /conditions are unknown/);
+  assert.match(unresolved(run({ adult: "unknown" })).items[0], /Adult status is unknown/);
+  assert.match(unresolved(run({ bmi: 25 })).note, /outside scope/);
+  assert.equal(unresolved(run()).note, "None.");
 });
 
 test("units", () => {

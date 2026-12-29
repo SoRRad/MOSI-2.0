@@ -21,7 +21,7 @@ function stageBlock(s) {
       el("div", {}, el("dt", {}, c.name), el("dd", {}, el("strong", {}, c.code), el("span", {}, c.detail))))),
     el("h3", {}, "Why this stage?"),
     el("p", {}, ruleText(s)),
-    list(drivers(s).map((r) => r.text)),
+    list(drivers(s)),
   ];
 }
 
@@ -52,9 +52,9 @@ export function renderResults({ staging, equation, score }) {
 }
 
 /** Printed research summary, built only from the calculated case. */
-export function renderSummary({ input, staging, equation, score, example }) {
-  const gaps = staging.stages ? unresolved(staging) : [];
-  const rows = enteredValues(input);
+export function renderSummary({ input, staging, equation, score, example, predictors }) {
+  const gaps = unresolved(staging);
+  const rows = [...enteredValues(input), ...predictors];
   return [
     el("h1", {}, "MOSI 2.0 research summary"),
     el("p", {}, "For research and methodological evaluation only. Not for clinical decision-making, treatment selection, or patient-care use. This is not a clinical note."),
@@ -63,7 +63,8 @@ export function renderSummary({ input, staging, equation, score, example }) {
     stageBlock(staging),
     probabilityBlock(equation, score, "h2"),
     el("h2", {}, "Unresolved evidence"),
-    gaps.length ? list(gaps) : el("p", {}, "None."),
+    gaps.note && el("p", {}, gaps.note),
+    gaps.items.length > 0 && list(gaps.items),
     el("h2", {}, "Inputs"),
     el("table", {}, el("tbody", {}, rows.map((r) => el("tr", {}, el("th", { scope: "row" }, r.label), el("td", {}, r.value))))),
     el("h2", {}, "Version"),

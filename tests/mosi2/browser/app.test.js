@@ -95,6 +95,17 @@ test("switching BMI method and hiding follow-ups clears old values", async (t) =
   assert.equal(await page.locator("#field-dialysisDays").isVisible(), false);
 });
 
+test("correcting UACR clears the Si0 conflict", async (t) => {
+  const page = await open(t);
+  await load(page, "liver");
+  await page.check("[name=uacr][value=positive]");
+  await calculate(page);
+  assert.match(await page.textContent("#error-siReviewer"), /Si0 conflicts/);
+  await page.check("[name=uacr][value=not_positive]");
+  assert.equal(await page.locator("#error-siReviewer").isVisible(), false);
+  assert.equal(await page.locator("#error-summary").isVisible(), false);
+});
+
 test("keyboard only", async (t) => {
   const page = await open(t);
   await page.keyboard.press("Tab");
@@ -129,7 +140,8 @@ test("a synthetic model shows the full scoring path", async (t) => {
   await page.check("[name=p_group][value=a]");
   await calculate(page);
   assert.equal(await page.textContent("#result-body .probability"), `${(want.probability * 100).toFixed(1)}%`);
-  assert.match(await page.textContent("#print-summary"), /fallback of 126 mmHg was used/);
+  const summary = await page.textContent("#print-summary");
+  for (const part of [/fallback of 126 mmHg was used/, /Synthetic value one42 units/, /Not observed; 126 mmHg used/, /Synthetic groupGroup A/]) assert.match(summary, part);
 });
 
 test("case values stay out of requests, addresses and storage", async (t) => {

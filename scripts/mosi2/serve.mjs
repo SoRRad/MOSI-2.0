@@ -9,8 +9,8 @@ export const BASE = "/MOSI-2.0/";
 const dist = fileURLToPath(new URL("../../dist/", import.meta.url));
 
 export const createPreview = () => createServer(async (req, res) => {
-  const path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
   try {
+    const path = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
     if (!path.startsWith(BASE)) throw new Error("outside base");
     const file = normalize(path.slice(BASE.length) || "index.html");
     if (file.startsWith("..")) throw new Error("outside root");

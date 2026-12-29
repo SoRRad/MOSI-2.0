@@ -26,8 +26,8 @@
 
 | Suite | Result |
 |---|---|
-| Unit, scientific and release | 24 of 24 passed |
-| Browser (Chromium), including axe accessibility checks | 16 of 16 passed |
+| Unit, scientific and release | 26 of 26 passed |
+| Browser (Chromium), including axe accessibility checks | 17 of 17 passed |
 | Stage table against a separate Python program | 340 of 340 combinations matched |
 | Scoring engine against 60-digit Python arithmetic, **synthetic model** | 200 of 200 cases; largest error 2.2e-16, limit 1e-10 |
 

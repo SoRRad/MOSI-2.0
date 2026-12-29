@@ -42,8 +42,10 @@ function reviewerRoute(input) {
         ? "The reviewer found no qualifying organ evidence outside the separate questions."
         : `The reviewer assigned Si${tier} under the accepted definition.`);
   }
-  return route("reviewer", ALL, "REVIEWER_UNRESOLVED",
-    "The reviewer-assigned Si tier is unknown or conflicting, so any tier remains possible.");
+  return input.uacr === "positive"
+    ? route("reviewer", [1, 2, 3], "REVIEWER_UNRESOLVED_UACR_POSITIVE",
+        "The reviewer-assigned Si tier is unknown or conflicting. The confirmed positive UACR rules out Si0.")
+    : route("reviewer", ALL, "REVIEWER_UNRESOLVED", "The reviewer-assigned Si tier is unknown or conflicting.");
 }
 
 function uacrRoute(input) {
@@ -55,12 +57,12 @@ function uacrRoute(input) {
     return route("uacr", [0], "UACR_NOT_ESTABLISHED", "Persistent UACR elevation was not established after review.");
   }
   return route("uacr", [0, 1, 2], "UACR_UNRESOLVED",
-    "UACR is unmeasured or conflicting. That is not a normal result, so Si1 and Si2 remain possible.");
+    "UACR is unmeasured or conflicting. That is not a normal result: UACR evidence could support up to Si2.");
 }
 
 function fib4Route(input) {
   if (input.fib4Status !== "value") {
-    return route("fib4", [0, 2], "FIB4_UNRESOLVED", "FIB-4 was not assessed, so the FIB-4 route to Si2 remains possible.");
+    return route("fib4", [0, 2], "FIB4_UNRESOLVED", `FIB-4 was not assessed. A value above ${FIB4_THRESHOLD} would qualify as Si2.`);
   }
   return input.fib4 > FIB4_THRESHOLD
     ? route("fib4", [2], "FIB4_SI2", `FIB-4 is above ${FIB4_THRESHOLD}, which qualifies as Si2.`)

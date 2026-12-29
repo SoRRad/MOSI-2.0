@@ -49,17 +49,43 @@ export function ruleText(s) {
   }
 }
 
-/** Routes that raised the tier or left it open; if none, the ordinary finding. */
+const O_GAP = "One or more cardiometabolic conditions are unknown or conflicting.";
+const hasOGap = (s) => s.o.max > s.o.min;
+const RECORDED = { transplant: "TX_NOT_ESTABLISHED", dialysis: "DIALYSIS_NOT_ESTABLISHED" };
+
+/** Reasons that explain this result. Open routes are listed only when they leave the Si tier open. */
 export function drivers(s) {
-  const active = s.si.routes.filter((r) => r.tiers.length > 1 || r.tiers[0] > 0 || r.id === "transplant" && r.code !== "TX_NOT_ESTABLISHED"
-    || r.id === "dialysis" && r.code !== "DIALYSIS_NOT_ESTABLISHED");
-  return active.length ? active : [s.si.routes[0]];
+  const settled = s.si.tiers.length === 1;
+  const routes = s.si.routes.filter((r) => (r.tiers.length > 1
+    ? !settled
+    : r.tiers[0] > 0 || (r.id in RECORDED && r.code !== RECORDED[r.id])));
+  const reasons = routes.map((r) => r.text);
+  if (hasOGap(s) && s.status === "possible") reasons.unshift(O_GAP);
+  return reasons.length ? reasons : [s.si.routes[0].text];
 }
 
-export const unresolved = (s) => [
-  ...(s.o.max > s.o.min ? ["One or more cardiometabolic conditions are unknown or conflicting."] : []),
-  ...s.si.routes.filter((r) => r.tiers.length > 1).map((r) => r.text),
-];
+/** Evidence gaps for the printed summary, with their effect on the result. */
+export function unresolved(s) {
+  if (s.status === "out_of_scope") return { note: "Not assessed, because the case is outside scope.", items: [] };
+  if (s.status === "scope_unresolved") return { note: "", items: [s.text] };
+  const settled = s.si.tiers.length === 1;
+  const items = [
+    ...(hasOGap(s) ? [O_GAP] : []),
+    ...s.si.routes.filter((r) => r.tiers.length > 1)
+      .map((r) => (settled && s.status !== "exact" ? `${r.text} This does not change the Si tier.` : r.text)),
+  ];
+  if (!items.length) return { note: "None.", items };
+  return { note: s.status === "exact" ? "These gaps do not change the stage." : "", items };
+}
+
+/** Predictor values used by a scored equation, including any substitution. */
+export const predictorValues = (model, values, score) => (model?.predictors ?? []).map((p) => {
+  const used = score?.substitutions?.find((x) => x.predictor === p.name);
+  const value = values[p.name];
+  const shown = value === null ? "Not observed"
+    : p.type === "categorical" ? p.levels.find((l) => l.value === value).label : `${value} ${p.unit}`;
+  return { label: p.label, value: used ? `Not observed; ${used.value} ${used.unit} used` : shown };
+});
 
 /** Entered values as label and display text, visible questions only. */
 export const enteredValues = (input) => QUESTIONS.filter((q) => q.id in input && q.id !== "bmiMethod").map((q) => ({

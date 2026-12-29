@@ -32,6 +32,7 @@ Each route gives the tiers its evidence leaves possible. The case tier is the hi
 | Route | Evidence | Tiers left possible |
 |---|---|---|
 | Reviewer | Tier assigned / unknown or conflicting | That tier / 0–3 |
+| Reviewer, with confirmed positive UACR | Unknown or conflicting | 1–3 |
 | UACR | Reviewed / unmeasured or conflicting | 0 / 0–2 |
 | FIB-4 | >2.67 / ≤2.67 / not available | 2 / 0 / 0 or 2 |
 | Persistent eGFR <15 | Established / not established / single value, unknown or conflicting | 3 / 0 / 0 or 3 |
@@ -68,5 +69,6 @@ These fill gaps in the supplied text. Each is conservative, but none is confirme
 5. Dialysis that ended before a functioning kidney transplant stays unresolved unless sustained recovery is recorded.
 6. “Adult” has no age limits, because the study's exact range was not supplied.
 7. The exact baseline evidence windows were not supplied; the form describes them in general terms.
+8. A kidney graft marked functioning together with established persistent eGFR below 15 gives Stage IV through the eGFR rule. The owner may prefer to treat that pair as conflicting evidence.
 
 Not offered: the 90-day dialysis sensitivity and the `ALT_B` architecture, because no approved implementation was supplied.
